@@ -2,7 +2,7 @@ name: Frontend V1
 
 on:
   push:
-    branches: [develop, main, feature/arquitectura-bifrost-v1]
+    branches: [develop, main, feature/arquitectura-bifrost-v1, feature/frontend-efectos-v1]
   pull_request:
     branches: [develop, main]
 
@@ -75,7 +75,7 @@ jobs:
             grep -qi '^content-type: image/svg+xml' <<< "$logo_headers"
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$origin/assets/clientes/videos/$client.mp4")" = "404"
           done
-          for path in .git/config .env crm/ bi/ DEPLOY_BIFROST.md STAGING_BIFROST_HOSTINGER.md AUDITORIA_BIFROST_V1.md ARQUITECTURA_BIFROST_V1.md IMPLEMENTACION_ARQUITECTURA_BIFROST_V1.md INVENTARIO_MEDIA_BIFROST.md ruta-inexistente; do
+          for path in .git/config .env crm/ bi/ DEPLOY_BIFROST.md STAGING_BIFROST_HOSTINGER.md AUDITORIA_BIFROST_V1.md ARQUITECTURA_BIFROST_V1.md IMPLEMENTACION_ARQUITECTURA_BIFROST_V1.md INVENTARIO_MEDIA_BIFROST.md BITACORA_TECNICA_BIFROST.md ruta-inexistente; do
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$origin/$path")" = "404"
           done
       - name: Probar HTTP Range con un montaje de solo lectura
