@@ -4,7 +4,7 @@ Documento vivo y compartido entre los agentes que trabajan el frontend (Codex, C
 Cada sesión de trabajo agrega una entrada al **Registro de sesiones** (sección 9) antes de terminar.
 Este archivo complementa la auditoría editorial y visual del 29-11-2026 (ChatGPT/Codex); no la reemplaza.
 
-**Último agente en trabajar:** Claude Code (Claude Opus 5.5) — 29-11-2026, Fase 0 (rama `feature/frontend-efectos-v1`, sin cambios en el sitio).
+**Último agente en trabajar:** Claude Code (Claude Opus 5.5) — 2026-11-29 21:33, checkpoint de REF-1 v1 (6.2).
 
 ---
 
@@ -137,6 +137,7 @@ El CI compara además el inventario real de la imagen contra `--public-routes`. 
 - Método: campo de cobertura subpíxel (alfa + luminancia) de la cara frontal del PNG, rellenando el hueco del texto "Bifröst" → contorno por *marching squares* → tramos rectos detectados y forzados, curvas ajustadas con *splines* y convertidas a Bézier.
 - Precisión: 78 píxeles distintos de 150 440 al rasterizar el vector a 430 px y compararlo con la silueta original (0,05 %).
 - Nota: la B original no tiene contraformas (es sólida). La extrusión negra y el texto no forman parte del vector.
+- Aclaración (Fase 0): los archivos versionados pesan ~9,2 KB porque, al copiarse a la carpeta local, la herramienta de entrega de Claude les agregó un bloque `<metadata>` con credenciales de contenido C2PA (procedencia). El trazado es idéntico. El objetivo de < 3 KB era orientativo: ~16 KB en total no tiene impacto medible. Ver D-11.
 
 ### 5.1 REF-1 — B con energía interactiva en el hero (INI-01)
 
@@ -318,6 +319,337 @@ Los SVG quedan versionados pero **no** en Dockerfile, `.dockerignore` ni validad
 
 ---
 
+### 6.2 REF-1 — Especificación de implementación (preparada por Claude Code, 29-11-2026 20:35)
+
+**Estado:** `hero-energy.js` ya está escrito y probado; queda integrar HTML, CSS y listas de publicación.
+
+**Prueba previa realizada** (Chrome headless con WebGL por software, servidor local que envía la **misma CSP** de `deploy/nginx.conf`):
+
+- La B se recorta con la máscara SVG, la energía fluye sola y se desplaza y aclara hacia el cursor; al salir el cursor vuelve sola.
+- Sin errores de consola ni violaciones de CSP.
+- `prefers-reduced-motion: reduce` → un cuadro estático, sin animación.
+- 1366 × 768 y 390 × 844 revisados; el texto del hero sigue legible sobre la B.
+- No probado todavía: GPU real, Safari/iOS, Firefox, mediciones LCP/CLS/INP.
+
+**1. `hero-energy.js` (raíz del repo, archivo nuevo, ya copiado a la carpeta local)**
+
+WebGL1 sin librerías. *Fragment shader* con fBm y *domain warping* (4 octavas) mapeado a la paleta de marca sobre base casi negra violácea; uniforms `u_time`, `u_ptr`, `u_ptrAmt`. Arranca tras `load` + `requestIdleCallback`; DPR ≤ 1,5, 60 % de resolución y 30 fps en táctil; pausa con `IntersectionObserver` y `visibilitychange`; libera el bucle si se pierde el contexto; con movimiento reducido dibuja un único cuadro. Si WebGL falla, no agrega `.is-live` y queda el respaldo CSS.
+
+**2. `index.html`** (solo Inicio)
+
+- En `<head>`, después de `script.js`: `<script src="hero-energy.js" defer></script>`
+- Primer hijo de `<section class="hero" data-capsule="INI-01">`:
+
+```html
+<div class="hero-b" data-capsule="INI-01.B" aria-hidden="true"><canvas class="hero-b__canvas"></canvas></div>
+```
+
+**3. `styles.css`** — agregar al final:
+
+```css
+/* ==================================================
+   INI-01.B — B con energía en el hero (REF-1)
+================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero > .page-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  text-shadow: 0 2px 28px rgba(0, 0, 0, .55);
+}
+
+.hero-b {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: clamp(16px, 5vw, 96px);
+  height: min(78%, 640px);
+  aspect-ratio: 430 / 369.9;
+  transform: translateY(-50%);
+  pointer-events: none;
+  -webkit-mask: url("assets/brand/bifrost-b.svg") center / contain no-repeat;
+  mask: url("assets/brand/bifrost-b.svg") center / contain no-repeat;
+  /* Respaldo sin JS ni WebGL: degradado de marca atenuado sobre negro. */
+  background:
+    radial-gradient(circle at 30% 30%, rgba(102, 223, 255, .42), transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(155, 109, 255, .5), transparent 60%),
+    radial-gradient(circle at 70% 25%, rgba(255, 208, 217, .28), transparent 50%),
+    #050508;
+}
+
+.hero-b__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-apple);
+}
+
+.hero-b.is-live .hero-b__canvas {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .hero-b {
+    top: 3%;
+    right: 4%;
+    height: 34%;
+    transform: none;
+    opacity: .4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-b__canvas {
+    transition: none;
+  }
+}
+```
+
+**4. Listas de publicación (3.2) y CI**
+
+- `Dockerfile`: agregar `hero-energy.js` a la primera línea `COPY … /srv/bifrost/` y una línea nueva `COPY assets/brand/bifrost-b.svg /srv/bifrost/assets/brand/`.
+- `.dockerignore`: `!hero-energy.js` y `!assets/brand/bifrost-b.svg`.
+- `scripts/validate-frontend.mjs`: `"hero-energy.js"` en `publicFiles` y `"assets/brand/bifrost-b.svg"` en `publicAssets` (el validador revisa los `url()` de `styles.css`).
+- `.github/workflows/frontend.yml`: paso `- run: node --check hero-energy.js` después del de `script.js`.
+- `bifrost-b-outline.svg` **no** se publica todavía (se agrega en REF-3).
+
+**5. Verificación local antes del commit**
+
+- `node --check script.js`, `node --check hero-energy.js`, `node scripts/validate-frontend.mjs`.
+- Con Docker Desktop encendido: `docker build -t bifrost-local .` y `docker run --rm -p 127.0.0.1:8081:8080 bifrost-local` → abrir `http://127.0.0.1:8081/` (sirve con la CSP real). Sin Docker: `npx --yes http-server -p 8081 -c-1` y revisar consola.
+- **Detenerse y pedir a Enzo la revisión visual** (escritorio y celular real) antes de commit y push.
+
+**6. Limpieza local (no se versiona)**
+
+- Agregar `Claude outputs/` a `.git/info/exclude` para que un `git add .` accidental no la incluya.
+
+### 6.3 REF-1 v2 — "B portal": la B baja con el scroll y se convierte en el marco de Clientes y Servicios
+
+**Pedido (Enzo, 29-11-2026 21:22):** la misma B del hero, al bajar, se anima completa, acompaña el recorrido y se transforma en el marco de la sección siguiente (Clientes); luego Servicios, con la galería tipo Higgsfield, tiene de fondo un marco/interfaz animada con la misma energía. Lo sorprendente es la transición inicial.
+
+**Estado:** prototipo funcional construido y probado por Claude (claude.ai) con Chrome headless (WebGL por software) y la CSP real. Videos de la prueba entregados por chat: `b-portal-escritorio.mp4` (1280×720) y `b-portal-movil.mp4` (390×844). **Reemplaza a 6.2** (`hero-energy.js` queda obsoleto).
+
+**Coreografía (progreso `t` = scroll hasta que Clientes queda centrado):**
+
+| Tramo | Qué pasa |
+|---|---|
+| `t = 0` | B rellena con energía en el hero; sigue al cursor (igual que 6.2). |
+| `0 → 0,45` | La B se queda en pantalla mientras el texto del hero sube; baja al centro y crece. |
+| `0,28 → 0,58` | La B se vacía desde adentro hasta quedar como **contorno de energía** (el mismo lenguaje de REF-3). |
+| `0,55 → 1` | El contorno se deforma (interpolación de campos de distancia) hasta un rectángulo redondeado que calza con la sección Clientes. |
+| `t = 1` | El marco queda pegado a Clientes y sube con ella. |
+| Clientes → Servicios | Cuando Clientes va saliendo, el marco viaja y se agranda hasta envolver Servicios, que suma una **interfaz de visor de cámara** (esquinas, REC, timecode, `BFR · 4K · 24 FPS · IA`). |
+| Fin de Servicios | El marco se desvanece y el canvas deja de dibujar. |
+
+**Arquitectura técnica:**
+
+- Un solo `<canvas class="b-stage">` fijo (`position: fixed`, detrás del contenido, `pointer-events: none`) como primer hijo de `.site`. Header, main y footer pasan a `position: relative; z-index: 1`.
+- Forma de la B: campo de distancia con signo precalculado `assets/brand/bifrost-b-sdf.png` (298 × 262, escala de grises, ~4 KB; B de 256 px de ancho con 21 px de margen, rango ±24 px). Generado desde `bifrost-b.svg`. La geometría está fija en la constante `SDF` de `bifrost-stage.js`: si se regenera el PNG, actualizarla.
+- Shader: `d = mix(mix(dB, |dB| − w, hollow), |dMarco| − w, morph)`. Energía (fBm + *domain warping*) solo donde `d` es cercano a la forma; el resto de píxeles sale temprano (barato).
+- Los rectángulos se leen del DOM en cada frame (`.hero-b` al inicio, `[data-b-frame="1"]` y `[data-b-frame="2"]`): **no hay alturas fijas ni secciones "pegajosas"**, el contenido conserva su flujo normal y sus enlaces.
+- Rendimiento: canvas al 75 % (escritorio) / 50 % (táctil) de resolución con DPR ≤ 1,5; 30 fps en táctil; `IntersectionObserver` detiene el dibujo fuera del tramo hero–servicios; pausa con pestaña oculta; arranque tras `load` + `requestIdleCallback` (el H1 sigue siendo el LCP).
+- Accesibilidad y respaldos: con `prefers-reduced-motion`, sin WebGL, sin JS o con contexto perdido **no se activa** (`html.has-b-stage` ausente) y se ven la B estática del hero (máscara CSS) y marcos estáticos con el degradado de marca en Clientes y Servicios.
+
+**Archivos entregados en la carpeta local (sin versionar):** `bifrost-stage.js` (raíz) y `assets/brand/bifrost-b-sdf.png`.
+
+**Cambios a integrar (sobre el estado REF-1 v1 ya integrado en el árbol de trabajo):**
+
+1. `index.html`
+   - `<head>`: reemplazar `<script src="hero-energy.js" defer></script>` por `<script src="bifrost-stage.js" defer></script>`.
+   - Primer hijo de `<div class="site">`: `<canvas class="b-stage" aria-hidden="true"></canvas>`.
+   - `.hero-b` queda **sin canvas interno**: `<div class="hero-b" data-capsule="INI-01.B" aria-hidden="true"></div>` (sirve de respaldo y de referencia de posición).
+   - `<section class="clients" …>`: agregar `data-b-frame="1"`.
+   - Sección `INI-03`: `class="section services-stage"` y `data-b-frame="2"`; como primer hijo, el visor:
+
+```html
+<div class="vf" aria-hidden="true">
+  <span class="vf__corner vf__corner--tl"></span><span class="vf__corner vf__corner--tr"></span>
+  <span class="vf__corner vf__corner--bl"></span><span class="vf__corner vf__corner--br"></span>
+  <span class="vf__rec">REC</span><span class="vf__tc" data-timecode>00:00:00:00</span>
+  <span class="vf__meta">BFR · 4K · 24 FPS · IA</span>
+</div>
+```
+
+   - Entre `section-lead` y `<ul class="card-grid ">` de Servicios, la galería (D-12), **envuelta en `review-local`** (D-05b), cada marcador en su propia línea:
+
+```html
+<!-- review-local -->
+<ul class="ai-gallery__grid" data-capsule="INI-06">
+  <li class="ai-card"><div class="ai-card__media"></div><p class="ai-card__title">Hecho con IA · 01</p></li>
+  <li class="ai-card"><div class="ai-card__media"></div><p class="ai-card__title">Hecho con IA · 02</p></li>
+  <li class="ai-card"><div class="ai-card__media"></div><p class="ai-card__title">Hecho con IA · 03</p></li>
+  <li class="ai-card"><div class="ai-card__media"></div><p class="ai-card__title">Hecho con IA · 04</p></li>
+</ul>
+<!-- /review-local -->
+```
+
+2. `styles.css`: **reemplazar** el bloque "INI-01.B — B con energía en el hero (REF-1)" por este bloque:
+
+```css
+/* ==================================================
+   B PORTAL — hero → clientes → servicios
+================================================== */
+.b-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-apple);
+}
+
+.has-b-stage .b-stage { opacity: 1; }
+.site > header, .site > main, .site > footer { position: relative; z-index: 1; }
+
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero > .page-hero__content { position: relative; z-index: 1; }
+.hero h1 { text-shadow: 0 2px 28px rgba(0, 0, 0, .55); }
+
+.hero-b {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: clamp(16px, 5vw, 96px);
+  height: min(78%, 640px);
+  aspect-ratio: 430 / 369.9;
+  transform: translateY(-50%);
+  pointer-events: none;
+  -webkit-mask: url("assets/brand/bifrost-b.svg") center / contain no-repeat;
+  mask: url("assets/brand/bifrost-b.svg") center / contain no-repeat;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(102, 223, 255, .42), transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(155, 109, 255, .5), transparent 60%),
+    radial-gradient(circle at 70% 25%, rgba(255, 208, 217, .28), transparent 50%),
+    #050508;
+  transition: opacity 500ms var(--ease-apple);
+}
+
+/* Con el escenario activo, el canvas dibuja la B: el respaldo queda invisible pero medible. */
+.has-b-stage .hero-b { opacity: 0; }
+
+.has-b-stage .clients { background: transparent; }
+.clients { padding-block-end: clamp(28px, 4vw, 56px); }
+
+/* Respaldo sin WebGL / movimiento reducido: marcos estáticos con el degradado de marca. */
+[data-b-frame] { position: relative; }
+html:not(.has-b-stage) [data-b-frame]::before {
+  content: "";
+  position: absolute;
+  inset: 0 clamp(8px, 2.5vw, 40px);
+  border: 2px solid transparent;
+  border-radius: 28px;
+  background: var(--brand-gradient) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  opacity: .55;
+  pointer-events: none;
+}
+
+/* Servicios: interfaz tipo visor de cámara. */
+.services-stage { padding-block-end: clamp(40px, 6vw, 80px); }
+.vf { position: absolute; inset: -18px clamp(8px, 2.5vw, 40px) 0; pointer-events: none; }
+.vf__corner { position: absolute; width: 26px; height: 26px; border: 0 solid rgba(245, 245, 243, .7); }
+.vf__corner--tl { top: 22px; left: 22px; border-width: 2px 0 0 2px; }
+.vf__corner--tr { top: 22px; right: 22px; border-width: 2px 2px 0 0; }
+.vf__corner--bl { bottom: 22px; left: 22px; border-width: 0 0 2px 2px; }
+.vf__corner--br { bottom: 22px; right: 22px; border-width: 0 2px 2px 0; }
+.vf__rec, .vf__tc, .vf__meta {
+  position: absolute;
+  top: 26px;
+  font: 600 .72rem/1 var(--font-ui);
+  letter-spacing: .14em;
+  color: rgba(245, 245, 243, .75);
+  font-variant-numeric: tabular-nums;
+}
+.vf__rec { right: 58px; color: #ffd0d9; }
+.vf__rec::before {
+  content: "";
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #ff4d6d;
+  box-shadow: 0 0 10px #ff4d6d;
+  animation: vf-blink 1.2s steps(2, jump-none) infinite;
+}
+.vf__tc { right: 128px; }
+.vf__meta { top: auto; bottom: 28px; left: 58px; color: rgba(245, 245, 243, .45); }
+@keyframes vf-blink { 50% { opacity: .15; } }
+
+.services-stage > :not(.vf) { position: relative; }
+.services-stage > .section-kicker { padding-top: 40px; }
+
+/* Galería "Hecho con IA" (espacios reservados) */
+.ai-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ai-card__media {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: clamp(14px, 1.6vw, 20px);
+  background:
+    radial-gradient(circle at 25% 20%, rgba(102, 223, 255, .14), transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(155, 109, 255, .18), transparent 60%),
+    var(--surface);
+}
+.ai-card__title { margin: 10px 2px 0; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 1099px) { .ai-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .ai-gallery__grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 85%; overflow-x: auto; scroll-snap-type: inline mandatory; }
+  .ai-card { scroll-snap-align: start; }
+  .hero-b { top: 3%; right: 4%; height: 34%; transform: none; opacity: .4; }
+  .vf__meta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vf__rec::before { animation: none; }
+}
+```
+
+3. `script.js`: agregar al final:
+
+```js
+/* Timecode decorativo del visor de Servicios. */
+document.querySelectorAll("[data-timecode]").forEach((el) => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const start = performance.now();
+  const pad = (n) => String(n).padStart(2, "0");
+  let visible = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(el);
+  window.setInterval(() => {
+    if (!visible || document.hidden) return;
+    const t = (performance.now() - start) / 1000;
+    el.textContent = pad(Math.floor(t / 3600)) + ":" + pad(Math.floor(t / 60) % 60) + ":" +
+      pad(Math.floor(t) % 60) + ":" + pad(Math.floor((t % 1) * 24));
+  }, 1000 / 24);
+});
+```
+
+4. Listas de publicación y CI: quitar `hero-energy.js` de `Dockerfile`, `.dockerignore`, validador y workflow; agregar `bifrost-stage.js` y `assets/brand/bifrost-b-sdf.png` (mantener `assets/brand/bifrost-b.svg`, que usa el respaldo); `node --check bifrost-stage.js` en el workflow. Borrar `hero-energy.js` (con `git rm` si ya quedó versionado en el checkpoint).
+
+5. Verificación: validador, `node --check`, Docker local con la CSP real; recorrer el scroll en escritorio y celular real; probar con "reducir movimiento" activado en el sistema; revisar fluidez en un notebook sin GPU dedicada y en un Android de gama media. **Detenerse para revisión visual de Enzo antes del commit.**
+
+**Riesgos y pendientes de v2:**
+
+- Rendimiento solo verificado con render por software. Si un equipo real baja de ~50 fps, bajar la resolución del canvas (`0.75` → `0.6`) o las octavas de fBm (4 → 3).
+- Safari/iOS y Firefox sin probar.
+- El texto del visor (`4K · 24 FPS`) es decorativo pero afirma una capacidad: confirmar que corresponde al equipo de Bifröst o cambiarlo.
+
 ## 7. Decisiones pendientes del equipo
 
 ### 7.1 Decididas (Enzo, 29-11-2026)
@@ -335,19 +667,20 @@ Los SVG quedan versionados pero **no** en Dockerfile, `.dockerignore` ni validad
 
 | # | Pregunta | Recomendación por defecto |
 |---|---|---|
-| — | (sin decisiones abiertas para la Fase 0) | |
+| D-06 | ¿Las tarjetas de la galería enlazan a algo? | Enlazar a `producciones/videos-con-ia.html` |
+| D-09 | Fichas de clientes con los que ya no trabajan (CC-09) | Decisión editorial del equipo |
+| D-11 | Metadatos C2PA en los SVG de `assets/brand/` (ver 5.0) | Mantenerlos: el peso extra (~8 KB por archivo) no afecta el rendimiento |
 
 ### 7.3 Decididas (Enzo, 29-11-2026, 20:21)
 
 | # | Decisión |
 |---|---|
 | D-01b | Vector de la B **aprobado**. |
-| D-08 | La bitácora se **versiona en Git** y el trabajo sigue en la rama nueva **`feature/frontend-efectos-v1`**. |
+| D-08 | La bitácora se **versiona en Git** (excluida de la imagen Docker y con prueba 404 en CI) y el trabajo sigue en la rama **`feature/frontend-efectos-v1`**. |
 | D-10 | Aclaración de alcance: REF-1 = la B rellena del hero con energía interna que se mueve sola, mezcla colores de marca y además reacciona al cursor. REF-3 = el contorno animado es el ícono de inicio arriba a la izquierda (header; footer según D-04). |
-| D-06 | ¿Las tarjetas de la galería enlazan a algo? | Enlazar a `producciones/videos-con-ia.html` |
-| D-07 | Móvil en REF-1: ¿B detrás del titular atenuada o sobre el titular más pequeña? | Detrás, atenuada (~35 %) |
-| D-08 | ¿Se versiona esta bitácora en Git? | Sí, en la raíz, excluida de la imagen Docker (lista blanca) y agregada a la prueba 404 del CI |
-| D-09 | Fichas de clientes con los que ya no trabajan (CC-09) | Decisión editorial del equipo |
+| D-12 | (21:22) La galería "Hecho con IA" va **dentro de Servicios**, entre el subtítulo y las 6 tarjetas, sobre el marco/visor animado. **Reemplaza D-03.** |
+| D-13 | (21:22) REF-1 evoluciona a **"B portal"** (6.3): la B baja con el scroll y se transforma en el marco de Clientes y luego en la interfaz de Servicios. REF-1 v1 (6.2) se aprobó ("perfecto") y se guarda como checkpoint antes de v2. |
+| D-07 | Móvil en REF-1: B completa, más pequeña, arriba a la derecha y atenuada (40 %) detrás del titular. Aplicado por defecto en 6.2; ajustable tras revisión visual. |
 
 ---
 
@@ -393,3 +726,34 @@ Los SVG quedan versionados pero **no** en Dockerfile, `.dockerignore` ni validad
 - Advertencias para el próximo agente:
   - Los SVG pesan 9216 y 9288 bytes, no 1,4 KB como indica 5.0: incluyen un bloque `<metadata>` con un manifiesto C2PA (credenciales de procedencia). El trazado, el `viewBox` y el grosor coinciden con 5.0 y no hay `<style>` ni scripts. Se versionan sin modificar. Superan el objetivo de < 3 KB: decidir con el equipo antes de publicarlos en REF-1/REF-3.
   - `Claude outputs/preview-b-vector.png` está en la raíz del repositorio local, aunque la entrada anterior dice que la vista previa no estaba ahí. No se agregó a Git; mantenerla fuera.
+
+### [2026-11-29 20:35 CLT] Claude Code (Claude Opus 5.5, sesión de planificación en claude.ai) — preparación de REF-1
+
+- Rama / SHA: `feature/frontend-efectos-v1` @ `f9946f4` (CI run 46323157595 en verde, informado por la sesión de VS Code). Sin commit desde esta sesión.
+- Objetivo: dejar REF-1 listo para integrar.
+- Cambios realizados (archivos, sin versionar): `hero-energy.js` nuevo en la raíz; esta bitácora (sección 6.2 nueva, sección 7 reordenada: se corrigió una tabla mezclada y se agregó D-11; aclaración C2PA en 5.0).
+- Assets nuevos declarados en Dockerfile / .dockerignore / validador: no; las instrucciones están en 6.2 punto 4.
+- Validaciones ejecutadas: `node --check hero-energy.js`; prueba visual en Chrome headless (WebGL por software) con la CSP de producción, escritorio 1366 px, móvil 390 px y movimiento reducido; sin errores de consola ni de CSP.
+- Decisiones: D-07 aplicado con valor por defecto (B completa y atenuada arriba a la derecha en móvil), sujeto a revisión.
+- Siguiente paso: Claude Code en VS Code ejecuta 6.2 (puntos 2 a 6), Enzo revisa en navegador y celular, luego commit + push + CI.
+- Advertencias para el próximo agente: no publicar todavía `bifrost-b-outline.svg`; el ajuste de intensidad/colores se hace en el shader (`energy`, `0.95`, `base`) y en `.hero-b` (`opacity`, `height`, `right`) sin tocar la estructura.
+
+### [2026-11-29 21:35 CLT] Claude Code (Claude Opus 5.5, sesión de planificación en claude.ai) — prototipo "B portal" (REF-1 v2)
+
+- Rama / SHA: `feature/frontend-efectos-v1` @ `f9946f4` + REF-1 v1 integrado sin commit en el árbol de trabajo (por la sesión de VS Code). Sin commit desde esta sesión.
+- Objetivo: diseñar y prototipar la transición B → marco de Clientes → interfaz de Servicios (D-13).
+- Cambios realizados (sin versionar): `bifrost-stage.js` y `assets/brand/bifrost-b-sdf.png` nuevos; esta bitácora (6.3, D-12, D-13). No se tocaron `index.html`, `styles.css`, `script.js` ni listas de publicación (los está usando la integración de v1).
+- Validaciones: `node --check`; prototipo completo con la CSP real en Chrome headless, escritorio 1366×768 / 1280×720 y móvil 390×844; capturas por tramo y video del recorrido; sin errores de consola ni de CSP.
+- Siguiente paso: (1) commit + push de REF-1 v1 como checkpoint; (2) integrar 6.3; (3) revisión visual de Enzo en dispositivos reales.
+- Advertencias: un solo agente por rama; el PNG del campo de distancia y la constante `SDF` del JS deben coincidir; si la carpeta local recibe archivos con metadatos C2PA (ver D-11), el PNG sigue funcionando como textura.
+
+### [2026-11-29 21:33 CLT] Claude Code (Claude Opus 5.5, sesión de VS Code) — checkpoint de REF-1 v1
+
+- Rama / SHA inicial → final: `feature/frontend-efectos-v1` @ `f9946f4` → commit que incluye esta entrada ("REF-1 v1: B con energía interactiva en el hero").
+- Objetivo: guardar REF-1 v1 (6.2) antes de integrar v2 (6.3).
+- Cambios realizados (archivos): `hero-energy.js` (nuevo, sin cambios respecto del archivo entregado), `index.html`, `styles.css`, `Dockerfile`, `.dockerignore`, `scripts/validate-frontend.mjs`, `.github/workflows/frontend.yml` y esta bitácora, que ya incluye la especificación de v2 (6.3). `bifrost-stage.js` y `assets/brand/bifrost-b-sdf.png` no se incluyen en este commit.
+- Assets nuevos declarados en Dockerfile / .dockerignore / validador: sí (`hero-energy.js` y `assets/brand/bifrost-b.svg`). `bifrost-b-outline.svg` sigue sin publicarse.
+- Validaciones ejecutadas y resultado: `node --check` de `script.js` y `hero-energy.js`, y validador, correctos (28 páginas de desarrollo y 16 públicas). En Chrome headless a 1366 × 768, con las cabeceras de Nginx en un servidor Node temporal, el efecto se activó sin errores de consola ni de CSP. `docker build` no se ejecutó en local antes de este commit; lo cubre el CI, posterior al commit (consultarlo por el SHA). Sin mediciones de LCP/CLS/INP ni pruebas propias en Safari, Firefox o celular.
+- Decisiones tomadas (con quién): Enzo aprobó REF-1 v1 (D-13) y autorizó este commit y su push.
+- Pendientes / siguiente paso: integrar 6.3 sin commit y detenerse para la revisión visual de Enzo.
+- Advertencias para el próximo agente: v2 reemplaza `hero-energy.js`; para volver a v1, usar este commit. `Claude outputs/` está excluida en local mediante `.git/info/exclude`.

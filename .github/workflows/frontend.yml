@@ -18,6 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check script.js
+      - run: node --check hero-energy.js
       - run: node scripts/validate-frontend.mjs
       - name: Probar el contenedor localmente en el runner
         run: |

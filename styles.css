@@ -1192,3 +1192,68 @@ main[tabindex]:focus-visible {
 .clients__footer {
   padding: 14px var(--page-padding) 0;
 }
+
+/* ==================================================
+   INI-01.B — B con energía en el hero (REF-1)
+================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero > .page-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  text-shadow: 0 2px 28px rgba(0, 0, 0, .55);
+}
+
+.hero-b {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: clamp(16px, 5vw, 96px);
+  height: min(78%, 640px);
+  aspect-ratio: 430 / 369.9;
+  transform: translateY(-50%);
+  pointer-events: none;
+  -webkit-mask: url("assets/brand/bifrost-b.svg") center / contain no-repeat;
+  mask: url("assets/brand/bifrost-b.svg") center / contain no-repeat;
+  /* Respaldo sin JS ni WebGL: degradado de marca atenuado sobre negro. */
+  background:
+    radial-gradient(circle at 30% 30%, rgba(102, 223, 255, .42), transparent 55%),
+    radial-gradient(circle at 75% 70%, rgba(155, 109, 255, .5), transparent 60%),
+    radial-gradient(circle at 70% 25%, rgba(255, 208, 217, .28), transparent 50%),
+    #050508;
+}
+
+.hero-b__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-apple);
+}
+
+.hero-b.is-live .hero-b__canvas {
+  opacity: 1;
+}
+
+@media (max-width: 720px) {
+  .hero-b {
+    top: 3%;
+    right: 4%;
+    height: 34%;
+    transform: none;
+    opacity: .4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-b__canvas {
+    transition: none;
+  }
+}

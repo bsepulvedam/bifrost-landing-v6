@@ -14,9 +14,9 @@ const hubs = ["index.html", "producciones.html", "soluciones.html", "clientes.ht
 const publicPages = [...hubs, ...servicePages, ...solutionPages];
 const pages = [...publicPages, ...draftPages];
 const clientVideos = new Set(brands.map(brand => "assets/clientes/videos/" + brand + ".mp4"));
-const publicAssets = ["assets/bifrost-logo.png", "assets/bifrost-footer.png",
+const publicAssets = ["assets/bifrost-logo.png", "assets/bifrost-footer.png", "assets/brand/bifrost-b.svg",
   ...brands.flatMap(brand => ["assets/clientes/posters/" + brand + ".webp", "assets/clientes/logos/" + brand + ".svg"])];
-const publicFiles = new Set([...publicPages, ...publicAssets, "styles.css", "script.js", "robots.txt"]);
+const publicFiles = new Set([...publicPages, ...publicAssets, "styles.css", "script.js", "hero-energy.js", "robots.txt"]);
 const copiedExpected = new Set([...publicFiles, "deploy/nginx.conf"]);
 const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const errors = [];
