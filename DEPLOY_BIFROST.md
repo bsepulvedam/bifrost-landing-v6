@@ -34,12 +34,17 @@ La lista pública incluye 16 páginas, `robots.txt`, CSS, JavaScript, las dos im
 
 En una configuración autorizada, montar un directorio persistente de solo lectura en `/srv/bifrost/assets/clientes/videos/` con `adidas.mp4`, `samsung.mp4`, `hbo-max.mp4`, `salcobrand.mp4` y `score.mp4`. Mantener los archivos legibles por Nginx y verificar HTTP 206 con una solicitud de rango. En una imagen sin ese montaje, el carrusel y los pósteres funcionan y los reproductores informan que el video no está disponible al intentar abrirlo.
 
+## Archivos públicos (lista blanca)
+
+Todo archivo que se publique debe declararse en tres lugares que la CI compara: líneas `COPY` del `Dockerfile`, entradas `!ruta` de `.dockerignore` y `publicFiles`/`publicAssets` de `scripts/validate-frontend.mjs`. Desde el 30-11-2026 se publican además `bifrost-stage.js`, `assets/brand/bifrost-b.svg` y `assets/brand/bifrost-b-sdf.png`; `hero-energy.js` se eliminó. La CSP no cambia: el efecto WebGL usa solo recursos del mismo origen y CSSOM, sin estilos ni scripts inline.
+
 ## Validación y publicación
 
 Comprobaciones sin dependencias npm:
 
 ```sh
 node --check script.js
+node --check bifrost-stage.js
 node scripts/validate-frontend.mjs
 git diff --check
 ```

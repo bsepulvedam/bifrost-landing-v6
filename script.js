@@ -4,23 +4,21 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (clientSlider) {
   const section = clientSlider.closest(".clients");
-  const toggle = section.querySelector(".slider-toggle");
-  const hint = document.getElementById("sliderHint");
   const cards = Array.from(clientSlider.querySelectorAll(".client-card"));
   const interval = 3000;
   const touchPointers = new Set();
   let timer;
   let inView = false;
   let hovered = false;
-  let userPaused = false;
-  let motionOptIn = false;
   let touchReadyAt = 0;
   let dragPointerId = null;
   let dragStartX = 0;
   let dragStartScroll = 0;
   let ignorePointerClick = false;
 
-  const motionPaused = () => reducedMotion.matches && !motionOptIn;
+  /* Sin botón de pausa (decisión D-19): se detiene con hover, foco, toque o arrastre,
+     con la pestaña oculta y siempre con "reducir movimiento". */
+  const motionPaused = () => reducedMotion.matches;
   const scrollBehavior = () => reducedMotion.matches ? "auto" : "smooth";
 
   function step(direction, wrap = false) {
@@ -37,7 +35,7 @@ if (clientSlider) {
 
   function schedule() {
     window.clearTimeout(timer);
-    if (userPaused || motionPaused() || !inView || document.hidden || hovered ||
+    if (motionPaused() || !inView || document.hidden || hovered ||
         clientSlider.scrollWidth <= clientSlider.clientWidth + 3 ||
         section.contains(document.activeElement) || dragPointerId !== null || touchPointers.size) {
       return;
@@ -48,27 +46,7 @@ if (clientSlider) {
     }, Math.max(interval, touchReadyAt - performance.now()));
   }
 
-  function updateToggle() {
-    const paused = userPaused || motionPaused();
-    toggle.hidden = false;
-    toggle.setAttribute("aria-pressed", String(paused));
-    toggle.textContent = paused ? "Reanudar" : "Pausar";
-    hint.textContent = paused
-      ? "El carrusel está en pausa. Puedes deslizarlo o usar las flechas del teclado."
-      : "El carrusel avanza solo. Puedes pausarlo, deslizarlo o usar las flechas del teclado.";
-  }
-
-  toggle.addEventListener("click", () => {
-    userPaused = !(userPaused || motionPaused());
-    motionOptIn = !userPaused && reducedMotion.matches;
-    updateToggle();
-    schedule();
-  });
-  reducedMotion.addEventListener("change", () => {
-    motionOptIn = false;
-    updateToggle();
-    schedule();
-  });
+  reducedMotion.addEventListener("change", schedule);
   section.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "touch") {
       hovered = true;
@@ -160,7 +138,7 @@ if (clientSlider) {
     }
   });
 
-  updateToggle();
+  schedule();
 }
 
 document.querySelectorAll(".has-sub").forEach((item) => {
@@ -181,11 +159,18 @@ document.querySelectorAll(".has-sub").forEach((item) => {
 
 document.querySelectorAll(".client-project").forEach((project) => {
   const video = project.querySelector(".client-video");
+  const media = project.querySelector(".client-media");
   const status = project.querySelector(".client-video-status");
+  /* El texto sobre el póster se oculta solo mientras el video se reproduce.
+     Si el video falla no se emite "pause", por eso también se revisa el error. */
+  const syncCaption = () => {
+    media.classList.toggle("is-playing", !video.paused && !video.ended && !video.error);
+  };
   const showPlaybackError = () => {
     status.textContent = "Este video no está disponible en este momento.";
   };
 
+  for (const type of ["play", "pause", "ended", "error"]) video.addEventListener(type, syncCaption);
   video.addEventListener("error", showPlaybackError);
   if (video.error) {
     showPlaybackError();
@@ -202,4 +187,31 @@ if (!reducedMotion.matches) {
   } catch {
     /* Con el almacenamiento bloqueado, el logo conserva su estado normal. */
   }
+}
+
+/* Timecode decorativo del visor de Servicios. */
+document.querySelectorAll("[data-timecode]").forEach((el) => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const start = performance.now();
+  const pad = (n) => String(n).padStart(2, "0");
+  let visible = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(el);
+  window.setInterval(() => {
+    if (!visible || document.hidden) return;
+    const t = (performance.now() - start) / 1000;
+    el.textContent = pad(Math.floor(t / 3600)) + ":" + pad(Math.floor(t / 60) % 60) + ":" +
+      pad(Math.floor(t) % 60) + ":" + pad(Math.floor((t % 1) * 24));
+  }, 1000 / 24);
+});
+
+/* Liquid glass: el reflejo de cada cápsula sigue al cursor (solo punteros finos). */
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const glass = ".info-card, .client-tile, .team-card, .feature-grid > *, .steps > *, .cta-band__content";
+  document.addEventListener("pointermove", (event) => {
+    const card = event.target instanceof Element ? event.target.closest(glass) : null;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--gx", ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + "%");
+    card.style.setProperty("--gy", ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + "%");
+  }, { passive: true });
 }

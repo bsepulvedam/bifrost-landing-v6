@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" href="assets/bifrost-logo.png">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
-    <script src="hero-energy.js" defer></script>
+    <script src="bifrost-stage.js" defer></script>
     <script type="application/ld+json">
       {
       "@context": "https://schema.org",
@@ -101,6 +101,7 @@
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
     <div class="site">
+      <canvas class="b-stage" aria-hidden="true"></canvas>
       <header class="site-header" data-capsule="GLB-HEAD">
         <a class="brand-area" href="index.html" aria-label="Bifröst, inicio" aria-current="page"><span class="brand">
             <img src="assets/bifrost-logo.png" alt="" width="519" height="457"></span></a>
@@ -145,7 +146,7 @@
       </header>
       <main id="contenido" tabindex="-1">
         <section class="hero" data-capsule="INI-01">
-          <div class="hero-b" data-capsule="INI-01.B" aria-hidden="true"><canvas class="hero-b__canvas"></canvas></div>
+          <div class="hero-b" data-capsule="INI-01.B" aria-hidden="true"></div>
           <div class="page-hero__content">
             <p class="section-kicker">Bifröst Content Creative Studio</p>
             <h1>Productora audiovisual e IA en Santiago</h1>
@@ -155,41 +156,77 @@
           </div>
         </section>
 
-        <section class="clients" data-capsule="INI-02" id="clientes">
+        <section class="clients" data-capsule="INI-02" id="clientes" data-b-frame="1">
           <div class="clients__heading">
             <div>
               <h2 class="section-title">Clientes</h2>
               <p class="section-lead">Marcas, productoras e instituciones que han confiado en nosotros.</p>
-            </div><button type="button" class="slider-toggle" aria-pressed="false" aria-controls="clientSlider" hidden>Pausar</button>
+            </div>
           </div>
           <div class="client-slider" id="clientSlider" role="region" aria-roledescription="carrusel" aria-label="Clientes" aria-describedby="sliderHint" tabindex="0">
             <a class="client-card" draggable="false" data-capsule="INI-02.1" data-item="adidas" href="clientes.html#adidas" aria-roledescription="diapositiva" aria-label="1 de 5: Adidas">
               <img class="client-card__poster" src="assets/clientes/posters/adidas.webp" alt="" width="1280" height="720" draggable="false" fetchpriority="high">
               <img class="client-card__logo" src="assets/clientes/logos/adidas.svg" alt="Adidas" width="2000" height="1000" draggable="false">
+              <div class="poster-caption" aria-hidden="true">
+                <span class="poster-caption__title">Adidas</span>
+                <ul class="poster-caption__meta">
+                  <li>Cliente: Adidas</li>
+                </ul>
+              </div>
             </a>
             <a class="client-card" draggable="false" data-capsule="INI-02.2" data-item="samsung" href="clientes.html#samsung" aria-roledescription="diapositiva" aria-label="2 de 5: Samsung">
               <img class="client-card__poster" src="assets/clientes/posters/samsung.webp" alt="" width="1280" height="720" draggable="false" loading="lazy">
               <img class="client-card__logo" src="assets/clientes/logos/samsung.svg" alt="Samsung" width="2000" height="1000" draggable="false" loading="lazy">
+              <div class="poster-caption" aria-hidden="true">
+                <span class="poster-caption__title">Samsung</span>
+                <ul class="poster-caption__meta">
+                  <li>Cliente: Samsung</li>
+                </ul>
+              </div>
             </a>
             <a class="client-card" draggable="false" data-capsule="INI-02.3" data-item="hbo-max" href="clientes.html#hbo-max" aria-roledescription="diapositiva" aria-label="3 de 5: HBO Max">
               <img class="client-card__poster" src="assets/clientes/posters/hbo-max.webp" alt="" width="1280" height="720" draggable="false" loading="lazy">
               <img class="client-card__logo" src="assets/clientes/logos/hbo-max.svg" alt="HBO Max" width="2000" height="1000" draggable="false" loading="lazy">
+              <div class="poster-caption" aria-hidden="true">
+                <span class="poster-caption__title">HBO Max</span>
+                <ul class="poster-caption__meta">
+                  <li>Cliente: HBO Max</li>
+                </ul>
+              </div>
             </a>
             <a class="client-card" draggable="false" data-capsule="INI-02.4" data-item="salcobrand" href="clientes.html#salcobrand" aria-roledescription="diapositiva" aria-label="4 de 5: Salcobrand">
               <img class="client-card__poster" src="assets/clientes/posters/salcobrand.webp" alt="" width="1280" height="720" draggable="false" loading="lazy">
               <img class="client-card__logo" src="assets/clientes/logos/salcobrand.svg" alt="Salcobrand" width="2000" height="1000" draggable="false" loading="lazy">
+              <div class="poster-caption" aria-hidden="true">
+                <span class="poster-caption__title">Salcobrand</span>
+                <ul class="poster-caption__meta">
+                  <li>Cliente: Salcobrand</li>
+                </ul>
+              </div>
             </a>
             <a class="client-card" draggable="false" data-capsule="INI-02.5" data-item="score" href="clientes.html#score" aria-roledescription="diapositiva" aria-label="5 de 5: Score">
               <img class="client-card__poster" src="assets/clientes/posters/score.webp" alt="" width="1280" height="720" draggable="false" loading="lazy">
               <img class="client-card__logo" src="assets/clientes/logos/score.svg" alt="Score" width="2000" height="1000" draggable="false" loading="lazy">
+              <div class="poster-caption" aria-hidden="true">
+                <span class="poster-caption__title">Score</span>
+                <ul class="poster-caption__meta">
+                  <li>Cliente: Score</li>
+                </ul>
+              </div>
             </a>
           </div>
-          <p class="slider-hint" id="sliderHint">Desliza o usa las flechas del teclado para recorrer los clientes.</p>
+          <p class="slider-hint" id="sliderHint">El carrusel avanza solo y se detiene al pasar el cursor o tocarlo. Puedes deslizarlo o usar las flechas del teclado.</p>
           <div class="clients__footer"><a href="clientes.html" class="button">Ver todos los clientes</a>
           </div>
         </section>
 
-        <section class="section" data-capsule="INI-03">
+        <section class="section services-stage" data-capsule="INI-03" data-b-frame="2">
+          <div class="vf" aria-hidden="true">
+            <span class="vf__corner vf__corner--tl"></span><span class="vf__corner vf__corner--tr"></span>
+            <span class="vf__corner vf__corner--bl"></span><span class="vf__corner vf__corner--br"></span>
+            <span class="vf__rec">REC</span><span class="vf__tc" data-timecode>00:00:00:00</span>
+            <span class="vf__meta">BFR · 4K · 24 FPS · IA</span>
+          </div>
           <p class="section-kicker">Qué hacemos</p>
           <h2 class="section-title">Servicios audiovisuales de principio a fin</h2>
           <p class="section-lead">Preproducción, rodaje, edición e IA bajo un mismo equipo.</p>

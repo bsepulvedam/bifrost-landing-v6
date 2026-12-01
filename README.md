@@ -25,6 +25,22 @@ La interfaz es oscura y mantiene una jerarquía simple: un título grande por p�
 
 El movimiento se usa con moderación a propósito. Un enlace responde al pasar el cursor, un botón se hunde un poco al pulsarlo, una card sube apenas de escala y el logo de la cabecera recibe un breve resplandor en la primera visita de la sesión.
 
+### La B de energía (Inicio)
+
+El hero de Inicio muestra la B de Bifröst rellena de energía en movimiento: un shader WebGL propio (`bifrost-stage.js`, sin librerías) mezcla los colores de marca con ruido animado y se desplaza hacia el cursor. La forma de la B viene de `assets/brand/bifrost-b-sdf.png`, un campo de distancia generado desde el vector `assets/brand/bifrost-b.svg`.
+
+Se dibuja en un único `<canvas class="b-stage">` fijo detrás del contenido:
+
+1. En el hero, la B reacciona al cursor.
+2. Al bajar, queda fija en su lugar de la pantalla, se atenúa y se difumina, y el contenido pasa por encima.
+3. Al llegar al footer, viaja hasta quedar centrada detrás del logo final (`assets/bifrost-footer.png`), más nítida.
+
+Arranca después de `load`, así que el H1 sigue siendo el LCP. Se pausa fuera de pantalla o con la pestaña oculta, usa menor resolución y 30 fps en táctiles, y no se activa sin WebGL de alta precisión, sin JavaScript o con `prefers-reduced-motion`. En esos casos se ve la B estática del hero, recortada con máscara CSS.
+
+### Liquid glass
+
+Las cápsulas del sitio (servicios, "Por qué Bifröst", "Cómo trabajamos", fichas, equipo, contacto y franja de CTA) usan un vidrio translúcido sutil: fondo semitransparente, `backdrop-filter` (18 px, 12 px en móvil), borde con luz superior y un reflejo que sigue al cursor (`--gx/--gy` desde `script.js`). Sin soporte de `backdrop-filter` o con `prefers-reduced-transparency`, vuelven a la superficie sólida.
+
 ## Tipografía
 
 El sitio usa fuentes del sistema, definidas en la variable `--font-ui` de `styles.css`:
@@ -55,7 +71,7 @@ Los tiempos y las curvas viven en un pequeño conjunto de variables al inicio de
 | `--motion-slow` | 420 ms | Resplandor del logo y relleno de degradado en la navegación |
 | `--ease-apple` | `cubic-bezier(0.22, 1, 0.36, 1)` | Curva general de las animaciones |
 
-**Tarjetas, botones y navegación.** Al pasar el cursor, el póster se amplía a escala 1.03 dentro de la tarjeta y la capa de contraste se oscurece. Los botones y las píldoras de la navegación tienen estado `:active`. Los enlaces de la navegación suben 2 px en hover y rellenan el fondo con el degradado de la marca desde abajo.
+**Tarjetas, botones y navegación.** Cada póster lleva el nombre de la marca en blanco y una línea gris ("Cliente: …") abajo a la izquierda, al estilo de una sinopsis, con el logo pequeño abajo a la derecha. Al pasar el cursor, el póster se amplía a escala 1.03 dentro de la tarjeta y la capa de contraste se oscurece. Los botones y las píldoras de la navegación tienen estado `:active`. Los enlaces de la navegación suben 2 px en hover y rellenan el fondo con el degradado de la marca desde abajo.
 
 ## Carga inicial
 
@@ -67,7 +83,7 @@ En la primera visita de una sesión, el logo de la cabecera recibe un resplandor
 
 La galería de clientes del inicio no usa ninguna librería. Es un contenedor con `overflow-x: auto` y `scroll-snap`, al que `script.js` añade lo siguiente:
 
-- Avance automático cada tres segundos mientras el carrusel está visible y la pestaña activa. El botón Pausar conserva la elección hasta que la persona seleccione Reanudar.
+- Avance automático cada tres segundos mientras el carrusel está visible y la pestaña activa. No tiene botón de pausa (decisión de diseño D-19 en la bitácora).
 - Pausas temporales durante el hover, el foco, el arrastre y el desplazamiento táctil. Salir del área visible o cambiar de pestaña también detiene el avance.
 - Arrastre con el mouse mediante pointer events. Con el tacto se usa el desplazamiento nativo del navegador.
 - Flechas izquierda y derecha del teclado cuando el contenedor o una tarjeta tiene el foco.
@@ -80,7 +96,10 @@ Cuando el sistema operativo pide reducir el movimiento (`prefers-reduced-motion:
 
 - El logo se muestra sin el resplandor de entrada.
 - Se desactiva el efecto de escala en cards y los desplazamientos en hover.
-- El avance automático empieza pausado. Si se selecciona Reanudar, el avance ocurre sin desplazamiento animado.
+- El carrusel no avanza solo.
+- La B de energía no se anima: se ve estática en el hero.
+
+El carrusel no tiene botón de pausa: se detiene con hover, foco, toque o arrastre. Esto no cumple al pie de la letra WCAG 2.2.2 (pausar contenido que se mueve solo); está documentado como riesgo aceptado en la bitácora.
 
 El primer Tab ofrece un salto al contenido principal. Los enlaces, los botones y el carrusel tienen un indicador de foco. Si JavaScript no está disponible, el carrusel conserva el desplazamiento nativo. Los efectos hover están dentro de `@media (hover: hover)`, así que en pantallas táctiles no se quedan pegados tras tocar.
 
@@ -95,7 +114,8 @@ bifrost-landing-v6/
 ├── assets/
 │   ├── bifrost-logo.png
 │   ├── bifrost-footer.png
-│   └── clientes/          Imágenes y video de la galería
+│   ├── brand/             Vector de la B y su campo de distancia
+│   └── clientes/          Pósteres, logos y videos (los MP4 fuera de Git)
 ├── index.html
 ├── producciones.html
 ├── soluciones.html
@@ -107,7 +127,9 @@ bifrost-landing-v6/
 ├── clientes/              Doce fichas de revisión local
 ├── robots.txt
 ├── styles.css             Estilos de todo el sitio
-├── script.js              Resplandor del logo y carrusel
+├── script.js              Resplandor del logo, carrusel, textos de pósteres y reflejo del vidrio
+├── bifrost-stage.js       B de energía (WebGL) de Inicio
+├── BITACORA_TECNICA_BIFROST.md  Bitácora compartida entre agentes (Codex, Claude Code)
 ├── README.md
 └── .gitignore
 ```
@@ -144,6 +166,8 @@ El diseño usa `clamp()` para tamaños y márgenes, y dos puntos de corte en 720
 La guía de [despliegue](DEPLOY_BIFROST.md) documenta Coolify, el contenedor y la CI. El [inventario multimedia](INVENTARIO_MEDIA_BIFROST.md) registra los archivos y decisiones editoriales pendientes.
 
 ## Estado actual
+
+**30-11-2026.** La rama `feature/frontend-efectos-v1` suma la B de energía, el liquid glass, los textos sobre pósteres, los pósteres nuevos de Adidas, HBO Max y Salcobrand, y el carrusel sin botón de pausa. El detalle de cada cambio, las decisiones y las validaciones está en la [bitácora técnica](BITACORA_TECNICA_BIFROST.md), sección 10. Cualquier agente que trabaje en el repositorio debe leerla y agregar su entrada al terminar.
 
 La versión actual mantiene la estructura original de Bifröst y concentra los últimos cambios en la experiencia de interacción. La tipografía, las transiciones y las microinteracciones comparten ahora un mismo lenguaje de movimiento, sin cambiar la composición general del sitio.
 

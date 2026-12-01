@@ -14,9 +14,9 @@ const hubs = ["index.html", "producciones.html", "soluciones.html", "clientes.ht
 const publicPages = [...hubs, ...servicePages, ...solutionPages];
 const pages = [...publicPages, ...draftPages];
 const clientVideos = new Set(brands.map(brand => "assets/clientes/videos/" + brand + ".mp4"));
-const publicAssets = ["assets/bifrost-logo.png", "assets/bifrost-footer.png", "assets/brand/bifrost-b.svg",
+const publicAssets = ["assets/bifrost-logo.png", "assets/bifrost-footer.png", "assets/brand/bifrost-b.svg", "assets/brand/bifrost-b-sdf.png",
   ...brands.flatMap(brand => ["assets/clientes/posters/" + brand + ".webp", "assets/clientes/logos/" + brand + ".svg"])];
-const publicFiles = new Set([...publicPages, ...publicAssets, "styles.css", "script.js", "hero-energy.js", "robots.txt"]);
+const publicFiles = new Set([...publicPages, ...publicAssets, "styles.css", "script.js", "bifrost-stage.js", "robots.txt"]);
 const copiedExpected = new Set([...publicFiles, "deploy/nginx.conf"]);
 const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const errors = [];
@@ -154,9 +154,8 @@ const players = development.get("clientes.html").filter(({ tag }) => tag === "vi
 check(!homeTags.some(({ tag }) => tag === "video"), "Inicio debe funcionar sin reproductores.");
 check(!homeTags.some(({ attrs }) => hasClass(attrs, "slider-controls") || hasClass(attrs, "home-links")),
   "Inicio conserva controles antiguos del carrusel.");
-check(homeTags.some(({ tag, attrs }) => tag === "button" && hasClass(attrs, "slider-toggle") &&
-  attrs["aria-controls"] === "clientSlider" && "aria-pressed" in attrs && "hidden" in attrs),
-  "Falta el botón de pausa accesible del carrusel.");
+check(!homeTags.some(({ attrs }) => hasClass(attrs, "slider-toggle")),
+  "El carrusel de Inicio no lleva botón de pausa (D-19): se detiene con hover, foco o toque.");
 check(players.length === brands.length, "Clientes debe incluir un reproductor por marca.");
 for (const brand of brands) {
   const src = "assets/clientes/videos/" + brand + ".mp4";

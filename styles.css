@@ -316,10 +316,15 @@ main[tabindex]:focus-visible {
   scroll-snap-type: none;
 }
 
+/* Texto a la izquierda y logo a la derecha, en columnas separadas para que no choquen. */
 .client-card {
   position: relative;
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr) min(22%, 110px);
+  align-items: end;
+  padding: 8% 9%;
+  color: var(--white);
+  text-decoration: none;
   isolation: isolate;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -334,7 +339,8 @@ main[tabindex]:focus-visible {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.28)),
+    radial-gradient(ellipse 42% 52% at 100% 100%, rgba(0, 0, 0, .6) 25%, transparent),
+    var(--poster-veil),
     rgba(0, 0, 0, 0.12);
   pointer-events: none;
   transition: background-color var(--motion-normal) var(--ease-apple);
@@ -349,12 +355,65 @@ main[tabindex]:focus-visible {
   transition: transform var(--motion-normal) var(--ease-apple);
 }
 
+/* Los SVG traen márgenes internos distintos: --logo-x y --logo-y los compensan (en % de la
+   imagen) para que el dibujo quede al borde derecho y sobre la línea base del texto. */
 .client-card__logo {
   z-index: 1;
-  width: 70%;
+  grid-area: 1 / 2;
+  width: 100%;
   height: auto;
+  margin-block-end: .4rem;
+  opacity: .9;
   pointer-events: none;
-  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.8));
+  transform: translate(var(--logo-x, 0%), var(--logo-y, 0%));
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .7));
+}
+
+.client-card[data-item="adidas"] { --logo-x: 24.4%; --logo-y: 15.2%; }
+.client-card[data-item="samsung"] { --logo-x: 10%; --logo-y: 37.7%; }
+.client-card[data-item="hbo-max"] { --logo-x: 26.3%; --logo-y: 15.2%; }
+.client-card[data-item="salcobrand"] { --logo-x: 26.1%; --logo-y: 15%; }
+.client-card[data-item="score"] { --logo-x: 12.8%; --logo-y: 15%; }
+
+/* Texto sobre los pósteres (D-21): carrusel de Inicio y videos de Clientes.
+   Para sumar un dato, agregar un <li> a .poster-caption__meta. */
+/* El velo lineal oscurece el póster; el radial refuerza solo la zona del texto (contraste AA). */
+.client-card,
+.client-media {
+  --poster-veil-ink: .5;
+  --poster-veil-size: 88% 88%;
+  --poster-veil:
+    radial-gradient(ellipse var(--poster-veil-size) at 0% 100%, rgba(0, 0, 0, var(--poster-veil-ink)) 45%, transparent),
+    linear-gradient(to top right, rgba(0, 0, 0, .72), rgba(0, 0, 0, .25) 55%, transparent);
+  --poster-veil-top:
+    radial-gradient(ellipse var(--poster-veil-size) at 0% 0%, rgba(0, 0, 0, var(--poster-veil-ink)) 45%, transparent),
+    linear-gradient(to bottom right, rgba(0, 0, 0, .72), rgba(0, 0, 0, .25) 55%, transparent);
+}
+
+.poster-caption {
+  z-index: 1;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+
+.client-card .poster-caption {
+  grid-area: 1 / 1;
+}
+
+.poster-caption__title {
+  display: block;
+  color: #fff;
+  font: 500 clamp(1.05rem, 1.6vw, 1.35rem)/1.2 var(--font-ui);
+  letter-spacing: -.01em;
+}
+
+.poster-caption__meta {
+  margin: 4px 0 0;
+  padding: 0;
+  color: rgba(245, 245, 243, .62);
+  font-size: .82rem;
+  line-height: 1.75;
+  list-style: none;
 }
 
 @media (hover: hover) {
@@ -408,11 +467,73 @@ main[tabindex]:focus-visible {
   border-top: 1px solid var(--line);
 }
 
-.client-project h3 {
-  margin: 0 0 14px;
-  font-size: clamp(1.45rem, 3.25vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
+.client-media {
+  --poster-veil-size: 480px 300px;
+  position: relative;
+}
+
+/* El foco va por fuera del video para que el velo no lo oscurezca. */
+.client-media .client-video:focus-visible {
+  outline-offset: 2px;
+}
+
+/* El velo se desvanece abajo para no oscurecer los controles del video. */
+.client-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--poster-veil);
+  -webkit-mask-image: linear-gradient(to top, transparent 52px, #000 80px);
+  mask-image: linear-gradient(to top, transparent 52px, #000 80px);
+  pointer-events: none;
+}
+
+.client-media .poster-caption {
+  position: absolute;
+  inset-inline: 9%;
+  inset-block-end: max(80px, 15%);
+}
+
+/* En videos pequeños los controles ocupan la parte baja: el texto pasa arriba para no
+   chocar con ellos ni con el texto propio del póster de HBO Max. */
+@media (max-width: 900px) {
+  .client-card,
+  .client-media {
+    --poster-veil-ink: .66;
+  }
+
+  .client-media {
+    --poster-veil-size: 88% 70%;
+  }
+
+  .client-media::after {
+    background: var(--poster-veil-top);
+  }
+
+  .client-media .poster-caption {
+    inset-block: 5% auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .client-media .poster-caption {
+    inset-block-start: 4px;
+  }
+
+  .client-media .poster-caption__meta {
+    margin-block-start: 0;
+    line-height: 1.4;
+  }
+}
+
+.client-media::after,
+.client-media .poster-caption {
+  transition: opacity var(--motion-normal) var(--ease-apple);
+}
+
+.client-media.is-playing::after,
+.client-media.is-playing .poster-caption {
+  opacity: 0;
 }
 
 .client-video {
@@ -482,6 +603,9 @@ main[tabindex]:focus-visible {
     grid-auto-columns: min(80vw, 420px);
   }
 
+  .client-card {
+    padding-block-end: 5%;
+  }
 
 }
 
@@ -759,8 +883,7 @@ main[tabindex]:focus-visible {
   margin-block-start: 24px;
 }
 
-.button,
-.slider-toggle {
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -784,14 +907,12 @@ main[tabindex]:focus-visible {
   border-color: transparent;
 }
 
-.button:active,
-.slider-toggle:active {
+.button:active {
   transform: scale(.98);
 }
 
 @media (hover: hover) {
-  .button:hover,
-  .slider-toggle:hover {
+  .button:hover {
     border-color: var(--white);
     background-color: rgba(255, 255, 255, .08);
   }
@@ -1174,19 +1295,9 @@ main[tabindex]:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .info-card:hover,
   .client-tile:hover,
-  .button:active,
-  .slider-toggle:active {
+  .button:active {
     transform: none;
   }
-}
-
-.slider-toggle[hidden] {
-  display: none;
-}
-
-.slider-toggle {
-  flex: 0 0 auto;
-  cursor: pointer;
 }
 
 .clients__footer {
@@ -1194,22 +1305,27 @@ main[tabindex]:focus-visible {
 }
 
 /* ==================================================
-   INI-01.B — B con energía en el hero (REF-1)
+   B PORTAL — hero → clientes → servicios
 ================================================== */
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+.b-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-apple);
 }
 
-.hero > .page-hero__content {
-  position: relative;
-  z-index: 1;
-}
+.has-b-stage .b-stage { opacity: 1; }
+.site > header, .site > main, .site > footer { position: relative; z-index: 1; }
+/* El header va sobre main para que los submenús queden visibles y clicables. */
+.site > header { z-index: 2; }
 
-.hero h1 {
-  text-shadow: 0 2px 28px rgba(0, 0, 0, .55);
-}
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero > .page-hero__content { position: relative; z-index: 1; }
+.hero h1 { text-shadow: 0 2px 28px rgba(0, 0, 0, .55); }
 
 .hero-b {
   position: absolute;
@@ -1222,38 +1338,172 @@ main[tabindex]:focus-visible {
   pointer-events: none;
   -webkit-mask: url("assets/brand/bifrost-b.svg") center / contain no-repeat;
   mask: url("assets/brand/bifrost-b.svg") center / contain no-repeat;
-  /* Respaldo sin JS ni WebGL: degradado de marca atenuado sobre negro. */
   background:
     radial-gradient(circle at 30% 30%, rgba(102, 223, 255, .42), transparent 55%),
     radial-gradient(circle at 75% 70%, rgba(155, 109, 255, .5), transparent 60%),
     radial-gradient(circle at 70% 25%, rgba(255, 208, 217, .28), transparent 50%),
     #050508;
+  transition: opacity 500ms var(--ease-apple);
 }
 
-.hero-b__canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 900ms var(--ease-apple);
+/* Con el escenario activo, el canvas dibuja la B: el respaldo queda invisible pero medible. */
+.has-b-stage .hero-b { opacity: 0; }
+
+:root { --b-frame-inset: min(40px, 2.5vw); }
+@media (max-width: 720px) { :root { --b-frame-inset: 8px; } }
+
+.has-b-stage .clients { background: transparent; }
+.has-b-stage .site-footer { background: transparent; }
+.clients {
+  padding-block-end: clamp(28px, 4vw, 56px);
+  margin-block-end: clamp(28px, 4vw, 56px);
 }
 
-.hero-b.is-live .hero-b__canvas {
+/* Servicios: interfaz tipo visor de cámara. */
+.services-stage {
+  position: relative;
+  padding-block-start: clamp(64px, 7vw, 96px);
+  padding-block-end: clamp(40px, 6vw, 80px);
+}
+.vf { position: absolute; inset: -18px var(--b-frame-inset) 0; pointer-events: none; }
+.vf__corner { position: absolute; width: 26px; height: 26px; border: 0 solid rgba(245, 245, 243, .7); }
+.vf__corner--tl { top: 22px; left: 22px; border-width: 2px 0 0 2px; }
+.vf__corner--tr { top: 22px; right: 22px; border-width: 2px 2px 0 0; }
+.vf__corner--bl { bottom: 22px; left: 22px; border-width: 0 0 2px 2px; }
+.vf__corner--br { bottom: 22px; right: 22px; border-width: 0 2px 2px 0; }
+.vf__rec, .vf__tc, .vf__meta {
+  position: absolute;
+  top: 26px;
+  font: 600 .72rem/1 var(--font-ui);
+  letter-spacing: .14em;
+  color: rgba(245, 245, 243, .75);
+  font-variant-numeric: tabular-nums;
+}
+.vf__rec { right: 58px; color: #ffd0d9; }
+.vf__rec::before {
+  content: "";
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #ff4d6d;
+  box-shadow: 0 0 10px #ff4d6d;
+  animation: vf-blink 1.2s steps(2, jump-none) infinite;
+}
+.vf__tc { right: 128px; }
+.vf__meta { top: auto; bottom: 28px; left: 58px; color: rgba(245, 245, 243, .45); }
+@keyframes vf-blink { 50% { opacity: .15; } }
+
+.services-stage > :not(.vf) { position: relative; }
+.services-stage > .section-kicker { padding-top: 0; }
+
+@media (max-width: 720px) {
+  .hero-b { top: 3%; right: 4%; height: 34%; transform: none; opacity: .4; }
+  .vf__meta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vf__rec::before { animation: none; }
+}
+
+/* ==================================================
+   LIQUID GLASS sutil (D-20)
+   Superficies translúcidas con desenfoque del fondo (la B de energía pasa por detrás),
+   borde con luz superior y un reflejo que sigue al cursor (--gx/--gy desde script.js).
+================================================== */
+:root {
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .018) 42%, rgba(255, 255, 255, .04)), rgba(14, 14, 20, .46);
+  --glass-border: rgba(255, 255, 255, .13);
+  --glass-border-hover: rgba(255, 255, 255, .26);
+  --glass-blur: 18px;
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(255, 255, 255, .04), 0 14px 34px rgba(0, 0, 0, .32);
+}
+
+.info-card,
+.client-tile,
+.team-card,
+.contact-aside,
+.feature-grid > *,
+.steps > *,
+.cta-band__content {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+}
+
+/* La franja de contacto conserva su tinte de marca bajo el vidrio. */
+.cta-band__content {
+  background: radial-gradient(circle at top right, rgba(155, 109, 255, .16), transparent 44%),
+    radial-gradient(circle at bottom left, rgba(102, 223, 255, .08), transparent 47%), var(--glass-bg);
+}
+
+/* Las columnas de "Por qué Bifröst" y "Cómo trabajamos" pasan de línea superior a cápsula. */
+.feature-grid > *,
+.steps > * {
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: clamp(16px, 1.8vw, 22px);
+}
+
+/* Reflejo: brillo suave que sigue al cursor dentro de la cápsula. */
+.info-card::after,
+.client-tile::after,
+.team-card::after,
+.feature-grid > *::after,
+.steps > *::after,
+.cta-band__content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, .09), transparent 55%);
+  opacity: .55;
+  pointer-events: none;
+  transition: opacity var(--motion-normal) var(--ease-apple);
+}
+
+.info-card:hover,
+.client-tile:hover,
+.feature-grid > *:hover,
+.steps > *:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.info-card:hover::after,
+.client-tile:hover::after,
+.team-card:hover::after,
+.feature-grid > *:hover::after,
+.steps > *:hover::after,
+.cta-band__content:hover::after {
   opacity: 1;
 }
 
-@media (max-width: 720px) {
-  .hero-b {
-    top: 3%;
-    right: 4%;
-    height: 34%;
-    transform: none;
-    opacity: .4;
+/* El hover de las cápsulas de vidrio no vuelve a la superficie sólida. */
+@media (hover: hover) {
+  .info-card:hover,
+  .client-tile:hover {
+    background: linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03) 42%, rgba(255, 255, 255, .055)), rgba(18, 18, 26, .5);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-b__canvas {
-    transition: none;
+@media (max-width: 720px) {
+  :root { --glass-blur: 12px; }
+}
+
+/* Sin soporte de backdrop-filter o con transparencia reducida: superficie sólida. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .info-card, .client-tile, .team-card, .contact-aside, .feature-grid > *, .steps > *, .cta-band__content {
+    background: var(--surface);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .info-card, .client-tile, .team-card, .contact-aside, .feature-grid > *, .steps > *, .cta-band__content {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

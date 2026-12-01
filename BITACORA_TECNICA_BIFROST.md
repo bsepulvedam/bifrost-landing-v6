@@ -4,7 +4,7 @@ Documento vivo y compartido entre los agentes que trabajan el frontend (Codex, C
 Cada sesión de trabajo agrega una entrada al **Registro de sesiones** (sección 9) antes de terminar.
 Este archivo complementa la auditoría editorial y visual del 29-11-2026 (ChatGPT/Codex); no la reemplaza.
 
-**Último agente en trabajar:** Claude Code (Claude Opus 5.5) — 2026-11-29 21:33, checkpoint de REF-1 v1 (6.2).
+**Último agente en trabajar:** Codex (GPT-6) — 30-11-2026 21:24 CLT, validación de la entrega a staging.
 
 ---
 
@@ -650,6 +650,199 @@ document.querySelectorAll("[data-timecode]").forEach((el) => {
 - Safari/iOS y Firefox sin probar.
 - El texto del visor (`4K · 24 FPS`) es decorativo pero afirma una capacidad: confirmar que corresponde al equipo de Bifröst o cambiarlo.
 
+### 6.4 REF-1 v2.1 — correcciones tras la primera revisión técnica (29-11-2026 21:40)
+
+Aplicadas directamente por Claude (claude.ai) sobre el árbol de trabajo de `feature/frontend-efectos-v1` (sin commit), en `bifrost-stage.js` y `styles.css`. No se tocaron `index.html` ni `script.js`.
+
+| Punto reportado | Corrección |
+|---|---|
+| Precisión `mediump` en GPU móviles | El shader usa `highp`. Si el equipo no tiene `highp` en fragmentos (`getShaderPrecisionFormat`), el escenario **no se activa** y quedan los respaldos CSS. El desplazamiento del ruido por scroll se acota con `mod(…, 64)`. |
+| Legibilidad al ~40 % del recorrido | La B intermedia es más chica (50 % del ancho / 58 % del alto de pantalla), se vacía antes (`hollow` 0,18 → 0,5) y la B rellena se atenúa hasta 55 % mientras viaja (`u_fillDim`). Menos menta casi blanca y brillo máximo acotado. |
+| Tramos oscuros del marco | Brillo mínimo del contorno (`energy ≥ 0,5`); el marco brilla menos que antes (+60 % en vez de +90 %). |
+| Corte visible del halo interior | El halo se desvanece suavemente antes del límite de cálculo (`glowW`). |
+| El carrusel tapa los lados del marco | `clip-path` en `.clients .client-slider`: las tarjetas quedan dentro de la ventana. Variable única `--b-frame-inset` (CSS) que también lee el JS. |
+| Espacio vacío en Servicios | `padding-block-start` propio en `.services-stage` y sin `padding-top` extra en el kicker. |
+| Marcos casi pegados con movimiento reducido | `margin-block-end` en `.clients`. |
+
+Se mantiene el ajuste de la sesión de VS Code: `.site > header { z-index: 2; }` (submenús).
+
+Validado en Chrome headless con la CSP real (1366×768, 1280×720 y 390×844), sin errores. Videos: `b-portal-v2-1-escritorio.mp4`, `b-portal-v2-1-movil.mp4` (entregados por chat). Pendiente: reconstruir Docker y revisar en equipos reales.
+
+### 6.5 REF-1 v2.2 — el marco final queda fijo y difuminado (30-11-2026 14:48)
+
+**Pedido (Enzo):** que el logo no pase de sección en sección; dejar solo el último fotograma de la animación, atrás, al final de la transición, y que se mantenga difuminado mientras se sigue bajando.
+
+**Cambio (solo `bifrost-stage.js`, sin commit):**
+
+- Se eliminó el traslado del marco de Clientes a Servicios.
+- Al terminar la transición (`t = 1`), el marco queda **fijo en pantalla** en su posición de calce con Clientes (centrado verticalmente), detrás del contenido. Clientes y el resto de la página pasan por encima.
+- Durante los siguientes 0,6 alturas de pantalla de scroll, el marco se difumina (`u_blur` 0 → 1: borde suave de ~26 px, halo más amplio, 55 % menos de intensidad). La energía sigue moviéndose.
+- Se apaga gradualmente cuando el footer entra en pantalla.
+- El canvas dibuja mientras `main` está visible (antes solo hasta Servicios). Con el marco ya difuminado baja a 30 fps.
+- Sin cambios en HTML ni CSS. `data-b-frame="2"` queda solo para el respaldo estático y el visor de Servicios.
+
+Validado en Chrome headless con la CSP real, recorrido completo de Inicio en 1280×720 y 390×844, sin errores. Videos: `b-portal-v2-2-escritorio.mp4`, `b-portal-v2-2-movil.mp4` (por chat).
+
+### 6.6 REF-1 v2.3 — se retira el marco: la B queda fija y difuminada (30-11-2026 14:55)
+
+**Pedido (Enzo):** eliminar la conversión en marco; dejar solo la B, como se ve hasta el segundo 0:02 del video de v2.2.
+
+**Cambios (sin commit):**
+
+- `bifrost-stage.js`: la B rellena queda **fija en su posición del hero** dentro de la pantalla, detrás del contenido. Al bajar (primeros 0,8 altos de pantalla) se atenúa (hasta 55 %) y se difumina (`u_blur`); se apaga al entrar el footer. Sin vaciado, sin marco, sin viaje entre secciones. Se eliminaron `frameRect`, la interpolación de rectángulos y la dependencia de `[data-b-frame]`; el shader conserva `u_hollow`/`u_morph` fijos en 0 por si se quiere recuperar el marco.
+- `styles.css`: se eliminaron los marcos estáticos de respaldo (`[data-b-frame]::before`) y el recorte del carrusel (`clip-path`); el carrusel de Clientes vuelve a ir de borde a borde. `.services-stage` pasa a tener su propio `position: relative` (lo necesita el visor).
+- `index.html`: sin cambios obligatorios. Los atributos `data-b-frame` quedan sin uso y pueden retirarse. El visor de Servicios (REC/timecode) sigue: decisión pendiente D-16.
+- Con movimiento reducido o sin WebGL: B estática del hero (máscara CSS), sin marcos.
+
+Validado en Chrome headless con la CSP real, Inicio completo en 1280×720 y 390×844, sin errores. Videos: `b-fija-v2-3-escritorio.mp4`, `b-fija-v2-3-movil.mp4` (por chat).
+
+### 6.7 REF-1 v2.4 — la B acompaña hasta el final y se ubica detrás del logo del footer (30-11-2026 15:07)
+
+**Pedido (Enzo):** v2.3 aprobado ("quedó perfecto"). Que el efecto llegue hasta el final de la página, pase por detrás de la zona de contacto y termine centrado detrás del logo final de Bifröst, haciendo contraste.
+
+**Cambios (sin commit):**
+
+- `bifrost-stage.js`: ya no se apaga en el footer. Cuando el footer entra en pantalla, la B viaja desde su posición fija hasta quedar centrada detrás de la cara frontal de la B de `assets/bifrost-footer.png`, 1,7 veces su alto; recupera nitidez (difuminado 1 → 0,2) e intensidad. La posición del logo dentro del PNG está en la constante `LOGO` (`cx 0.492`, `cy 0.622`, `h 0.617`): si se cambia esa imagen, recalcularla. El canvas dibuja mientras hero, `main` o footer estén visibles.
+- `styles.css`: `.has-b-stage .site-footer { background: transparent; }` (sin escenario activo, el footer conserva su fondo negro).
+
+Validado en Chrome headless con la CSP real, recorrido completo hasta el final en 1280×720 y 390×844, sin errores. Videos: `b-footer-v2-4-escritorio.mp4`, `b-footer-v2-4-movil.mp4` (por chat). En móvil el logo final es pequeño (ancho de pantalla) y la B detrás también.
+
+### 6.8 Ajustes de Inicio — pósteres, carrusel sin pausa, sin galería y liquid glass (30-11-2026 20:09)
+
+**Pedido (Enzo):** REF-1 v2.4 aprobado ("quedó perfecto"). Nuevos ajustes:
+
+1. **Pósteres de clientes** (`assets/clientes/posters/*.webp`, WebP 1280×720, Lanczos, calidad 82, mismos nombres):
+   - Adidas → fotograma 0:29. HBO Max → 0:01. Salcobrand → 0:26.
+   - Samsung y Score sin cambios.
+   - Nota: el póster de HBO Max (0:01) tiene el texto "¡VUELVEN LOS CLÁSICOS!" quemado en el video, y el logo superpuesto queda encima de ese texto.
+2. **Galería "Hecho con IA" retirada** de `index.html` (bloque `review-local`) y sus estilos (`.ai-gallery`, `.ai-card`). El visor de Servicios se mantiene (D-16 sigue abierta).
+3. **Carrusel sin botón de pausa (D-19):** se eliminó `.slider-toggle` (HTML, CSS y JS). Avanza solo cada 3 s; se detiene con hover, foco de teclado, toque o arrastre, pestaña oculta y siempre con "reducir movimiento". Texto de ayuda actualizado. El validador ahora exige que **no** exista el botón.
+   - Riesgo de accesibilidad: WCAG 2.2.2 (Pausar, detener, ocultar) pide un mecanismo explícito para pausar contenido que se mueve solo más de 5 s. Las pausas automáticas lo mitigan, pero no lo cumplen al pie de la letra. Decisión de Enzo.
+4. **Liquid glass sutil (D-20)** en `.info-card`, `.client-tile`, `.team-card`, `.contact-aside`, columnas de `.feature-grid` y `.steps`, y `.cta-band__content`. El CSS es compartido, así que aplica a todo el sitio:
+   - Fondo translúcido con degradado, `backdrop-filter: blur(18px) saturate(150%)` (12 px en móvil), borde con luz superior y sombra suave.
+   - Reflejo radial que sigue al cursor (`--gx/--gy` vía CSSOM desde `script.js`, solo en punteros finos).
+   - "Por qué Bifröst" y "Cómo trabajamos" pasan de columnas con línea superior a cápsulas.
+   - Respaldos: sin `backdrop-filter` o con `prefers-reduced-transparency`, superficie sólida.
+   - Costo: el desenfoque se recalcula sobre la B animada; medir fluidez en equipos modestos.
+
+**Pendiente (D-21):** títulos sobre los pósteres (carrusel de Inicio y fichas de la página Clientes) con el estilo de la referencia "sinopsis Moisés": título blanco con simbología similar y descripción gris ("Cliente: Adidas"). **La imagen de referencia no llegó adjunta**; se implementa al recibirla.
+
+**Archivos (sin commit):** `index.html`, `styles.css`, `script.js`, `scripts/validate-frontend.mjs`, `assets/clientes/posters/{adidas,hbo-max,salcobrand}.webp`.
+
+Validado en Chrome headless con la CSP real (1366×768): Clientes, Servicios, Por qué Bifröst, Cómo trabajamos y CTA, más hover del reflejo; sin errores. No se corrió el validador completo en esta sesión (sin shell local).
+
+### 6.9 D-21 — Títulos sobre pósteres estilo "sinopsis" (especificación, 30-11-2026 20:16)
+
+**Referencia (Enzo):** grilla de fichas de películas con foto oscura a sangre y texto superpuesto a la izquierda: **título blanco** (sans geométrica redondeada, peso medio, ~20 px) y debajo **líneas de datos en gris** más chicas con interlineado amplio ("Director: …", "Duración: …", "Género: …"). La referencia no lleva logos; en Bifröst se mantienen pequeños abajo a la derecha (D-22). Imagen guardada como `referencia-sinopsis.png` (entregada por chat, no va al repo).
+
+**Contenido por ahora:** título = nombre de la marca; una línea gris `Cliente: <Marca>`. Más adelante se agregarán líneas (pieza, año, servicio…), por eso la descripción es una lista ampliable. Cuando se identifique cada pieza (comentarios `[[PENDIENTE…]]` de `clientes.html`), el título pasará a ser el nombre de la pieza.
+
+| Marca | Título | Línea gris |
+|---|---|---|
+| adidas | Adidas | Cliente: Adidas |
+| samsung | Samsung | Cliente: Samsung |
+| hbo-max | HBO Max | Cliente: HBO Max |
+| salcobrand | Salcobrand | Cliente: Salcobrand |
+| score | Score | Cliente: Score |
+
+**Estilo (común, en `styles.css`):**
+
+- Bloque `.poster-caption` a la izquierda (≈ 9–12 % del ancho), anclado abajo a la izquierda en el carrusel y centrado-bajo en el reproductor de Clientes, `pointer-events: none`.
+- Título `.poster-caption__title`: `color: #fff`, `font: 500 clamp(1.05rem, 1.6vw, 1.35rem)/1.2 var(--font-ui)`, `letter-spacing: -.01em`. Fuente del sistema (la CSP no permite fuentes externas; una fuente redondeada tipo Quicksand solo si se aloja en el repo y se decide aparte).
+- Líneas `.poster-caption__meta`: `color: rgba(245, 245, 243, .62)`, `font-size: .82rem`, `line-height: 1.75`, sin margen entre líneas.
+- Contraste: velo `linear-gradient(to top right, rgba(0,0,0,.72), rgba(0,0,0,.25) 55%, transparent)` sobre el póster, debajo del texto. El gris de la referencia es muy tenue: aquí se sube para alcanzar contraste AA sobre el velo.
+- Sin `style=""` en el HTML (CSP).
+
+**Inicio — carrusel (`index.html`, cada `.client-card`):**
+
+- Agregar dentro del enlace, después de las imágenes: `<span class="poster-caption" aria-hidden="true"><span class="poster-caption__title">Adidas</span><span class="poster-caption__meta">Cliente: Adidas</span></span>`. `aria-hidden` porque el enlace ya tiene `aria-label`.
+- Logos SVG (D-22): se **conservan, pequeños, abajo a la derecha** de cada tarjeta (`.client-card__logo`): ancho ≈ 14–18 % de la tarjeta (máx. ~110 px en escritorio, ~72 px en móvil), margen interior igual al del texto, opacidad ~0,9 y una sombra suave para separarlos de fotos claras. Alineados con la base del bloque de texto.
+- El validador revisa los logos del carrusel: se mantienen, así que esa regla no cambia.
+
+**Clientes (`clientes.html`, cada `.client-project`):**
+
+- Envolver el `<video>` en `<div class="client-media">` (posición relativa) y agregar dentro el mismo `.poster-caption` (`aria-hidden="true"`), ubicado a media altura hacia abajo para no tapar los controles.
+- El `<h3>` de cada proyecto pasa a `visually-hidden` (lo sigue usando `aria-labelledby`), porque el título ahora se ve sobre la imagen.
+- En `script.js`: al evento `play` del video, agregar `.is-playing` a `.client-media` y ocultar el texto con una transición de opacidad; al `pause`/`ended` volver a mostrarlo.
+
+**Criterios:** texto legible sobre los 5 pósteres (revisar en especial Adidas en blanco y negro y HBO Max, que trae texto propio); sin desbordes a 320 px; los controles del video siguen clicables; validador y Docker en verde.
+
+## 10. Entrega a Codex — publicar en staging (30-11-2026 21:06)
+
+**Aprobado por Enzo:** todo lo descrito en 6.3–6.9 con las diferencias registradas por la sesión de VS Code (entrada 20:57). Codex se encarga de GitHub y del despliegue en el VPS.
+
+### 10.1 Estado de partida (verificar con `git fetch` antes de actuar)
+
+| Elemento | Valor conocido |
+|---|---|
+| Rama de trabajo | `feature/frontend-efectos-v1` @ `fb1bb38` (igual en `origin`) + **cambios sin commit** en el árbol local |
+| Rama que despliega staging (Coolify, manual) | `feature/arquitectura-bifrost-v1` @ `2d6381d` (último dato; confirmar) |
+| Staging | `staging.bifrost.digital`, HTTP Basic, contenedor Nginx :8080 tras Traefik |
+| Commits ya en `origin` desde `2d6381d` | `f9946f4` (Fase 0: bitácora, vector de la B, CI) · `fb1bb38` (REF-1 v1, checkpoint) |
+
+### 10.2 Cambios para publicar (desde lo que hoy está en staging)
+
+| Área | Cambio | Detalle |
+|---|---|---|
+| Hero / Inicio | B de Bifröst con energía WebGL que sigue al cursor; al bajar queda fija detrás, se atenúa y difumina; termina centrada detrás del logo del footer | 6.3–6.7 |
+| Carrusel de Inicio | Sin botón de pausa (avance cada 3 s, pausa con hover/foco/toque) | 6.8, D-19 |
+| Carrusel de Inicio | Texto estilo sinopsis (marca en blanco + "Cliente: X" en gris) y logo pequeño abajo a la derecha | 6.9, D-21, D-22 |
+| Pósteres | Adidas 0:29, HBO Max 0:01, Salcobrand 0:26 (mismos nombres de archivo) | 6.8, D-18 |
+| Clientes | Mismo texto sobre cada video; se oculta al reproducir; `h3` visualmente oculto | 6.9 |
+| Todo el sitio | Liquid glass sutil en las cápsulas; header con `z-index: 2` (submenús) | 6.8 |
+| Retirado | Galería "Hecho con IA" y `hero-energy.js` | 6.8, 6.6 |
+| CI | `node --check bifrost-stage.js`; validador exige que no exista el botón de pausa; bitácora con 404 | 6.1, 6.8 |
+| Documentación | `README.md`, `DEPLOY_BIFROST.md` y esta bitácora actualizados | — |
+
+Sin cambios: CSP y `deploy/nginx.conf`, autenticación, dominio, Coolify, montaje de videos (sigue pendiente), CRM.
+
+### 10.3 Archivos del commit
+
+Agregar **solo por ruta**:
+
+```
+index.html  clientes.html  styles.css  script.js  bifrost-stage.js
+assets/brand/bifrost-b-sdf.png
+assets/clientes/posters/adidas.webp  assets/clientes/posters/hbo-max.webp  assets/clientes/posters/salcobrand.webp
+Dockerfile  .dockerignore  scripts/validate-frontend.mjs  .github/workflows/frontend.yml
+README.md  DEPLOY_BIFROST.md  BITACORA_TECNICA_BIFROST.md
+hero-energy.js   (eliminación, ya preparada con git rm)
+```
+
+**No agregar:** `.gitignore` (cambio local), `AUDITORIA_BIFROST_V1.md`, `crm/`, `auditoria-crm/`, `.claude/`, `Claude outputs/`, `assets/clientes/videos/`. Revisar `git status` y `git diff --cached --stat` antes del commit: si aparece otro archivo, detenerse y preguntar.
+
+### 10.4 Pasos
+
+1. `git fetch origin`; confirmar 10.1. Si `feature/arquitectura-bifrost-v1` avanzó, detenerse e informar.
+2. `node --check script.js`, `node --check bifrost-stage.js`, `node scripts/validate-frontend.mjs`, `git diff --check` y `docker build` local.
+3. Commit en `feature/frontend-efectos-v1` con la entrada de sesión en la sección 9; push; esperar CI en verde.
+4. Integrar en la rama de staging: `git switch feature/arquitectura-bifrost-v1` y `git merge --ff-only feature/frontend-efectos-v1` (debe ser *fast-forward*; si no lo es, detenerse). Push; esperar CI en verde.
+5. En Coolify, **Deploy manual** del recurso de staging. Confirmar que despliega el SHA del paso 4.
+6. Verificación en `https://staging.bifrost.digital/` (con credenciales):
+   - `/healthz` → 200; sin credenciales → 401.
+   - 200 en `bifrost-stage.js`, `assets/brand/bifrost-b.svg`, `assets/brand/bifrost-b-sdf.png`; 404 en `hero-energy.js` y `BITACORA_TECNICA_BIFROST.md`.
+   - Cabecera CSP igual que antes; consola del navegador sin errores ni violaciones de CSP.
+   - Inicio: B con energía en el hero, sigue al cursor, se difumina al bajar y termina detrás del logo del footer. Pósteres nuevos visibles (si se ven los antiguos, recargar sin caché).
+   - Carrusel sin botón de pausa y con textos/logos; Clientes con texto sobre cada video. Los MP4 siguen sin montar: el aviso de video no disponible es esperado.
+   - Revisar en un celular real.
+7. Registrar SHA desplegado, resultado de CI y de la verificación en la sección 9.
+
+**Vuelta atrás:** redeploy en Coolify del SHA anterior (`2d6381d`) o `git revert` del rango en la rama de staging. No reescribir historia publicada.
+
+**Prohibido en esta entrega:** tocar `main` o `develop`, cambiar configuración de Coolify/Traefik/firewall/DNS/autenticación, publicar puertos, modificar el CRM.
+
+### 10.5 Riesgos y pendientes conocidos
+
+- Sin probar en equipos reales: fluidez de la B y del liquid glass (el desenfoque se recalcula sobre el canvas animado), Safari/iOS, Firefox y Android; LCP/CLS/INP por medir.
+- WCAG 2.2.2: carrusel sin botón de pausa (riesgo aceptado, D-19).
+- El borde de foco de `.client-card` queda tapado por el póster al navegar con teclado (pendiente).
+- Los textos sobre pósteres llevan `aria-hidden`; al sumar datos reales deben ser accesibles.
+- D-16 abierta: visor de cámara (REC/timecode/"4K · 24 FPS") en Servicios.
+- Regresión de botones, **corregida y verificada**: al quitar `.slider-toggle` en 6.8, Claude (claude.ai) borró por error reglas compartidas de `.button` y del movimiento reducido; la sesión de VS Code las restauró. El 30-11 21:15 se comparó regla por regla contra `styles.css` de v2.4: `.button`, `.button:active`, `.button:hover`, `.button--primary` y el bloque de movimiento reducido son idénticos a los originales; los 6 botones de Inicio se ven como píldoras (radio 999 px, alto 48/44 px, sin subrayado). El validador no detecta este tipo de pérdida: revisar visualmente los botones tras cambios de CSS.
+- Corrección adicional en `styles.css`: el hover heredado de `.info-card` y `.client-tile` (`background: var(--surface-soft)`) volvía sólida la cápsula de vidrio al pasar el cursor. Ahora el hover mantiene el vidrio, un poco más claro.
+
+---
+
 ## 7. Decisiones pendientes del equipo
 
 ### 7.1 Decididas (Enzo, 29-11-2026)
@@ -669,6 +862,8 @@ document.querySelectorAll("[data-timecode]").forEach((el) => {
 |---|---|---|
 | D-06 | ¿Las tarjetas de la galería enlazan a algo? | Enlazar a `producciones/videos-con-ia.html` |
 | D-09 | Fichas de clientes con los que ya no trabajan (CC-09) | Decisión editorial del equipo |
+| D-16 | ¿Se mantiene el visor de cámara (REC, timecode, `4K · 24 FPS`) en Servicios ahora que no hay marco? | Decisión de Enzo |
+| D-21 | Títulos sobre pósteres estilo "sinopsis" (título blanco + "Cliente: X" en gris) | Referencia recibida; especificación en 6.9 |
 | D-11 | Metadatos C2PA en los SVG de `assets/brand/` (ver 5.0) | Mantenerlos: el peso extra (~8 KB por archivo) no afecta el rendimiento |
 
 ### 7.3 Decididas (Enzo, 29-11-2026, 20:21)
@@ -680,6 +875,13 @@ document.querySelectorAll("[data-timecode]").forEach((el) => {
 | D-10 | Aclaración de alcance: REF-1 = la B rellena del hero con energía interna que se mueve sola, mezcla colores de marca y además reacciona al cursor. REF-3 = el contorno animado es el ícono de inicio arriba a la izquierda (header; footer según D-04). |
 | D-12 | (21:22) La galería "Hecho con IA" va **dentro de Servicios**, entre el subtítulo y las 6 tarjetas, sobre el marco/visor animado. **Reemplaza D-03.** |
 | D-13 | (21:22) REF-1 evoluciona a **"B portal"** (6.3): la B baja con el scroll y se transforma en el marco de Clientes y luego en la interfaz de Servicios. REF-1 v1 (6.2) se aprobó ("perfecto") y se guarda como checkpoint antes de v2. |
+| D-14 | (30-11 14:48) El marco **no viaja** a Servicios: el último fotograma queda fijo detrás y difuminado hasta el footer (6.5). |
+| D-15 | (30-11 14:55) Se **retira la conversión en marco**: la B queda fija detrás, se atenúa y difumina al bajar (6.6). Reemplaza D-13 y D-14. |
+| D-17 | (30-11 15:07) v2.3 aprobado. La B sigue hasta el final y termina centrada detrás del logo del footer (6.7). |
+| D-18 | (30-11 20:09) v2.4 aprobado. Pósteres: Adidas 0:29, HBO Max 0:01, Salcobrand 0:26; Samsung y Score se mantienen. Galería "Hecho con IA" retirada por ahora. |
+| D-19 | (30-11 20:09) Carrusel de Clientes **sin botón de pausa**, avance automático (riesgo WCAG 2.2.2 documentado en 6.8). |
+| D-20 | (30-11 20:09) Estilo **liquid glass** sutil en las cápsulas de todo el sitio (6.8). |
+| D-22 | (30-11 20:37) En el carrusel de Inicio, el logo de cada marca va **pequeño abajo a la derecha**; el texto estilo sinopsis, abajo a la izquierda (6.9). |
 | D-07 | Móvil en REF-1: B completa, más pequeña, arriba a la derecha y atenuada (40 %) detrás del titular. Aplicado por defecto en 6.2; ajustable tras revisión visual. |
 
 ---
@@ -757,3 +959,97 @@ document.querySelectorAll("[data-timecode]").forEach((el) => {
 - Decisiones tomadas (con quién): Enzo aprobó REF-1 v1 (D-13) y autorizó este commit y su push.
 - Pendientes / siguiente paso: integrar 6.3 sin commit y detenerse para la revisión visual de Enzo.
 - Advertencias para el próximo agente: v2 reemplaza `hero-energy.js`; para volver a v1, usar este commit. `Claude outputs/` está excluida en local mediante `.git/info/exclude`.
+
+### [2026-11-29 21:40 CLT] Claude Code (Claude Opus 5.5, sesión de planificación en claude.ai) — REF-1 v2.1
+
+- Rama / SHA: `feature/frontend-efectos-v1` @ `fb1bb38` + v2 integrado sin commit.
+- Cambios (sin commit): `bifrost-stage.js` y `styles.css` según 6.4.
+- Validaciones: `node --check bifrost-stage.js`; recorrido completo en Chrome headless con la CSP real, escritorio y móvil; sin errores de consola ni de CSP.
+- Siguiente paso: la sesión de VS Code re-valida (validador, `docker build`) y reinicia el contenedor local; Enzo revisa en notebook y celular.
+- Advertencia: estos dos archivos cambiaron fuera de la sesión de VS Code; volver a leerlos antes de editarlos.
+
+### [2026-11-30 14:55 CLT] Claude Code (Claude Opus 5.5, sesión de planificación en claude.ai) — REF-1 v2.2
+
+- Rama / SHA: `feature/frontend-efectos-v1` @ `fb1bb38` + v2/v2.1 sin commit.
+- Cambios (sin commit): `bifrost-stage.js` según 6.5 (D-14).
+- Validaciones: `node --check`; recorrido completo en Chrome headless con la CSP real, escritorio y móvil; sin errores.
+- Siguiente paso: la sesión de VS Code vuelve a leer `bifrost-stage.js`, re-valida, reconstruye Docker y Enzo revisa en notebook y celular.
+
+### [2026-11-30 15:05 CLT] Claude Code (Claude Opus 5.5, sesión de planificación en claude.ai) — REF-1 v2.3
+
+- Rama / SHA: `feature/frontend-efectos-v1` @ `fb1bb38` + cambios v2.x sin commit.
+- Cambios (sin commit): `bifrost-stage.js` y `styles.css` según 6.6 (D-15).
+- Validaciones: `node --check`; recorrido completo en Chrome headless con la CSP real, escritorio y móvil; sin errores.
+- Siguiente paso: la sesión de VS Code vuelve a leer ambos archivos, re-valida, reconstruye Docker; Enzo revisa en notebook y celular.
+
+### [2026-11-30 15:15 CLT] Claude Code (Claude Opus 5.5, sesión de planificación en claude.ai) — REF-1 v2.4
+
+- Rama / SHA: `feature/frontend-efectos-v1` @ `fb1bb38` + cambios v2.x sin commit.
+- Cambios (sin commit): `bifrost-stage.js` y `styles.css` según 6.7 (D-17).
+- Validaciones: `node --check`; recorrido completo en Chrome headless con la CSP real, escritorio y móvil; sin errores.
+- Siguiente paso: la sesión de VS Code vuelve a leer ambos archivos, re-valida y reconstruye Docker; Enzo revisa en dispositivos reales.
+
+### [2026-11-30 20:25 CLT] Claude Code (Claude Opus 5.5, sesión de planificación en claude.ai) — ajustes de Inicio (6.8)
+
+- Rama / SHA: `feature/frontend-efectos-v1` @ `fb1bb38` + REF-1 v2.x sin commit.
+- Cambios (sin commit): ver 6.8 (pósteres, galería retirada, carrusel sin pausa, liquid glass, validador).
+- Validaciones: `node --check script.js`; capturas en Chrome headless con la CSP real; sin errores. Falta el validador completo y Docker (sesión de VS Code).
+- Pendiente: D-21 (falta la imagen de referencia) y D-16.
+
+### [2026-11-30 20:57 CLT] Claude Code (Claude Opus 5.5, sesión de VS Code) — validación de 6.8 y títulos sobre pósteres (6.9)
+
+- Rama / SHA inicial → final: `feature/frontend-efectos-v1` @ `fb1bb38` → sin commit (`git fetch` hecho; local y `origin` coinciden).
+- Objetivo: validar 6.8 tal como estaba, implementar 6.9 (D-21, D-22) y dejar Inicio y Clientes en Docker para la revisión de Enzo.
+- Validación de 6.8 sin cambios: pasaron `node --check`, el validador, `git diff --check` y `docker build`. **En el navegador apareció una regresión que el validador no detecta:** al quitar `.slider-toggle` se borraron también las reglas de `.button` (compartían selectores) y el bloque de movimiento reducido de `.info-card`, `.client-tile` y `.button`. Los botones se veían como enlaces subrayados de 21 px de alto. Se restauraron solo esas reglas; `.slider-toggle` sigue eliminado.
+- Cambios realizados (archivos):
+  - `index.html`: `.poster-caption` en las 5 tarjetas.
+  - `clientes.html`: `.client-media` y `.poster-caption` en los 5 videos; `h3` con `visually-hidden`.
+  - `script.js`: `.is-playing` según el estado del video (`play`, `pause`, `ended` y `error`).
+  - `styles.css`: texto, velo, logos y la restauración de `.button`. Se quitó la regla `.client-project h3`, ya sin uso.
+- Diferencias con 6.9:
+  - La descripción es un `<ul class="poster-caption__meta">` con un `<li>` por dato, y `.poster-caption` es un `<div>`. Para sumar un dato se agrega un `<li>`.
+  - Se agregó `error`: si falta el MP4, Chrome emite `play` pero no `pause`, y el texto habría quedado oculto.
+  - El velo lineal de 6.9 no alcanzaba AA en todos los pósteres. Se sumó un refuerzo radial detrás del texto (`--poster-veil-ink`: .5; .66 hasta 900 px) y otro detrás del logo en Inicio. Las fotos se ven más oscuras. En Clientes, el velo se desvanece sobre los controles.
+  - En Clientes, hasta 900 px, el texto va **arriba a la izquierda**: abajo chocaba con los controles y con "¡VUELVEN LOS CLÁSICOS!". En escritorio va a `max(80px, 15%)` del borde inferior; más arriba se leía "HBO Max S" por una letra del decorado. Hasta 360 px, el interlineado baja a 1.4.
+  - En Inicio, el margen inferior de la tarjeta es 8 % de su ancho (5 % hasta 720 px).
+  - Los SVG tienen márgenes internos distintos. `--logo-x` y `--logo-y` los compensan por marca con `data-item`. La imagen completa ocupa el 18 % de la tarjeta, pero el dibujo visible es menor: 39–65 px en escritorio y 27–45 px a 390 px.
+  - El foco de los videos va por fuera (`outline-offset: 2px`) para que el velo no lo tape.
+- Assets nuevos declarados en Dockerfile / .dockerignore / validador: no aplica. El validador no se modificó en esta sesión.
+- Validaciones ejecutadas y resultado (versión final):
+  - `node --check` de los tres JS, validador (28 páginas de desarrollo y 16 públicas), `git diff --check`, `docker build`, `nginx -t`, inventario de la imagen y CSP: correctos. No hay `style=""` en `index.html` ni en `clientes.html`.
+  - Chrome headless a 1366, 768, 390 y 320 px, con los 5 pósteres en ambas páginas: sin choques entre texto y logo ni desborde horizontal. La base del logo y la del texto difieren en 0,6 px. Contraste mínimo, medido en el píxel más claro detrás del texto y sin controles nativos: 5,15:1 en la línea gris y 11,3:1 en el título.
+  - Reproducir y pausar con clics en los controles de los 5 videos, en ventanas de 1366 y 390 px: el texto se oculta y vuelve. El fin del video se probó con Samsung. Estas pruebas usaron un servidor local con los MP4 y la misma CSP, no Docker.
+  - En Docker, sin los MP4: el texto sigue visible y aparece el aviso de video no disponible. Al reproducir solo se registran los 404 esperados de los MP4.
+  - El carrusel avanza solo y un clic sobre el texto abre `clientes.html#hbo-max`. Con 4 líneas de datos, el texto no se sale de la tarjeta ni del video a 1366, 390 y 320 px.
+  - Sin probar: equipos reales, controles nativos de Safari, Firefox y Android, fluidez del liquid glass ni LCP/CLS/INP.
+- Decisiones tomadas (con quién): ninguna nueva. Las diferencias con 6.9 quedan sujetas a la revisión de Enzo.
+- Pendientes / siguiente paso: revisión visual de Enzo. Sin commit ni push hasta su aprobación. D-16 sigue abierta.
+- Advertencias para el próximo agente:
+  - **Foco del carrusel (ya ocurría en 6.8):** el póster tapa el borde de foco de `.client-card`, así que no se ve al navegar con teclado. No se corrigió.
+  - Chrome descartó el velo completo al usar `min(88%, 480px)` como radio de `radial-gradient()`. Por eso los tamaños son valores simples en `--poster-veil-size`.
+  - Los textos llevan `aria-hidden`. Cuando sumen datos reales (pieza, año, servicio), también deben quedar accesibles para lectores de pantalla.
+  - Con más líneas, el texto puede volver a cruzarse con el texto propio de HBO Max o con los controles en pantallas chicas. Revisarlo al agregarlas.
+  - `bifrost-stage.js:283` tiene espacios sobrantes. `git diff --cached --check` fallará al agregarlo a Git.
+  - `.site > header { z-index: 2; }` mantiene los submenús clicables; conservarlo.
+
+### [2026-11-30 21:10 CLT] Claude Code (Claude Opus 5.5, sesión de planificación en claude.ai) — documentación para la entrega a staging
+
+- Rama / SHA: `feature/frontend-efectos-v1` @ `fb1bb38` + cambios aprobados sin commit.
+- Cambios (sin commit): sección 10 de esta bitácora (entrega a Codex); `README.md` (B de energía, liquid glass, carrusel, accesibilidad, estructura, estado); `DEPLOY_BIFROST.md` (lista blanca y `node --check bifrost-stage.js`); `bifrost-stage.js` (se quitaron espacios sobrantes de la línea 283); addendum en `AUDITORIA_BIFROST_V1.md` (local, no versionar).
+- Validaciones: `node --check bifrost-stage.js`; sin espacios sobrantes.
+- Siguiente paso: Codex ejecuta la sección 10.
+
+### [2026-11-30 21:15 CLT] Claude Code (Claude Opus 5.5, sesión de planificación en claude.ai) — verificación de botones y hover del vidrio
+
+- Rama / SHA: `feature/frontend-efectos-v1` @ `fb1bb38` + cambios aprobados sin commit.
+- Verificación: comparación regla por regla de `styles.css` contra v2.4 (antes de 6.8): las reglas de `.button` y de movimiento reducido están completas e iguales; captura en Chrome headless de los botones de Inicio y del CTA.
+- Cambio (sin commit): `styles.css`, hover de `.info-card`/`.client-tile` mantiene el vidrio (10.5).
+- Siguiente paso: Codex ejecuta la sección 10.
+
+### [2026-11-30 21:24 CLT] Codex (GPT-6) — validación para staging
+
+- `git fetch origin` confirmó `feature/frontend-efectos-v1` local y remota en `fb1bb38`, con cambios locales aprobados, y `feature/arquitectura-bifrost-v1` local y remota en `2d6381d`.
+- Se prepara el commit con las 17 rutas de 10.3, incluida la corrección del hover de 10.5. `bifrost-stage.js` y `assets/brand/bifrost-b-sdf.png` están declarados en el Dockerfile, `.dockerignore` y el validador.
+- Pasaron `node --check script.js`, `node --check bifrost-stage.js`, `node scripts/validate-frontend.mjs` (28 páginas de desarrollo y 16 públicas), `git diff --check` y `docker build` local.
+- En Chrome, sobre la imagen Docker, se revisaron visualmente los 11 botones de Inicio, Clientes y Contacto a 1366 y 390 px. Conservan la forma de píldora, radio de 999 px, altura de 44 a 48 px y texto sin subrayado. El hover de `.info-card` conserva el fondo translúcido y el desenfoque. `.client-tile` comparte la regla CSS y no aparece en el HTML actual.
+- Quedan por registrar las dos ejecuciones de CI, el SHA desplegado y la verificación autenticada de staging, incluida la revisión en un celular real.
