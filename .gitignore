@@ -1,4 +1,8 @@
 .DS_Store
 Thumbs.db
 .vscode/
+auditoria-crm/
 /assets/clientes/videos/
+/.local-v3/
+/media-delivery-v3/
+/assets/visualizers/revision/

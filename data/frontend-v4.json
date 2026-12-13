@@ -1,0 +1,134 @@
+{
+  "version": 4,
+  "referenceDate": "2026-12-12",
+  "serviceRelated": {
+    "videos-corporativos": [
+      "vz-innmersive",
+      "vz-fly-with-us"
+    ],
+    "comerciales-y-campanas": [
+      "vz-adidas-third-kit",
+      "vz-samsung-vision-ai"
+    ],
+    "contenido-para-redes-sociales": [
+      "vz-dai",
+      "vz-lola-bar",
+      "vz-philipai"
+    ],
+    "videos-con-ia": [
+      "vz-adidas-third-kit",
+      "vz-tnt-senal-del-hincha"
+    ],
+    "postproduccion-vfx": [
+      "vz-samsung-vision-ai",
+      "vz-salcobrand-euphoria",
+      "vz-score-tnt",
+      "vz-tnt-senal-del-hincha"
+    ],
+    "cobertura-de-eventos": []
+  },
+  "solutionFeatures": [
+    "vz-fly-with-us",
+    "vz-innmersive"
+  ],
+  "qebAssociated": {
+    "01": [
+      "vz-cat-comerciales"
+    ],
+    "02": [
+      "vz-cat-redes"
+    ],
+    "03": [
+      "vz-cat-corporativo"
+    ],
+    "04": [
+      "vz-cat-gastronomia"
+    ],
+    "05": [
+      "vz-cat-post-vfx"
+    ],
+    "06": [
+      "vz-innmersive"
+    ],
+    "07": [
+      "vz-lola-bar"
+    ]
+  },
+  "stills": [
+    {
+      "projectId": "vz-fly-with-us",
+      "timeSeconds": 3,
+      "path": "assets/visualizers/stills/v4-fly-with-us-03.webp",
+      "alt": "Mantenimiento de una aeronave dentro de un hangar",
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "projectId": "vz-fly-with-us",
+      "timeSeconds": 6,
+      "path": "assets/visualizers/stills/v4-fly-with-us-06.webp",
+      "alt": "Avión en vuelo sobre una capa de nubes",
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "projectId": "vz-innmersive",
+      "timeSeconds": 3,
+      "path": "assets/visualizers/stills/v4-innmersive-03.webp",
+      "alt": "Detalle del cinturón y los controles en la cabina del simulador",
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "projectId": "vz-innmersive",
+      "timeSeconds": 6,
+      "path": "assets/visualizers/stills/v4-innmersive-06.webp",
+      "alt": "Detalle del tablero de instrumentos del simulador",
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    }
+  ],
+  "approval": {
+    "date": "2026-12-12",
+    "source": "Cambios web Bifröst – v4.md",
+    "section": "Revisión de diseño v4 (12 dic)",
+    "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+    "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+  },
+  "pendingProjects": [
+    {
+      "id": "caja-los-andes",
+      "title": "Caja Los Andes",
+      "label": "Caja Los Andes · Video con IA",
+      "categories": [
+        "ia"
+      ],
+      "description": "Pieza realizada completamente con IA. Video final próximamente disponible.",
+      "status": "video-final-pendiente",
+      "sources": [],
+      "fullUrl": null,
+      "source": "Cambios web Bifröst – v4.md",
+      "date": "2026-12-12"
+    }
+  ]
+}

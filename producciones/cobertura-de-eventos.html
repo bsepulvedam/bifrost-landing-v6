@@ -11,9 +11,14 @@
     <meta property="og:site_name" content="Bifröst">
     <meta property="og:title" content="Cobertura audiovisual de eventos en Santiago | Video y foto — Bifröst">
     <meta property="og:description" content="Video y fotografía para eventos corporativos, lanzamientos, seminarios y encuentros. Resúmenes para redes con entrega rápida.">
+    <meta property="og:url" content="https://bifrost.digital/producciones/cobertura-de-eventos.html">
+    <meta property="og:image" content="https://bifrost.digital/assets/bifrost-logo.png">
+    <meta property="og:image:alt" content="Bifröst Content Creative Studio">
+    <link rel="canonical" href="https://bifrost.digital/producciones/cobertura-de-eventos.html">
     <link rel="icon" type="image/png" href="../assets/bifrost-logo.png">
     <link rel="stylesheet" href="../styles.css">
     <script src="../script.js" defer></script>
+    <script src="../frontend-v4.js" defer></script>
     <script type="application/ld+json">
       {
       "@context": "https://schema.org",
@@ -47,6 +52,7 @@
             <img src="../assets/bifrost-logo.png" alt="" width="519" height="457"></span></a>
         <nav class="main-nav" aria-label="Navegación principal">
           <ul class="main-nav__list">
+            <li><a href="../index.html">Inicio</a></li>
             <li class="has-sub"><a href="../producciones.html" aria-current="page"><span class="nav-label-wide">Producción audiovisual + IA</span><span class="nav-label-short">Producción + IA</span></a>
               <ul class="sub-nav">
                 <li><a href="../producciones/videos-corporativos.html">Videos corporativos e institucionales</a>
@@ -75,7 +81,7 @@
                 </li>
               </ul>
             </li>
-            <li><a href="../clientes.html">Clientes</a>
+            <li><a href="../trabajos.html">Trabajos</a>
             </li>
             <li><a href="../nosotros.html">Nosotros</a>
             </li>
@@ -84,7 +90,7 @@
           </ul>
         </nav>
       </header>
-      <main id="contenido" tabindex="-1">
+      <main id="contenido" tabindex="-1" class="nebula-scene">
         <section class="page-hero" data-capsule="SVC-01">
           <div class="page-hero__content">
             <nav class="breadcrumbs" aria-label="Ruta" data-capsule="GLB-CRUMB">
@@ -101,9 +107,15 @@
             <h1>Cobertura de eventos</h1>
             <p class="section-lead">Registramos lanzamientos, seminarios, encuentros y actividades de marca con video y fotografía. Entregamos un resumen para redes y el material completo para tu archivo.</p>
           </div>
+
+          <!-- trabajos:hero -->
+          <!-- /trabajos:hero -->
         </section>
-        <div class="section content-columns">
-          <section class="content-block" data-capsule="SVC-02">
+        <!-- trabajos:visualizer -->
+        <!-- /trabajos:visualizer -->
+        <div class="section service-layout">
+          <div class="service-main">
+            <section class="content-block" data-capsule="SVC-02">
             <h2 class="section-title section-title--small">Qué incluye</h2>
             <ul class="check-list">
               <li>Video resumen del evento</li>
@@ -113,17 +125,6 @@
               <li>Material para redes en pocos días</li>
             </ul>
           </section>
-          <section class="content-block" data-capsule="SVC-03">
-            <h2 class="section-title section-title--small">Proyectos relacionados</h2>
-            <!-- review-local -->
-            <ul class="link-list">
-              <li><a href="../clientes/lola-bar.html">Lola Bar — ciclo «Lunes de Industria» y exposición Galería Lola</a>
-              </li>
-            </ul>
-            <!-- /review-local -->
-            <p>Explora el portafolio audiovisual de Bifröst.</p><a href="../clientes.html#destacados" class="button">Ver proyectos destacados</a>
-          </section>
-        </div>
         <section class="section faq" data-capsule="SVC-04">
           <h2 class="section-title">Preguntas frecuentes</h2>
           <details data-capsule="SVC-04" data-item="pregunta-1">
@@ -137,7 +138,7 @@
         </section>
         <section class="section" data-capsule="SVC-05">
           <h2 class="section-title">Otros servicios</h2>
-          <ul class="card-grid ">
+          <ul class="card-grid  grid-count-3">
             <li data-capsule="SVC-05" data-item="videos-corporativos"><a class="info-card" href="../producciones/videos-corporativos.html" aria-labelledby="svc-05-videos-corporativos">
                 <h3 id="svc-05-videos-corporativos">Videos corporativos e institucionales</h3>
                 <p>Cuenta quién eres y cómo trabajas, con un video que tu equipo y tus clientes sí van a ver.</p><span aria-hidden="true">Ver servicio →</span></a>
@@ -152,6 +153,17 @@
             </li>
           </ul>
         </section>
+
+          </div>
+          <aside class="service-related" data-capsule="SVC-03" aria-label="Proyectos relacionados">
+
+            <h2 class="section-title section-title--small">Proyectos relacionados</h2>
+            <!-- trabajos:relacionados -->
+            <a href="../trabajos.html" class="button">Ver trabajos</a>
+            <!-- /trabajos:relacionados -->
+
+          </aside>
+        </div>
         <section class="cta-band section" data-capsule="GLB-CTA">
           <div class="cta-band__content">
             <h2 class="section-title">¿Tienes un proyecto en mente?</h2>
@@ -165,7 +177,7 @@
         <div class="footer-grid">
           <div class="footer-col"><a class="footer-brand" href="../index.html" aria-label="Bifröst, inicio">
               <img src="../assets/bifrost-logo.png" alt="" width="519" height="457" loading="lazy"></a>
-            <p>Productora audiovisual e IA en Santiago de Chile.</p><a href="https://www.instagram.com/bifrost.content/" target="_blank" rel="noopener">Instagram @bifrost.content<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a> <!-- [[PENDIENTE: LinkedIn y TikTok de Bifröst]] -->
+            <p>Productora audiovisual e IA en Santiago de Chile.</p>
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Servicios</h2>
@@ -189,7 +201,7 @@
             <ul>
               <li><a href="../soluciones.html">Soluciones</a>
               </li>
-              <li><a href="../clientes.html">Clientes</a>
+              <li><a href="../trabajos.html">Trabajos</a>
               </li>
               <li><a href="../nosotros.html">Nosotros</a>
               </li>
@@ -199,7 +211,8 @@
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Contacto</h2>
-            <!-- [[PENDIENTE: correo comercial de contacto]] --><a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <a href="mailto:contacto@bifrostcontent.com">contacto@bifrostcontent.com</a>
+            <a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
             <address>Padre Mariano 98, oficina 315, Providencia, Santiago</address><a href="../contacto.html" class="button">Hablemos</a>
           </div>
         </div>

@@ -11,9 +11,16 @@
     <meta property="og:site_name" content="Bifröst">
     <meta property="og:title" content="Productora audiovisual en Santiago | Video, contenido e IA — Bifröst">
     <meta property="og:description" content="Productora audiovisual en Santiago de Chile. Videos corporativos, comerciales, contenido para redes, postproducción y piezas con inteligencia artificial. Equipo propio. Cotiza tu proyecto.">
+    <meta property="og:url" content="https://bifrost.digital/">
+    <meta property="og:image" content="https://bifrost.digital/assets/bifrost-logo.png">
+    <meta property="og:image:alt" content="Bifröst Content Creative Studio">
+    <link rel="canonical" href="https://bifrost.digital/">
     <link rel="icon" type="image/png" href="assets/bifrost-logo.png">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="que-es-bifrost.css">
     <script src="script.js" defer></script>
+    <script src="frontend-v4.js" defer></script>
+    <script src="que-es-bifrost.js" defer></script>
     <script src="bifrost-stage.js" defer></script>
     <script type="application/ld+json">
       {
@@ -24,6 +31,7 @@
       "legalName": "Agencia Creativa Bifrost SpA",
       "description": "Productora audiovisual en Santiago de Chile. Videos corporativos, comerciales, contenido para redes, postproducción y piezas con inteligencia artificial. Equipo propio. Cotiza tu proyecto.",
       "telephone": "+56972721753",
+      "email": "contacto@bifrostcontent.com",
       "address": {
       "@type": "PostalAddress",
       "streetAddress": "Padre Mariano 98, oficina 315",
@@ -35,9 +43,6 @@
       "Región Metropolitana",
       "Región de Valparaíso",
       "Chile"
-      ],
-      "sameAs": [
-      "https://www.instagram.com/bifrost.content/"
       ],
       "knowsAbout": [
       "Videos corporativos e institucionales",
@@ -103,10 +108,11 @@
     <div class="site">
       <canvas class="b-stage" aria-hidden="true"></canvas>
       <header class="site-header" data-capsule="GLB-HEAD">
-        <a class="brand-area" href="index.html" aria-label="Bifröst, inicio" aria-current="page"><span class="brand">
+        <a class="brand-area" href="./" aria-label="Bifröst, inicio"><span class="brand">
             <img src="assets/bifrost-logo.png" alt="" width="519" height="457"></span></a>
         <nav class="main-nav" aria-label="Navegación principal">
           <ul class="main-nav__list">
+            <li><a href="./" aria-current="page">Inicio</a></li>
             <li class="has-sub"><a href="producciones.html"><span class="nav-label-wide">Producción audiovisual + IA</span><span class="nav-label-short">Producción + IA</span></a>
               <ul class="sub-nav">
                 <li><a href="producciones/videos-corporativos.html">Videos corporativos e institucionales</a>
@@ -135,7 +141,7 @@
                 </li>
               </ul>
             </li>
-            <li><a href="clientes.html">Clientes</a>
+            <li><a href="trabajos.html">Trabajos</a>
             </li>
             <li><a href="nosotros.html">Nosotros</a>
             </li>
@@ -151,7 +157,7 @@
             <p class="section-kicker">Bifröst Content Creative Studio</p>
             <h1>Productora audiovisual e IA en Santiago</h1>
             <p class="section-lead">Producimos videos corporativos, comerciales, contenido para redes y piezas con inteligencia artificial para marcas, agencias e instituciones. De la idea a la entrega, con equipo propio.</p>
-            <div class="button-row"><a href="contacto.html" class="button button--primary">Cotiza tu proyecto</a><a href="clientes.html" class="button">Ver trabajos</a>
+            <div class="button-row"><a href="contacto.html" class="button button--primary">Cotiza tu proyecto</a><a href="trabajos.html" class="button">Ver trabajos</a>
             </div>
           </div>
         </section>
@@ -159,65 +165,84 @@
         <section class="clients" data-capsule="INI-02" id="clientes" data-b-frame="1">
           <div class="clients__heading">
             <div>
-              <h2 class="section-title">Clientes</h2>
-              <p class="section-lead">Marcas, productoras e instituciones que han confiado en nosotros.</p>
+              <h2 class="section-title" id="home-featured-title">Trabajos destacados</h2>
+              <p class="section-lead">Producción, cámara y postproducción junto a productoras y agencias.</p>
             </div>
+            <button type="button" class="button slider-toggle" aria-controls="clientSlider" aria-pressed="false" hidden>Pausar avance automático</button>
           </div>
-          <div class="client-slider" id="clientSlider" role="region" aria-roledescription="carrusel" aria-label="Clientes" aria-describedby="sliderHint" tabindex="0">
-            <a class="client-card" draggable="false" data-capsule="INI-02.1" data-item="adidas" href="clientes.html#adidas" aria-roledescription="diapositiva" aria-label="1 de 5: Adidas">
-              <img class="client-card__poster" src="assets/clientes/posters/adidas.webp" alt="" width="1280" height="720" draggable="false" fetchpriority="high">
-              <img class="client-card__logo" src="assets/clientes/logos/adidas.svg" alt="Adidas" width="2000" height="1000" draggable="false">
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">Adidas</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: Adidas</li>
-                </ul>
+          <div class="client-slider" id="clientSlider" role="region" aria-roledescription="carrusel" aria-labelledby="home-featured-title" aria-describedby="sliderHint" tabindex="0">
+            <!-- trabajos:destacados -->
+            <article class="work-card work-card--featured" data-categories="comerciales postproduccion ia">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-adidas-third-kit.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-adidas-third-kit.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-adidas-third-kit.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Adidas Third Kit" hidden>Pausar</button>
               </div>
-            </a>
-            <a class="client-card" draggable="false" data-capsule="INI-02.2" data-item="samsung" href="clientes.html#samsung" aria-roledescription="diapositiva" aria-label="2 de 5: Samsung">
-              <img class="client-card__poster" src="assets/clientes/posters/samsung.webp" alt="" width="1280" height="720" draggable="false" loading="lazy">
-              <img class="client-card__logo" src="assets/clientes/logos/samsung.svg" alt="Samsung" width="2000" height="1000" draggable="false" loading="lazy">
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">Samsung</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: Samsung</li>
-                </ul>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#adidas" draggable="false">Adidas Third Kit</a></h3>
+                <p>Adidas · VFX con intervenciones de IA · 2026</p>
               </div>
-            </a>
-            <a class="client-card" draggable="false" data-capsule="INI-02.3" data-item="hbo-max" href="clientes.html#hbo-max" aria-roledescription="diapositiva" aria-label="3 de 5: HBO Max">
-              <img class="client-card__poster" src="assets/clientes/posters/hbo-max.webp" alt="" width="1280" height="720" draggable="false" loading="lazy">
-              <img class="client-card__logo" src="assets/clientes/logos/hbo-max.svg" alt="HBO Max" width="2000" height="1000" draggable="false" loading="lazy">
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">HBO Max</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: HBO Max</li>
-                </ul>
+            </article>
+            <article class="work-card work-card--featured" data-categories="comerciales postproduccion">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-samsung-vision-ai.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-samsung-vision-ai.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-samsung-vision-ai.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Samsung Vision AI" hidden>Pausar</button>
               </div>
-            </a>
-            <a class="client-card" draggable="false" data-capsule="INI-02.4" data-item="salcobrand" href="clientes.html#salcobrand" aria-roledescription="diapositiva" aria-label="4 de 5: Salcobrand">
-              <img class="client-card__poster" src="assets/clientes/posters/salcobrand.webp" alt="" width="1280" height="720" draggable="false" loading="lazy">
-              <img class="client-card__logo" src="assets/clientes/logos/salcobrand.svg" alt="Salcobrand" width="2000" height="1000" draggable="false" loading="lazy">
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">Salcobrand</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: Salcobrand</li>
-                </ul>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#samsung" draggable="false">Samsung Vision AI</a></h3>
+                <p>Samsung · Postproducción · 2026</p>
               </div>
-            </a>
-            <a class="client-card" draggable="false" data-capsule="INI-02.5" data-item="score" href="clientes.html#score" aria-roledescription="diapositiva" aria-label="5 de 5: Score">
-              <img class="client-card__poster" src="assets/clientes/posters/score.webp" alt="" width="1280" height="720" draggable="false" loading="lazy">
-              <img class="client-card__logo" src="assets/clientes/logos/score.svg" alt="Score" width="2000" height="1000" draggable="false" loading="lazy">
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">Score</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: Score</li>
-                </ul>
+            </article>
+            <article class="work-card work-card--featured" data-categories="comerciales redes ia">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-tnt-senal-del-hincha.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-tnt-senal-del-hincha.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-tnt-senal-del-hincha.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="TNT Sports — Señal del Hincha" hidden>Pausar</button>
               </div>
-            </a>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#hbo-max" draggable="false">TNT Sports — Señal del Hincha</a></h3>
+                <p>TNT Sports · Postproducción con intervenciones de IA · 2026</p>
+              </div>
+            </article>
+            <article class="work-card work-card--featured" data-categories="comerciales">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-salcobrand-euphoria.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-salcobrand-euphoria.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-salcobrand-euphoria.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Salcobrand Euphoria" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#salcobrand" draggable="false">Salcobrand Euphoria</a></h3>
+                <p>Salcobrand · Postproducción · 2026</p>
+              </div>
+            </article>
+            <article class="work-card work-card--featured" data-categories="corporativo">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-innmersive.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-innmersive.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-innmersive.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-innmersive.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Innmersive T" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#innmersive-t" draggable="false">Innmersive T</a></h3>
+                <p>Innmersive T · Grabación y edición · 2026</p>
+              </div>
+            </article>
+            <article class="work-card work-card--featured" data-categories="postproduccion corporativo">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-fly-with-us.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-fly-with-us.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-fly-with-us.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-fly-with-us.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Fly With Us" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#fly-with-us" draggable="false">Fly With Us</a></h3>
+                <p>Fly With Us · Postproducción · 2026</p>
+              </div>
+            </article>
+            <!-- /trabajos:destacados -->
           </div>
-          <p class="slider-hint" id="sliderHint">El carrusel avanza solo y se detiene al pasar el cursor o tocarlo. Puedes deslizarlo o usar las flechas del teclado.</p>
-          <div class="clients__footer"><a href="clientes.html" class="button">Ver todos los clientes</a>
-          </div>
+          <p class="slider-hint" id="sliderHint">Desliza el carrusel o usa las flechas del teclado.</p>
+          <div class="brand-ribbon" data-motion-region><p class="visually-hidden">Marcas en los trabajos: Adidas · Samsung · TNT Sports · HBO Max · Salcobrand · Fly With Us · Innmersive T.</p><div class="ribbon-window" aria-hidden="true"><div class="ribbon-track"><span>Adidas · Samsung · TNT Sports · HBO Max · Salcobrand · Fly With Us · Innmersive T · </span><span>Adidas · Samsung · TNT Sports · HBO Max · Salcobrand · Fly With Us · Innmersive T · </span></div></div></div>
+          <div class="clients__footer"><a href="trabajos.html" class="button">Ver todos los trabajos</a></div>
         </section>
 
         <section class="section services-stage" data-capsule="INI-03" data-b-frame="2">
@@ -230,7 +255,7 @@
           <p class="section-kicker">Qué hacemos</p>
           <h2 class="section-title">Servicios audiovisuales de principio a fin</h2>
           <p class="section-lead">Preproducción, rodaje, edición e IA bajo un mismo equipo.</p>
-          <ul class="card-grid ">
+          <ul class="card-grid  grid-count-6">
             <li data-capsule="INI-03" data-item="videos-corporativos"><a class="info-card" href="producciones/videos-corporativos.html" aria-labelledby="ini-03-videos-corporativos">
                 <h3 id="ini-03-videos-corporativos">Videos corporativos e institucionales</h3>
                 <p>Cuenta quién eres y cómo trabajas, con un video que tu equipo y tus clientes sí van a ver.</p><span aria-hidden="true">Ver servicio →</span></a>
@@ -264,43 +289,52 @@
           <div class="feature-grid">
             <article data-capsule="INI-04.1" data-item="equipo-propio">
               <h3>Equipo propio</h3>
-              <p>Cámara Sony FX2, dron, luces, audio inalámbrico y teleprompter. Sin arriendos que encarezcan tu proyecto.</p>
+              <p>Trabajamos con cámaras Sony FX6 y FX2, dron, luces, audio inalámbrico y teleprompter. Planificamos qué usar según el rodaje para coordinar imagen y sonido con el mismo equipo.</p>
             </article>
             <article data-capsule="INI-04.2" data-item="socios-en-set">
               <h3>Los socios en el set</h3>
-              <p>Quienes cotizan son los mismos que dirigen, graban y editan.</p>
+              <p>Los socios participan desde la cotización hasta el rodaje y la edición. Conversas con quienes realizan la pieza, para que las decisiones del brief lleguen al set y al montaje.</p>
             </article>
             <article data-capsule="INI-04.3" data-item="ia-audiovisual">
               <h3>IA con criterio audiovisual</h3>
-              <p>Usamos inteligencia artificial donde suma: escenas imposibles de grabar, versiones y tiempos más cortos.</p>
+              <p>Evaluamos dónde la IA aporta al concepto y dónde conviene grabar. Dirigimos las imágenes y voces generadas y las integramos al montaje con criterio de fotografía, ritmo y continuidad.</p>
             </article>
           </div>
-          <!-- [[PENDIENTE: credenciales de proveedor del Estado]] -->
         </section>
+
+<section class="section qeb-teaser" data-capsule="INI-QEB" aria-labelledby="qeb-teaser-titulo"><div class="qeb-teaser-layout">
+    <div class="qeb-media is-static" data-qeb-preview><video class="qeb-video" muted loop playsinline preload="none" poster="assets/que-es-bifrost/qeb-01-portada-poster-1080.webp" aria-hidden="true"></video><template><source src="assets/clientes/videos/que-es-bifrost/qeb-01-portada-loop.webm" type="video/webm"><source src="assets/clientes/videos/que-es-bifrost/qeb-01-portada-loop.mp4" type="video/mp4"></template><img class="qeb-poster" src="assets/que-es-bifrost/qeb-01-portada-poster-1080.webp" width="1080" height="1350" loading="lazy" alt=""><button type="button" class="button qeb-toggle" data-qeb-toggle hidden>Pausar portada animada</button></div>
+    <div><p class="section-kicker">Nosotros en siete partes</p><h2 class="section-title" id="qeb-teaser-titulo">Qué es Bifröst</h2><nav class="qeb-teaser-index" aria-label="Conoce Bifröst en siete partes"><a href="nosotros.html#qeb-01"><span>01</span> Portada →</a>
+<a href="nosotros.html#qeb-02"><span>02</span> Qué hacemos →</a>
+<a href="nosotros.html#qeb-03"><span>03</span> Para quién →</a>
+<a href="nosotros.html#qeb-04"><span>04</span> Con quién →</a>
+<a href="nosotros.html#qeb-05"><span>05</span> Cómo trabajamos →</a>
+<a href="nosotros.html#qeb-06"><span>06</span> El equipo →</a>
+<a href="nosotros.html#qeb-07"><span>07</span> Contacto →</a></nav></div></div></section>
 
         <section class="section" data-capsule="INI-05">
           <p class="section-kicker">Cómo trabajamos</p>
           <h2 class="section-title">De la idea a la entrega en cinco pasos</h2>
-          <ol class="steps">
+          <ol class="steps timeline">
             <li data-capsule="INI-05.1" data-item="brief"><span class="step-number" aria-hidden="true">01</span>
-              <h3>Brief</h3>
-              <p>Conversamos el objetivo, el público y dónde se va a publicar.</p>
+              <h3>Brief</h3><p class="step-summary">Definimos el objetivo.</p>
+              <p>Conversamos sobre el objetivo, el público y los canales de publicación. Revisamos contigo las referencias y acordamos un brief que orienta la pieza.</p>
             </li>
             <li data-capsule="INI-05.2" data-item="propuesta"><span class="step-number" aria-hidden="true">02</span>
-              <h3>Propuesta</h3>
-              <p>Te enviamos idea, alcance, plazos y cotización cerrada.</p>
+              <h3>Propuesta</h3><p class="step-summary">Acordamos el alcance.</p>
+              <p>Convertimos el brief en una idea realizable y definimos el alcance. Recibes la propuesta creativa, las entregas previstas, el calendario y la cotización para revisarlos antes de avanzar.</p>
             </li>
             <li data-capsule="INI-05.3" data-item="preproduccion"><span class="step-number" aria-hidden="true">03</span>
-              <h3>Preproducción</h3>
-              <p>Guion, plan de rodaje, locaciones y prompts de IA.</p>
+              <h3>Preproducción</h3><p class="step-summary">Preparamos la producción.</p>
+              <p>Preparamos el guion, las locaciones y el plan de rodaje; definimos los recursos de IA cuando corresponden. Revisas el guion y la planificación antes de producir.</p>
             </li>
             <li data-capsule="INI-05.4" data-item="rodaje-y-produccion"><span class="step-number" aria-hidden="true">04</span>
-              <h3>Rodaje y producción</h3>
-              <p>Grabamos y generamos el material.</p>
+              <h3>Rodaje y producción</h3><p class="step-summary">Realizamos las piezas.</p>
+              <p>Grabamos con equipo propio y generamos los recursos de IA previstos. Revisas con nosotros los contenidos que deben quedar registrados, según el guion acordado.</p>
             </li>
             <li data-capsule="INI-05.5" data-item="postproduccion-y-entrega"><span class="step-number" aria-hidden="true">05</span>
-              <h3>Postproducción y entrega</h3>
-              <p>Edición, color, sonido y rondas de cambios, en los formatos que necesites.</p>
+              <h3>Postproducción y entrega</h3><p class="step-summary">Revisamos y entregamos.</p>
+              <p>Montamos la pieza y trabajamos el color y el sonido. Revisas el corte para acordar los ajustes y recibes las versiones finales en los formatos definidos en la propuesta.</p>
             </li>
           </ol>
         </section>
@@ -318,7 +352,7 @@
         <div class="footer-grid">
           <div class="footer-col"><a class="footer-brand" href="index.html" aria-label="Bifröst, inicio">
               <img src="assets/bifrost-logo.png" alt="" width="519" height="457" loading="lazy"></a>
-            <p>Productora audiovisual e IA en Santiago de Chile.</p><a href="https://www.instagram.com/bifrost.content/" target="_blank" rel="noopener">Instagram @bifrost.content<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a> <!-- [[PENDIENTE: LinkedIn y TikTok de Bifröst]] -->
+            <p>Productora audiovisual e IA en Santiago de Chile.</p>
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Servicios</h2>
@@ -342,7 +376,7 @@
             <ul>
               <li><a href="soluciones.html">Soluciones</a>
               </li>
-              <li><a href="clientes.html">Clientes</a>
+              <li><a href="trabajos.html">Trabajos</a>
               </li>
               <li><a href="nosotros.html">Nosotros</a>
               </li>
@@ -352,7 +386,8 @@
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Contacto</h2>
-            <!-- [[PENDIENTE: correo comercial de contacto]] --><a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <a href="mailto:contacto@bifrostcontent.com">contacto@bifrostcontent.com</a>
+            <a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
             <address>Padre Mariano 98, oficina 315, Providencia, Santiago</address><a href="contacto.html" class="button">Hablemos</a>
           </div>
         </div>

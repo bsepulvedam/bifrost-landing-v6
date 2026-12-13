@@ -1,0 +1,1703 @@
+{
+  "version": 4,
+  "referenceDate": "2026-12-12",
+  "publicMediaBase": "assets/clientes/videos/visualizers/",
+  "featuredProposal": [
+    "vz-adidas-third-kit",
+    "vz-samsung-vision-ai",
+    "vz-tnt-senal-del-hincha",
+    "vz-salcobrand-euphoria",
+    "vz-innmersive",
+    "vz-fly-with-us"
+  ],
+  "items": [
+    {
+      "id": "vz-adidas-third-kit",
+      "type": "trabajo",
+      "title": "Adidas Third Kit",
+      "brand": "Adidas",
+      "role": "VFX con intervenciones de IA",
+      "label": "Adidas · VFX con intervenciones de IA · 2026",
+      "year": 2026,
+      "categories": [
+        "comerciales",
+        "postproduccion",
+        "ia"
+      ],
+      "description": "Spot de lanzamiento de la tercera camiseta (Third Kit) de Adidas. Bifröst estuvo a cargo de los efectos visuales (VFX) del spot.",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-adidas-third-kit.mp4",
+      "poster": "assets/visualizers/posters/vz-adidas-third-kit.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [
+        "Club cuya camiseta aparece en el spot",
+        "Agencia o productora que contrató a Bifröst",
+        "Detalle exacto de los VFX hechos por Bifröst"
+      ],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.75975,
+        "audioTracks": 0,
+        "bytes": 18202564,
+        "sha256": "d2c4d2624ba5d5f4909502a4b35e85d3292cff22c7f66368f921fc6517832087"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.76,
+        "audioTracks": 0,
+        "bytes": 1177065,
+        "sha256": "ec166f1fcbd70a38a24148e9012a263709c830d9c0bc8472323c4d27ca8c9963"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.76,
+        "audioTracks": 0,
+        "bytes": 2286100,
+        "sha256": "c85a15b009d19b3ddfa229554286b2cc995cb3e8d387a5b3f334a4377244ec8d"
+      },
+      "webmDecision": "Excluido: no ahorra 10% frente al MP4 o supera presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-adidas-third-kit.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 9.76,
+            "audioTracks": 0,
+            "bytes": 1177065,
+            "sha256": "ec166f1fcbd70a38a24148e9012a263709c830d9c0bc8472323c4d27ca8c9963"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Permiso de exhibición de productora pendiente.",
+          "poster": "assets/visualizers/revision/vz-adidas-third-kit.webp",
+          "pending": [
+            "Club cuya camiseta aparece en el spot",
+            "Agencia o productora que contrató a Bifröst",
+            "Detalle exacto de los VFX hechos por Bifröst"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      },
+      "aiUse": {
+        "scope": "Intervenciones de IA; no es una pieza completamente generada con IA.",
+        "source": "Cambios web Bifröst – v4.md",
+        "date": "2026-12-12"
+      }
+    },
+    {
+      "id": "vz-samsung-vision-ai",
+      "type": "trabajo",
+      "title": "Samsung Vision AI",
+      "brand": "Samsung",
+      "role": "Postproducción",
+      "label": "Samsung · Postproducción · 2026",
+      "year": 2026,
+      "categories": [
+        "comerciales",
+        "postproduccion"
+      ],
+      "description": "Comercial de televisores Samsung con función de IA para fútbol. Bifröst realizó la postproducción.",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-samsung-vision-ai.mp4",
+      "poster": "assets/visualizers/posters/vz-samsung-vision-ai.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [
+        "Agencia o productora que contrató a Bifröst",
+        "Alcance de la post (color, VFX, composición de pantallas)"
+      ],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.967292,
+        "audioTracks": 0,
+        "bytes": 13282065,
+        "sha256": "1429bb746f59b58dae581be1057365d737f95f5aa966d97dc501fa792fb7777e"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.968,
+        "audioTracks": 0,
+        "bytes": 1084876,
+        "sha256": "480c735a7bfa3cccecbcafc390b568a226500f790c7ca7b7c6b344f54a3cfdf0"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.968,
+        "audioTracks": 0,
+        "bytes": 1318980,
+        "sha256": "dd4740eb703c18c42da97a47b8b59f0fd8746eed1e8c07635bb3c5106c149e79"
+      },
+      "webmDecision": "Excluido: no ahorra 10% frente al MP4 o supera presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-samsung-vision-ai.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 8.968,
+            "audioTracks": 0,
+            "bytes": 1084876,
+            "sha256": "480c735a7bfa3cccecbcafc390b568a226500f790c7ca7b7c6b344f54a3cfdf0"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Permiso de exhibición de productora pendiente.",
+          "poster": "assets/visualizers/revision/vz-samsung-vision-ai.webp",
+          "pending": [
+            "Agencia o productora que contrató a Bifröst",
+            "Alcance de la post (color, VFX, composición de pantallas)"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-tnt-senal-del-hincha",
+      "type": "trabajo",
+      "title": "Señal del Hincha",
+      "brand": "TNT Sports (HBO Max)",
+      "role": "Postproducción con intervenciones de IA",
+      "label": "TNT Sports · Postproducción con intervenciones de IA · 2026",
+      "year": 2026,
+      "categories": [
+        "comerciales",
+        "redes",
+        "ia"
+      ],
+      "description": "Campaña \"Señal del Hincha\" para TNT Sports / HBO Max. Bifröst realizó la postproducción.",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-tnt-senal-del-hincha.mp4",
+      "poster": "assets/visualizers/posters/vz-tnt-senal-del-hincha.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [
+        "Agencia o productora que contrató a Bifröst"
+      ],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.341667,
+        "audioTracks": 0,
+        "bytes": 15391227,
+        "sha256": "b1ec0f1fa4bca2f9d9e6bc5892cddbe8695d2643ec5790d5b2e7e78e10e5f361"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.342,
+        "audioTracks": 0,
+        "bytes": 1404201,
+        "sha256": "f2c9ed9cf6f51af1a96073ab64c344e029be05f84787d7a95f1795f8c76b5b33"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.342,
+        "audioTracks": 0,
+        "bytes": 2442035,
+        "sha256": "d3430e38c291b714b80334af9b89d161728c6fd315b575e184280caa30265f18"
+      },
+      "webmDecision": "Excluido: no ahorra 10% frente al MP4 o supera presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-tnt-senal-del-hincha.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 8.342,
+            "audioTracks": 0,
+            "bytes": 1404201,
+            "sha256": "f2c9ed9cf6f51af1a96073ab64c344e029be05f84787d7a95f1795f8c76b5b33"
+          }
+        }
+      ],
+      "encoding": "H.264 two-pass ABR, 1280×720, 1.38 MB objetivo, preset slow; mejora de escenas deportivas.",
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Permiso de exhibición de productora pendiente.",
+          "poster": "assets/visualizers/revision/vz-tnt-senal-del-hincha.webp",
+          "pending": [
+            "Agencia o productora que contrató a Bifröst",
+            "Si se puede nombrar HBO Max además de TNT Sports"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      },
+      "aiUse": {
+        "scope": "Intervenciones de IA; no es una pieza completamente generada con IA.",
+        "source": "Cambios web Bifröst – v4.md",
+        "date": "2026-12-12"
+      },
+      "resolvedPending": [
+        {
+          "text": "Si se puede nombrar HBO Max además de TNT Sports",
+          "date": "2026-12-12",
+          "source": "Cambios web Bifröst – v4.md",
+          "reason": "Actualización explícita de exhibición/nombres en revisión de diseño V4."
+        }
+      ]
+    },
+    {
+      "id": "vz-salcobrand-euphoria",
+      "type": "trabajo",
+      "title": "Salcobrand Euphoria",
+      "brand": "Salcobrand",
+      "role": "Postproducción",
+      "label": "Salcobrand · Postproducción · 2026",
+      "year": 2026,
+      "categories": [
+        "comerciales"
+      ],
+      "description": "Spot de maquillaje Salcobrand (línea Euphoria). Bifröst realizó la postproducción.",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-salcobrand-euphoria.mp4",
+      "poster": "assets/visualizers/posters/vz-salcobrand-euphoria.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [
+        "Agencia o productora que contrató a Bifröst",
+        "Alcance de la post (¿color incluido?)"
+      ],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.425083,
+        "audioTracks": 0,
+        "bytes": 14221969,
+        "sha256": "af937c510bbeea42185058a187f4557b94eea4d5a4fc40c119c0145ff3ab99ec"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.426,
+        "audioTracks": 0,
+        "bytes": 1034472,
+        "sha256": "2dd6ea7dba5a2257ce35fbfd49a977fdbadf813c5c1f465c1f66acc8761ff89d"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.425,
+        "audioTracks": 0,
+        "bytes": 1416264,
+        "sha256": "1821f1fbf8797a3dd41a82af09c247bd0b7dcc7cbc59e5dc8cca08556099cd27"
+      },
+      "webmDecision": "Excluido: no ahorra 10% frente al MP4 o supera presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-salcobrand-euphoria.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 8.426,
+            "audioTracks": 0,
+            "bytes": 1034472,
+            "sha256": "2dd6ea7dba5a2257ce35fbfd49a977fdbadf813c5c1f465c1f66acc8761ff89d"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Permiso de exhibición de productora pendiente.",
+          "poster": "assets/visualizers/revision/vz-salcobrand-euphoria.webp",
+          "pending": [
+            "Agencia o productora que contrató a Bifröst",
+            "Alcance de la post (¿color incluido?)"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-innmersive",
+      "type": "trabajo",
+      "title": "Innmersive T",
+      "brand": "Innmersive T",
+      "role": "Grabación y edición",
+      "label": "Innmersive T · Grabación y edición · 2026",
+      "year": 2026,
+      "categories": [
+        "corporativo"
+      ],
+      "description": "Cápsula explicativa para Innmersive T, simulador de entrenamiento minero. Bifröst grabó y editó.",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-innmersive.mp4",
+      "poster": "assets/visualizers/posters/vz-innmersive.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.426083,
+        "audioTracks": 0,
+        "bytes": 12827915,
+        "sha256": "223be63f36e3e712a9ebeb9c05149fb2b176c9dc67c344e3aea922fdf921a541"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.427,
+        "audioTracks": 0,
+        "bytes": 972216,
+        "sha256": "84eebd3180e478068762b74955abdbc7acb163babea137d8dde3890558a6bb62"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.426,
+        "audioTracks": 0,
+        "bytes": 738724,
+        "sha256": "3fe7dd3fc24054e09fab8ae71fdae53e4343de745b6a3c3dcd24f44b1c4731ae"
+      },
+      "webmDecision": "Conservado: al menos 10% menor que MP4 y dentro de presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-innmersive.webm",
+          "type": "video/webm",
+          "metrics": {
+            "codec": "vp9",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 9.426,
+            "audioTracks": 0,
+            "bytes": 738724,
+            "sha256": "3fe7dd3fc24054e09fab8ae71fdae53e4343de745b6a3c3dcd24f44b1c4731ae"
+          }
+        },
+        {
+          "path": "assets/clientes/videos/visualizers/vz-innmersive.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 9.427,
+            "audioTracks": 0,
+            "bytes": 972216,
+            "sha256": "84eebd3180e478068762b74955abdbc7acb163babea137d8dde3890558a6bb62"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Permiso de exhibición de productora pendiente.",
+          "poster": "assets/visualizers/revision/vz-innmersive.webp",
+          "pending": []
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-fly-with-us",
+      "type": "trabajo",
+      "title": "Fly With Us",
+      "brand": "Fly With Us",
+      "role": "Postproducción",
+      "label": "Fly With Us · Postproducción · 2026",
+      "year": 2026,
+      "categories": [
+        "postproduccion",
+        "corporativo"
+      ],
+      "description": "Video para Fly With Us (aviación). Bifröst realizó la postproducción.",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-fly-with-us.mp4",
+      "poster": "assets/visualizers/posters/vz-fly-with-us.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [
+        "Rubro exacto de Fly With Us (¿escuela de vuelo?)",
+        "Alcance de la post"
+      ],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.134125,
+        "audioTracks": 0,
+        "bytes": 14995734,
+        "sha256": "6f3a1fbb9e449aa3235e442f5200c925fc282b40b6cf9da1203d7b0e7b896286"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.135,
+        "audioTracks": 0,
+        "bytes": 804712,
+        "sha256": "606600a22b4e408d63147d555371ee16f9f4f27f62fd28f7d1a02b233913b919"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.134,
+        "audioTracks": 0,
+        "bytes": 628315,
+        "sha256": "8000cd4ed370df5a195ab3ac7f5a68f80f579a455ea5e16acd204604f2023d88"
+      },
+      "webmDecision": "Conservado: al menos 10% menor que MP4 y dentro de presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-fly-with-us.webm",
+          "type": "video/webm",
+          "metrics": {
+            "codec": "vp9",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 9.134,
+            "audioTracks": 0,
+            "bytes": 628315,
+            "sha256": "8000cd4ed370df5a195ab3ac7f5a68f80f579a455ea5e16acd204604f2023d88"
+          }
+        },
+        {
+          "path": "assets/clientes/videos/visualizers/vz-fly-with-us.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 9.135,
+            "audioTracks": 0,
+            "bytes": 804712,
+            "sha256": "606600a22b4e408d63147d555371ee16f9f4f27f62fd28f7d1a02b233913b919"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Permiso de exhibición de productora pendiente.",
+          "poster": "assets/visualizers/revision/vz-fly-with-us.webp",
+          "pending": [
+            "Rubro exacto de Fly With Us (¿escuela de vuelo?)",
+            "Alcance de la post"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-score-tnt",
+      "type": "trabajo",
+      "title": "Score",
+      "brand": "Score (bebida energética) / TNT Sports",
+      "role": "Postproducción",
+      "label": "TNT Sports · Postproducción · 2026",
+      "year": 2026,
+      "categories": [
+        "comerciales",
+        "postproduccion"
+      ],
+      "description": "Spot de la bebida energética Score. Bifröst realizó la postproducción. La etiqueta del brief dice \"TNT Sports\".",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-score-tnt.mp4",
+      "poster": "assets/visualizers/posters/vz-score-tnt.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [
+        "Marca que debe figurar: ¿Score, TNT Sports o ambas?",
+        "Agencia o productora que contrató a Bifröst"
+      ],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.842167,
+        "audioTracks": 0,
+        "bytes": 16580623,
+        "sha256": "26b83d53f6ea07e630c1efb424cda21c6b44572be5dfe0f9b1d25a17d5efe065"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.843,
+        "audioTracks": 0,
+        "bytes": 1038593,
+        "sha256": "35d6b9277c149d8af7b5d448b32c536bf5085ff741771c986bae691448b19989"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 8.842,
+        "audioTracks": 0,
+        "bytes": 1148078,
+        "sha256": "c39244ef01b5172a1944ad16ed53c76cb0ea3d037febf1525cd32ef7eba8ffc7"
+      },
+      "webmDecision": "Excluido: no ahorra 10% frente al MP4 o supera presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-score-tnt.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 8.843,
+            "audioTracks": 0,
+            "bytes": 1038593,
+            "sha256": "35d6b9277c149d8af7b5d448b32c536bf5085ff741771c986bae691448b19989"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Marca pública y permiso de productora pendientes.",
+          "poster": "assets/visualizers/revision/vz-score-tnt.webp",
+          "pending": [
+            "Marca que debe figurar: ¿Score, TNT Sports o ambas?",
+            "Agencia o productora que contrató a Bifröst"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-philipai",
+      "type": "trabajo",
+      "title": "Philipai",
+      "brand": "Philipai",
+      "role": "Contenido para redes",
+      "label": "Philipai · Contenido para redes · 2026",
+      "year": 2026,
+      "categories": [
+        "redes"
+      ],
+      "description": "Contenido para redes de Philipai (spa, sede 3).",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-philipai.mp4",
+      "poster": "assets/visualizers/posters/vz-philipai.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "25/1",
+        "duration": 9,
+        "audioTracks": 0,
+        "bytes": 13096819,
+        "sha256": "85dafc920d150c081a3ddbab95da61730222b7d5b08f18bbfa2b5c8a17508751"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "25/1",
+        "duration": 9,
+        "audioTracks": 0,
+        "bytes": 851109,
+        "sha256": "6bce3e790d7281981ce96ebce81810c0bad4d00df03513b403f99cbecbf08a1e"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "25/1",
+        "duration": 9,
+        "audioTracks": 0,
+        "bytes": 544007,
+        "sha256": "67ee8a877a6238e97c750ce665d6a0b5f43b61cf3ae8f69b71045f86931bbdb0"
+      },
+      "webmDecision": "Conservado: al menos 10% menor que MP4 y dentro de presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-philipai.webm",
+          "type": "video/webm",
+          "metrics": {
+            "codec": "vp9",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "25/1",
+            "duration": 9,
+            "audioTracks": 0,
+            "bytes": 544007,
+            "sha256": "67ee8a877a6238e97c750ce665d6a0b5f43b61cf3ae8f69b71045f86931bbdb0"
+          }
+        },
+        {
+          "path": "assets/clientes/videos/visualizers/vz-philipai.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "25/1",
+            "duration": 9,
+            "audioTracks": 0,
+            "bytes": 851109,
+            "sha256": "6bce3e790d7281981ce96ebce81810c0bad4d00df03513b403f99cbecbf08a1e"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Autorización de imagen pendiente.",
+          "poster": "assets/visualizers/revision/vz-philipai.webp",
+          "pending": [
+            "Si se puede mostrar a la clienta del masaje (autorización de imagen)"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      },
+      "resolvedPending": [
+        {
+          "text": "Si se puede mostrar a la clienta del masaje (autorización de imagen)",
+          "date": "2026-12-12",
+          "source": "Cambios web Bifröst – v4.md",
+          "reason": "Actualización explícita de exhibición/nombres en revisión de diseño V4."
+        }
+      ]
+    },
+    {
+      "id": "vz-dai",
+      "type": "trabajo",
+      "title": "DAI! Heladería",
+      "brand": "DAI! Heladería",
+      "role": "Contenido para redes",
+      "label": "DAI! Heladería · Contenido para redes · 2026",
+      "year": 2026,
+      "categories": [
+        "redes",
+        "gastronomia"
+      ],
+      "description": "Contenido para redes de DAI! Heladería. Ya no es cliente, pero se incluye para mostrar trabajo en gastronomía.",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-dai.mp4",
+      "poster": "assets/visualizers/posters/vz-dai.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.75975,
+        "audioTracks": 0,
+        "bytes": 16032726,
+        "sha256": "305dfec2e7ced1c996bf2dba60f69d647627150fe410c6eb58d9ffb11b84b2a0"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.76,
+        "audioTracks": 0,
+        "bytes": 1040467,
+        "sha256": "e3a4713a29425d459718c7210e4de2ccbdb820170b55a5a02888582b99f76851"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 9.76,
+        "audioTracks": 0,
+        "bytes": 766641,
+        "sha256": "9fcc685b8b18e1d0e24666fea1c0a9ffb80949f17e7dcca76fb9df1f12040348"
+      },
+      "webmDecision": "Conservado: al menos 10% menor que MP4 y dentro de presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-dai.webm",
+          "type": "video/webm",
+          "metrics": {
+            "codec": "vp9",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 9.76,
+            "audioTracks": 0,
+            "bytes": 766641,
+            "sha256": "9fcc685b8b18e1d0e24666fea1c0a9ffb80949f17e7dcca76fb9df1f12040348"
+          }
+        },
+        {
+          "path": "assets/clientes/videos/visualizers/vz-dai.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 9.76,
+            "audioTracks": 0,
+            "bytes": 1040467,
+            "sha256": "e3a4713a29425d459718c7210e4de2ccbdb820170b55a5a02888582b99f76851"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "apto",
+          "reason": "Obra confirmada en brief v3; sin restricción pendiente sobre este montaje.",
+          "poster": "assets/visualizers/posters/vz-dai.webp",
+          "pending": []
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-lola-bar",
+      "type": "trabajo",
+      "title": "Lola Bar",
+      "brand": "Lola Bar",
+      "role": "Contenido para redes",
+      "label": "Lola Bar · Contenido para redes · 2026",
+      "year": 2026,
+      "categories": [
+        "redes",
+        "gastronomia"
+      ],
+      "description": "Contenido para redes de Lola Bar (serie \"La Carta\": platos y cócteles). Ya no es cliente, pero se incluye para mostrar trabajo en gastronomía y bares.",
+      "fullUrl": null,
+      "source": "01_Visualizers/01_Por_trabajo/vz-lola-bar.mp4",
+      "poster": "assets/visualizers/posters/vz-lola-bar.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [
+        "Material de la carpeta \"Videos Cortos\" de Lola Bar (no estaba en el disco)"
+      ],
+      "dependencies": [],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24/1",
+        "duration": 9.458333,
+        "audioTracks": 0,
+        "bytes": 12818086,
+        "sha256": "0429e3214f13715794c6012784fa2725d5ccebbc109b1c05f5d903d6fe16b93a"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24/1",
+        "duration": 9.459,
+        "audioTracks": 0,
+        "bytes": 1122277,
+        "sha256": "a28a9b4893eaac6100fafdc5a036164b978d9f81857196c6a1574a0a379d2c79"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24/1",
+        "duration": 9.459,
+        "audioTracks": 0,
+        "bytes": 878117,
+        "sha256": "942b18a9fc4d845e41fd51fb5ee1ba4deb5b4c2cfc65ecaee70320a816cff56c"
+      },
+      "webmDecision": "Conservado: al menos 10% menor que MP4 y dentro de presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-lola-bar.webm",
+          "type": "video/webm",
+          "metrics": {
+            "codec": "vp9",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24/1",
+            "duration": 9.459,
+            "audioTracks": 0,
+            "bytes": 878117,
+            "sha256": "942b18a9fc4d845e41fd51fb5ee1ba4deb5b4c2cfc65ecaee70320a816cff56c"
+          }
+        },
+        {
+          "path": "assets/clientes/videos/visualizers/vz-lola-bar.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24/1",
+            "duration": 9.459,
+            "audioTracks": 0,
+            "bytes": 1122277,
+            "sha256": "a28a9b4893eaac6100fafdc5a036164b978d9f81857196c6a1574a0a379d2c79"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "apto",
+          "reason": "Obra confirmada en brief v3; sin restricción pendiente sobre este montaje.",
+          "poster": "assets/visualizers/posters/vz-lola-bar.webp",
+          "pending": [
+            "Material de la carpeta \"Videos Cortos\" de Lola Bar (no estaba en el disco)"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-cat-comerciales",
+      "type": "categoria",
+      "title": "Comerciales",
+      "brand": "Varios",
+      "role": "Postproducción y VFX",
+      "label": "Comerciales · 2026",
+      "year": 2026,
+      "categories": [
+        "comerciales"
+      ],
+      "description": "Visualizer de la categoría Comerciales: mezcla de spots de marcas en los que trabajó Bifröst.",
+      "fullUrl": null,
+      "source": "01_Visualizers/02_Categorias/vz-cat-comerciales.mp4",
+      "poster": "assets/visualizers/posters/vz-cat-comerciales.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [],
+      "dependencies": [
+        "vz-adidas-third-kit",
+        "vz-samsung-vision-ai",
+        "vz-tnt-senal-del-hincha",
+        "vz-salcobrand-euphoria",
+        "vz-score-tnt"
+      ],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.721042,
+        "audioTracks": 0,
+        "bytes": 23454807,
+        "sha256": "3c50cbbde07b560236f12760d3c83c054bf3093e37502ecf64658e335b235482"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.722,
+        "audioTracks": 0,
+        "bytes": 2312660,
+        "sha256": "b2eb7f7383567d331656209dd9d0268bd5aa3cc7df3edb6ec507ada750de9fb4"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.721,
+        "audioTracks": 0,
+        "bytes": 2470366,
+        "sha256": "90ce062107cf342a5b34ae64f128a7e4500757a1a30f2db71b6b353b6ae2519a"
+      },
+      "webmDecision": "Excluido: no ahorra 10% frente al MP4 o supera presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-cat-comerciales.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 12.722,
+            "audioTracks": 0,
+            "bytes": 2312660,
+            "sha256": "b2eb7f7383567d331656209dd9d0268bd5aa3cc7df3edb6ec507ada750de9fb4"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Hereda permisos pendientes de sus obras.",
+          "poster": "assets/visualizers/revision/vz-cat-comerciales.webp",
+          "pending": []
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-cat-post-vfx",
+      "type": "categoria",
+      "title": "Postproducción y VFX",
+      "brand": "Varios",
+      "role": "Postproducción, color y VFX",
+      "label": "Postproducción / VFX · 2026",
+      "year": 2026,
+      "categories": [
+        "postproduccion"
+      ],
+      "description": "Visualizer de la categoría Postproducción y VFX: planos donde se nota el trabajo de post, color y efectos.",
+      "fullUrl": null,
+      "source": "01_Visualizers/02_Categorias/vz-cat-post-vfx.mp4",
+      "poster": "assets/visualizers/posters/vz-cat-post-vfx.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [],
+      "dependencies": [
+        "vz-adidas-third-kit",
+        "vz-samsung-vision-ai",
+        "vz-score-tnt",
+        "vz-fly-with-us"
+      ],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.846167,
+        "audioTracks": 0,
+        "bytes": 23408558,
+        "sha256": "ca1f13199e99ee2b17b54fcd3bed5f282882adb18ebfca287216ec4f52985c82"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.847,
+        "audioTracks": 0,
+        "bytes": 2137160,
+        "sha256": "a628e7c433129db9ac052c0e5b274c9d566220b077da0a53984f533c10d9d3d6"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.846,
+        "audioTracks": 0,
+        "bytes": 2159535,
+        "sha256": "4d97ba11d1c8fb02347d9f3e3f88590686565fe291350740a3d742b837f4e213"
+      },
+      "webmDecision": "Excluido: no ahorra 10% frente al MP4 o supera presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-cat-post-vfx.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 12.847,
+            "audioTracks": 0,
+            "bytes": 2137160,
+            "sha256": "a628e7c433129db9ac052c0e5b274c9d566220b077da0a53984f533c10d9d3d6"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Hereda permisos pendientes de sus obras.",
+          "poster": "assets/visualizers/revision/vz-cat-post-vfx.webp",
+          "pending": []
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-cat-corporativo",
+      "type": "categoria",
+      "title": "Corporativo",
+      "brand": "Varios",
+      "role": "Grabación, edición y postproducción",
+      "label": "Corporativo · 2026",
+      "year": 2026,
+      "categories": [
+        "corporativo"
+      ],
+      "description": "Visualizer de la categoría Corporativo.",
+      "fullUrl": null,
+      "source": "01_Visualizers/02_Categorias/vz-cat-corporativo.mp4",
+      "poster": "assets/visualizers/posters/vz-cat-corporativo.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [
+        "Falta el material de Farmacia San Agustín (PARA SUBTITULOS v2.mp4), que no estaba en el disco"
+      ],
+      "dependencies": [
+        "vz-innmersive",
+        "vz-fly-with-us"
+      ],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.679333,
+        "audioTracks": 0,
+        "bytes": 19867227,
+        "sha256": "5d03cd6f030fa2cdab3bca9403e5abb3b370b446a2db5bc3de3db66b40be0da6"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.68,
+        "audioTracks": 0,
+        "bytes": 1224442,
+        "sha256": "16be8a21c37433b30d8c69fbd051775e74d365335647b15330e36530332f0dc3"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.68,
+        "audioTracks": 0,
+        "bytes": 830854,
+        "sha256": "6697dcae5d37f9ebeeedc27e0938a7cd47268613f3b4ebdb3e9fd8b248503bbb"
+      },
+      "webmDecision": "Conservado: al menos 10% menor que MP4 y dentro de presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-cat-corporativo.webm",
+          "type": "video/webm",
+          "metrics": {
+            "codec": "vp9",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 12.68,
+            "audioTracks": 0,
+            "bytes": 830854,
+            "sha256": "6697dcae5d37f9ebeeedc27e0938a7cd47268613f3b4ebdb3e9fd8b248503bbb"
+          }
+        },
+        {
+          "path": "assets/clientes/videos/visualizers/vz-cat-corporativo.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 12.68,
+            "audioTracks": 0,
+            "bytes": 1224442,
+            "sha256": "16be8a21c37433b30d8c69fbd051775e74d365335647b15330e36530332f0dc3"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Hereda permisos pendientes de sus obras.",
+          "poster": "assets/visualizers/revision/vz-cat-corporativo.webp",
+          "pending": [
+            "Falta el material de Farmacia San Agustín (PARA SUBTITULOS v2.mp4), que no estaba en el disco"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-cat-redes",
+      "type": "categoria",
+      "title": "Contenido para redes",
+      "brand": "Varios",
+      "role": "Contenido para redes",
+      "label": "Contenido para redes · 2026",
+      "year": 2026,
+      "categories": [
+        "redes"
+      ],
+      "description": "Visualizer de la categoría Contenido para redes.",
+      "fullUrl": null,
+      "source": "01_Visualizers/02_Categorias/vz-cat-redes.mp4",
+      "poster": "assets/visualizers/posters/vz-cat-redes.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [],
+      "dependencies": [
+        "vz-dai",
+        "vz-lola-bar",
+        "vz-philipai",
+        "vz-salcobrand-euphoria",
+        "vz-tnt-senal-del-hincha"
+      ],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.595917,
+        "audioTracks": 0,
+        "bytes": 20014251,
+        "sha256": "f2e2fe3dad099213bfbb6f484d2ca4c8e4eb7a2ed6e2b0a0170a8efa01ea49dd"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.596,
+        "audioTracks": 0,
+        "bytes": 1918348,
+        "sha256": "b850ab5d73a40da3294633df246278d86795bcb8af12ee1c280080e430c5b538"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 12.596,
+        "audioTracks": 0,
+        "bytes": 1761263,
+        "sha256": "3e660bcfa1f32813ad68098656b70bb5a261a02779572103ccb95e7dbbe319c5"
+      },
+      "webmDecision": "Excluido: no ahorra 10% frente al MP4 o supera presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-cat-redes.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 12.596,
+            "audioTracks": 0,
+            "bytes": 1918348,
+            "sha256": "b850ab5d73a40da3294633df246278d86795bcb8af12ee1c280080e430c5b538"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "bloqueado",
+          "reason": "Hereda permisos pendientes de sus obras.",
+          "poster": "assets/visualizers/revision/vz-cat-redes.webp",
+          "pending": []
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    },
+    {
+      "id": "vz-cat-gastronomia",
+      "type": "categoria",
+      "title": "Gastronomía",
+      "brand": "Varios",
+      "role": "Contenido para redes",
+      "label": "Gastronomía · 2026",
+      "year": 2026,
+      "categories": [
+        "gastronomia",
+        "redes"
+      ],
+      "description": "Visualizer de la categoría Gastronomía: restaurantes, bares y heladerías.",
+      "fullUrl": null,
+      "source": "01_Visualizers/02_Categorias/vz-cat-gastronomia.mp4",
+      "poster": "assets/visualizers/posters/vz-cat-gastronomia.webp",
+      "permission": "apto",
+      "reason": "Exhibición confirmada por Enzo en la revisión de diseño V4 del 12/12/2026. Datos pendientes conservados por separado.",
+      "pending": [
+        "Faltan TERRAZA COMIDA.mp4, San Valentin Casa Blanca.mp4 y El Paso reel_1.mp4, que no estaban en el disco"
+      ],
+      "dependencies": [
+        "vz-dai",
+        "vz-lola-bar"
+      ],
+      "original": {
+        "codec": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 14.222542,
+        "audioTracks": 0,
+        "bytes": 23484962,
+        "sha256": "b82771fd6a34c283b8ad7122309b8225b18a4b64335fdd41b23573198a20cb27"
+      },
+      "optimized": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 14.223,
+        "audioTracks": 0,
+        "bytes": 1732018,
+        "sha256": "ec967bf615d9890dfa2924975607411c5877fc8a027954cbfc84939c9ad87d6d"
+      },
+      "webmCandidate": {
+        "codec": "vp9",
+        "width": 1280,
+        "height": 720,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 14.223,
+        "audioTracks": 0,
+        "bytes": 1201012,
+        "sha256": "8b32d1d0ec771007db7cac0bcf0b5ad46d5b61299f58ff44ab8989bce8130544"
+      },
+      "webmDecision": "Conservado: al menos 10% menor que MP4 y dentro de presupuesto.",
+      "sources": [
+        {
+          "path": "assets/clientes/videos/visualizers/vz-cat-gastronomia.webm",
+          "type": "video/webm",
+          "metrics": {
+            "codec": "vp9",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 14.223,
+            "audioTracks": 0,
+            "bytes": 1201012,
+            "sha256": "8b32d1d0ec771007db7cac0bcf0b5ad46d5b61299f58ff44ab8989bce8130544"
+          }
+        },
+        {
+          "path": "assets/clientes/videos/visualizers/vz-cat-gastronomia.mp4",
+          "type": "video/mp4",
+          "metrics": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "pixelFormat": "yuv420p",
+            "fps": "24000/1001",
+            "duration": 14.223,
+            "audioTracks": 0,
+            "bytes": 1732018,
+            "sha256": "ec967bf615d9890dfa2924975607411c5877fc8a027954cbfc84939c9ad87d6d"
+          }
+        }
+      ],
+      "permissionHistory": [
+        {
+          "date": "2026-12-11",
+          "permission": "apto",
+          "reason": "Obra confirmada en brief v3; sin restricción pendiente sobre este montaje.",
+          "poster": "assets/visualizers/posters/vz-cat-gastronomia.webp",
+          "pending": [
+            "Faltan TERRAZA COMIDA.mp4, San Valentin Casa Blanca.mp4 y El Paso reel_1.mp4, que no estaban en el disco"
+          ]
+        }
+      ],
+      "approval": {
+        "date": "2026-12-12",
+        "source": "Cambios web Bifröst – v4.md",
+        "section": "Revisión de diseño v4 (12 dic)",
+        "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+        "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+      }
+    }
+  ],
+  "photos": [
+    {
+      "source": "ENZO.png",
+      "path": "assets/equipo/enzo.webp",
+      "original": {
+        "codec": "png",
+        "width": 1520,
+        "height": 2688,
+        "pixelFormat": "rgb24",
+        "fps": "0/0",
+        "duration": null,
+        "audioTracks": 0,
+        "bytes": 4249200,
+        "sha256": "ff0a5b785dbbc3a6bbce0c196ed84f785de82e8afe09dd5e3ada8bfc3ee62fd7"
+      },
+      "optimized": {
+        "codec": "webp",
+        "width": 640,
+        "height": 1132,
+        "pixelFormat": "yuv420p",
+        "fps": "0/0",
+        "duration": null,
+        "audioTracks": 0,
+        "bytes": 26066,
+        "sha256": "ed6167a78194f5fecebddcb1cee0679a1fc61db5b70a0c296a17ed55a8e29e1d"
+      }
+    },
+    {
+      "source": "JAVIER.png",
+      "path": "assets/equipo/javier.webp",
+      "original": {
+        "codec": "png",
+        "width": 1792,
+        "height": 2240,
+        "pixelFormat": "rgb24",
+        "fps": "0/0",
+        "duration": null,
+        "audioTracks": 0,
+        "bytes": 6144914,
+        "sha256": "92e31a90e8d2e77a93d5f4b7bfe7eebe3b72ff1dc89b68f36f498bd419192687"
+      },
+      "optimized": {
+        "codec": "webp",
+        "width": 640,
+        "height": 800,
+        "pixelFormat": "yuv420p",
+        "fps": "0/0",
+        "duration": null,
+        "audioTracks": 0,
+        "bytes": 41720,
+        "sha256": "f9a632fcd7debab770abe57fc570b36157a4a3cea6a4cf3f2390f1591202291f"
+      }
+    },
+    {
+      "source": "SIMO.jpeg",
+      "path": "assets/equipo/simo.webp",
+      "original": {
+        "codec": "mjpeg",
+        "width": 1168,
+        "height": 1280,
+        "pixelFormat": "yuvj420p",
+        "fps": "0/0",
+        "duration": 0.04,
+        "audioTracks": 0,
+        "bytes": 195176,
+        "sha256": "5b518ad1891a1f81ff1bd20aae39da3176ddcef257cf3d685144d6c39bd9da42"
+      },
+      "optimized": {
+        "codec": "webp",
+        "width": 640,
+        "height": 702,
+        "pixelFormat": "yuv420p",
+        "fps": "0/0",
+        "duration": null,
+        "audioTracks": 0,
+        "bytes": 77590,
+        "sha256": "a117d6bba08bc89f7e2165d7c143c5da8c51f5cfb3819b3d9652ef0562ef4000"
+      }
+    }
+  ],
+  "qeb": [
+    {
+      "source": "02_Seccion_Que_es_Bifrost/assets/qeb-01-portada-poster-1080.avif",
+      "path": "assets/que-es-bifrost/qeb-01-portada-poster-1080.avif",
+      "bytes": 27168
+    },
+    {
+      "source": "02_Seccion_Que_es_Bifrost/assets/qeb-01-portada-poster-1080.webp",
+      "path": "assets/que-es-bifrost/qeb-01-portada-poster-1080.webp",
+      "bytes": 45646
+    },
+    {
+      "source": "02_Seccion_Que_es_Bifrost/assets/qeb-02-que-hacemos-1080.avif",
+      "path": "assets/que-es-bifrost/qeb-02-que-hacemos-1080.avif",
+      "bytes": 43637
+    },
+    {
+      "source": "02_Seccion_Que_es_Bifrost/assets/qeb-02-que-hacemos-1080.webp",
+      "path": "assets/que-es-bifrost/qeb-02-que-hacemos-1080.webp",
+      "bytes": 59506
+    },
+    {
+      "source": "02_Seccion_Que_es_Bifrost/assets/qeb-05-como-trabajamos-1080.avif",
+      "path": "assets/que-es-bifrost/qeb-05-como-trabajamos-1080.avif",
+      "bytes": 48725
+    },
+    {
+      "source": "02_Seccion_Que_es_Bifrost/assets/qeb-05-como-trabajamos-1080.webp",
+      "path": "assets/que-es-bifrost/qeb-05-como-trabajamos-1080.webp",
+      "bytes": 58412
+    },
+    {
+      "source": "02_Seccion_Que_es_Bifrost/assets/qeb-01-portada-loop.mp4",
+      "path": "assets/clientes/videos/que-es-bifrost/qeb-01-portada-loop.mp4",
+      "metrics": {
+        "codec": "h264",
+        "width": 1080,
+        "height": 1350,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 6.006,
+        "audioTracks": 0,
+        "bytes": 1322065,
+        "sha256": "220be0990654002bb46efc4a302b565565e5ca85acc05a91f9031e23d039caa5"
+      }
+    },
+    {
+      "source": "02_Seccion_Que_es_Bifrost/assets/qeb-01-portada-loop.webm",
+      "path": "assets/clientes/videos/que-es-bifrost/qeb-01-portada-loop.webm",
+      "metrics": {
+        "codec": "vp9",
+        "width": 1080,
+        "height": 1350,
+        "pixelFormat": "yuv420p",
+        "fps": "24000/1001",
+        "duration": 6.006,
+        "audioTracks": 0,
+        "bytes": 898024,
+        "sha256": "45987e8f45fd0a6018255dd19678b626ab3715af46c19900072d4c6226c54bd5"
+      }
+    }
+  ],
+  "approval": {
+    "date": "2026-12-12",
+    "source": "Cambios web Bifröst – v4.md",
+    "section": "Revisión de diseño v4 (12 dic)",
+    "sourceSha256": "c5092766da6db3d8a29a046d9f510fe22372679b4b8da1793578cdf705fb2f89",
+    "scope": "Exhibición de las piezas identificadas del portafolio y sus montajes entregados; no acredita créditos desconocidos ni videos finales ausentes."
+  },
+  "qebExclusions": [
+    {
+      "id": "03",
+      "reason": "La única creatividad disponible afirma inscripción en Mercado Público no confirmada."
+    },
+    {
+      "id": "04",
+      "reason": "La creatividad incluye nombres de productoras sin indicación editorial para publicarlos y obras sin video final; el permiso de piezas no autoriza esa lista."
+    },
+    {
+      "id": "06",
+      "reason": "La creatividad conserva la descripción antigua de Simo; se utiliza HTML actualizado."
+    },
+    {
+      "id": "07",
+      "reason": "La única creatividad disponible contiene Instagram retirado."
+    }
+  ]
+}

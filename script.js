@@ -4,7 +4,9 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 if (clientSlider) {
   const section = clientSlider.closest(".clients");
-  const cards = Array.from(clientSlider.querySelectorAll(".client-card"));
+  const cards = Array.from(clientSlider.querySelectorAll(".work-card"));
+  const links = cards.map((card) => card.querySelector("h3 a"));
+  const toggle = section.querySelector(".slider-toggle");
   const interval = 3000;
   const touchPointers = new Set();
   let timer;
@@ -16,9 +18,7 @@ if (clientSlider) {
   let dragStartScroll = 0;
   let ignorePointerClick = false;
 
-  /* Sin botón de pausa (decisión D-19): se detiene con hover, foco, toque o arrastre,
-     con la pestaña oculta y siempre con "reducir movimiento". */
-  const motionPaused = () => reducedMotion.matches;
+  const motionPaused = () => reducedMotion.matches || toggle.getAttribute("aria-pressed") === "true";
   const scrollBehavior = () => reducedMotion.matches ? "auto" : "smooth";
 
   function step(direction, wrap = false) {
@@ -35,8 +35,9 @@ if (clientSlider) {
 
   function schedule() {
     window.clearTimeout(timer);
-    if (motionPaused() || !inView || document.hidden || hovered ||
-        clientSlider.scrollWidth <= clientSlider.clientWidth + 3 ||
+    const canAdvance = clientSlider.scrollWidth > clientSlider.clientWidth + 3;
+    toggle.hidden = reducedMotion.matches || !canAdvance || !("IntersectionObserver" in window);
+    if (motionPaused() || !inView || document.hidden || hovered || !canAdvance ||
         section.contains(document.activeElement) || dragPointerId !== null || touchPointers.size) {
       return;
     }
@@ -47,6 +48,10 @@ if (clientSlider) {
   }
 
   reducedMotion.addEventListener("change", schedule);
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-pressed", String(!motionPaused()));
+    schedule();
+  });
   section.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "touch") {
       hovered = true;
@@ -71,13 +76,16 @@ if (clientSlider) {
     }
   }, { passive: true });
 
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting && entry.intersectionRatio >= 0.3;
-    schedule();
-  }, { threshold: 0.3 }).observe(clientSlider);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+      schedule();
+    }, { threshold: 0.3 }).observe(clientSlider);
+  }
 
   clientSlider.addEventListener("pointerdown", (event) => {
     ignorePointerClick = false;
+    if (event.target.closest("button")) return;
     if (event.pointerType === "touch") {
       touchPointers.add(event.pointerId);
     } else if (dragPointerId === null && event.pointerType === "mouse" && event.button === 0) {
@@ -127,12 +135,13 @@ if (clientSlider) {
   clientSlider.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    if (event.target.closest("button")) return;
 
     event.preventDefault();
     const direction = event.key === "ArrowLeft" ? -1 : 1;
-    const index = cards.indexOf(event.target);
+    const index = links.indexOf(event.target);
     if (index >= 0) {
-      cards[index + direction]?.focus();
+      links[index + direction]?.focus();
     } else {
       step(direction);
     }
@@ -157,25 +166,231 @@ document.querySelectorAll(".has-sub").forEach((item) => {
   }));
 });
 
-document.querySelectorAll(".client-project").forEach((project) => {
-  const video = project.querySelector(".client-video");
-  const media = project.querySelector(".client-media");
-  const status = project.querySelector(".client-video-status");
-  /* El texto sobre el póster se oculta solo mientras el video se reproduce.
-     Si el video falla no se emite "pause", por eso también se revisa el error. */
-  const syncCaption = () => {
-    media.classList.toggle("is-playing", !video.paused && !video.ended && !video.error);
-  };
+document.querySelectorAll(".client-video").forEach((video) => {
+  const status = video.closest(".client-project").querySelector(".client-video-status");
   const showPlaybackError = () => {
     status.textContent = "Este video no está disponible en este momento.";
   };
 
-  for (const type of ["play", "pause", "ended", "error"]) video.addEventListener(type, syncCaption);
   video.addEventListener("error", showPlaybackError);
   if (video.error) {
     showPlaybackError();
   }
 });
+
+const filters = document.querySelector("[data-work-filters]");
+if (filters) {
+  const buttons = [...filters.querySelectorAll("[data-category]")];
+  const cards = [...document.querySelectorAll("[data-work-grid] [data-categories]")];
+  const status = document.querySelector("[data-filter-status]");
+
+  function applyFilter() {
+    const requested = new URL(location.href).searchParams.get("categoria");
+    const category = buttons.some((button) => button.dataset.category === requested) ? requested : "todos";
+    let count = 0;
+    for (const card of cards) {
+      card.hidden = category !== "todos" && !card.dataset.categories.split(" ").includes(category);
+      if (!card.hidden) count++;
+    }
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.category === category));
+    }
+    status.textContent = count === 0 ? "Por ahora no hay trabajos en esta categoría."
+      : `${count} ${count === 1 ? "trabajo" : "trabajos"}`;
+  }
+
+  filters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-category]");
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    const url = new URL(location.href);
+    if (button.dataset.category === "todos") url.searchParams.delete("categoria");
+    else url.searchParams.set("categoria", button.dataset.category);
+    history.pushState(null, "", url);
+    applyFilter();
+  });
+  window.addEventListener("popstate", applyFilter);
+  applyFilter();
+  filters.hidden = false;
+}
+
+if ("IntersectionObserver" in window) {
+  const previews = [...document.querySelectorAll("[data-visualizer]")];
+  const updatePreview = new Map();
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) updatePreview.get(entry.target)(entry.intersectionRatio >= 0.5);
+  }, { threshold: 0.5 });
+
+  for (const preview of previews) {
+    const video = preview.querySelector("video");
+    const toggle = preview.querySelector("[data-preview-toggle]");
+    const title = toggle.dataset.previewTitle;
+    let visible = false;
+    let loaded = false;
+    let paused = false;
+    let failed = false;
+
+    function sync() {
+      toggle.hidden = reducedMotion.matches || failed;
+      toggle.textContent = paused ? "Reproducir" : "Pausar";
+      toggle.setAttribute("aria-label", `${toggle.textContent} vista previa de ${title}`);
+      if (!visible || document.hidden || reducedMotion.matches || paused || failed || (document.querySelector('dialog[open]') && !video.closest('dialog[open]'))) {
+        video.pause();
+        preview.classList.remove("is-playing");
+        return;
+      }
+      if (!loaded) {
+        const sources = preview.querySelector("template").content.cloneNode(true);
+        sources.lastElementChild.addEventListener("error", () => {
+          if (video.currentSrc && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) return;
+          failed = true;
+          sync();
+        });
+        video.append(sources);
+        video.muted = true;
+        video.load();
+        loaded = true;
+      }
+      video.play().catch((error) => {
+        if (error.name === "AbortError" || failed) return;
+        paused = true;
+        sync();
+      });
+    }
+
+    video.addEventListener("playing", () => {
+      if (visible && !document.hidden && !reducedMotion.matches && !paused && !failed) {
+        preview.classList.add("is-playing");
+      } else sync();
+    });
+    video.addEventListener("error", () => {
+      failed = true;
+      sync();
+    });
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      sync();
+    });
+    updatePreview.set(preview, (isVisible) => {
+      visible = isVisible;
+      sync();
+    });
+    observer.observe(preview);
+    document.addEventListener("visibilitychange", sync);
+    document.addEventListener('bifrost:dialog-change',sync);
+    reducedMotion.addEventListener("change", sync);
+  }
+}
+
+const contactForm = document.querySelector("[data-contact-form]");
+// Validación accesible también durante la revisión, aunque el envío permanezca deshabilitado.
+if (contactForm && !contactForm.dataset.endpoint) {
+  contactForm.addEventListener("focusout", (event) => {
+    const field = event.target;
+    if (!field.matches("input[aria-describedby], select[aria-describedby], textarea[aria-describedby]")) return;
+    const value = field.value.trim();
+    let message = "";
+    if (field.required && !value) message = "Completa este campo.";
+    else if (field.validity.typeMismatch) message = "Ingresa un correo electrónico válido.";
+    else if (field.type === "tel" && value && (!/^\+?[\d ().-]+$/.test(value) || value.replace(/\D/g, "").length < 7 || value.replace(/\D/g, "").length > 15)) {
+      message = "Ingresa un número de teléfono válido.";
+    }
+    document.getElementById(field.getAttribute("aria-describedby")).textContent = message;
+    field.setAttribute("aria-invalid", String(Boolean(message)));
+  });
+}
+if (contactForm?.dataset.endpoint === "/api/contacto") {
+  const submit = contactForm.querySelector('button[type="submit"]');
+  const status = contactForm.querySelector("[data-contact-status]");
+  const fields = [...contactForm.querySelectorAll("[aria-describedby]")];
+  const availability = document.getElementById("contact-availability");
+  let sending = false;
+  let previousPayload;
+  let requestKey;
+
+  function validate(field) {
+    const value = field.value.trim();
+    let message = "";
+    if (field.required && !value) message = "Completa este campo.";
+    else if (field.validity.typeMismatch) message = "Ingresa un correo electrónico válido.";
+    else if (field.maxLength > 0 && value.length > field.maxLength) message = `Usa hasta ${field.maxLength} caracteres.`;
+    else if (field.type === "tel" && value) {
+      const digits = value.replace(/\D/g, "").length;
+      if (!/^\+?[\d ().-]+$/.test(value) || digits < 7 || digits > 15) {
+        message = "Ingresa un número de teléfono válido.";
+      }
+    }
+    document.getElementById(field.getAttribute("aria-describedby")).textContent = message;
+    if (message) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+    return !message;
+  }
+
+  contactForm.addEventListener("input", (event) => {
+    if (event.target.hasAttribute("aria-invalid")) validate(event.target);
+  });
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (sending) return;
+
+    const invalid = fields.filter((field) => !validate(field));
+    if (invalid.length) {
+      status.textContent = "Revisa los campos indicados.";
+      invalid[0].focus();
+      return;
+    }
+    const data = Object.fromEntries([...new FormData(contactForm)].map(([name, value]) => [name, value.trim()]));
+    if (data.sitioWeb) {
+      status.textContent = "No pudimos procesar el mensaje. Puedes escribirnos por correo.";
+      return;
+    }
+
+    sending = true;
+    submit.setAttribute("aria-disabled", "true");
+    status.textContent = "Enviando mensaje…";
+    try {
+      const body = JSON.stringify(data);
+      if (body !== previousPayload) {
+        requestKey = crypto.randomUUID();
+        previousPayload = body;
+      }
+      const response = await fetch(contactForm.dataset.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": requestKey },
+        body,
+        redirect: "error",
+        signal: AbortSignal.timeout(15000),
+      });
+      if (response.status === 429) {
+        status.textContent = "Espera unos minutos antes de volver a enviar tu consulta.";
+        return;
+      }
+      if (!response.ok || !response.headers.get("content-type")?.startsWith("application/json") ||
+          (await response.json()).recibido !== true) {
+        throw new Error("Recepción sin confirmar");
+      }
+      contactForm.reset();
+      status.textContent = "Recibimos tu mensaje. Gracias por escribirnos.";
+    } catch {
+      status.textContent = "No pudimos confirmar la recepción. Inténtalo nuevamente o escríbenos por correo.";
+    } finally {
+      sending = false;
+      submit.removeAttribute("aria-disabled");
+    }
+  });
+  contactForm.noValidate = true;
+  submit.disabled = false;
+  availability.hidden = true;
+  contactForm.setAttribute("aria-describedby", "contact-privacy");
+}
+
+// Sin receptor verificado, tampoco se permite enviar por Enter o requestSubmit().
+if (contactForm && !contactForm.dataset.endpoint) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    contactForm.querySelector("[data-contact-status]").textContent =
+      "Para enviar tu consulta, escríbenos por correo o WhatsApp. El formulario está pendiente de conexión.";
+  });
+}
 
 /* El resplandor es decorativo y el almacenamiento solo decide si se repite. */
 if (!reducedMotion.matches) {

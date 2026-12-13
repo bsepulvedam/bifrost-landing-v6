@@ -3,17 +3,23 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
     <meta name="theme-color" content="#000000">
-    <title>Clientes y proyectos | Portafolio audiovisual — Bifröst</title>
-    <meta name="description" content="Proyectos de producción audiovisual, contenido para redes, IA y postproducción para marcas, instituciones y productoras en Chile.">
+    <title>Trabajos | Portafolio audiovisual — Bifröst</title>
+    <meta name="description" content="Explora trabajos de Bifröst en comerciales, postproducción, video institucional y contenido para redes.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_CL">
     <meta property="og:site_name" content="Bifröst">
-    <meta property="og:title" content="Clientes y proyectos | Portafolio audiovisual — Bifröst">
-    <meta property="og:description" content="Proyectos de producción audiovisual, contenido para redes, IA y postproducción para marcas, instituciones y productoras en Chile.">
+    <meta property="og:title" content="Trabajos | Portafolio audiovisual — Bifröst">
+    <meta property="og:description" content="Explora trabajos de Bifröst en comerciales, postproducción, video institucional y contenido para redes.">
+    <meta property="og:url" content="https://bifrost.digital/trabajos.html">
+    <meta property="og:image" content="https://bifrost.digital/assets/bifrost-logo.png">
+    <meta property="og:image:alt" content="Bifröst Content Creative Studio">
+    <link rel="canonical" href="https://bifrost.digital/trabajos.html">
     <link rel="icon" type="image/png" href="assets/bifrost-logo.png">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="frontend-v4.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
@@ -23,6 +29,7 @@
             <img src="assets/bifrost-logo.png" alt="" width="519" height="457"></span></a>
         <nav class="main-nav" aria-label="Navegación principal">
           <ul class="main-nav__list">
+            <li><a href="index.html">Inicio</a></li>
             <li class="has-sub"><a href="producciones.html"><span class="nav-label-wide">Producción audiovisual + IA</span><span class="nav-label-short">Producción + IA</span></a>
               <ul class="sub-nav">
                 <li><a href="producciones/videos-corporativos.html">Videos corporativos e institucionales</a>
@@ -51,7 +58,7 @@
                 </li>
               </ul>
             </li>
-            <li><a href="clientes.html" aria-current="page">Clientes</a>
+            <li><a href="trabajos.html" aria-current="page">Trabajos</a>
             </li>
             <li><a href="nosotros.html">Nosotros</a>
             </li>
@@ -60,194 +67,347 @@
           </ul>
         </nav>
       </header>
-      <main id="contenido" tabindex="-1">
+      <main id="contenido" tabindex="-1" class="nebula-scene">
         <section class="page-hero" data-capsule="CLI-01">
           <div class="page-hero__content">
             <nav class="breadcrumbs" aria-label="Ruta" data-capsule="GLB-CRUMB">
               <ol>
                 <li><a href="index.html">Inicio</a>
                 </li>
-                <li><span aria-current="page">Clientes y proyectos</span>
+                <li><span aria-current="page">Trabajos</span>
                 </li>
               </ol>
             </nav>
             <p class="section-kicker">Portafolio</p>
-            <h1>Clientes y proyectos</h1>
-            <p class="section-lead">Estos son algunos de los proyectos que hemos producido, editado o generado con IA.</p>
+            <h1>Trabajos</h1>
+            <p class="section-lead">Comerciales, videos corporativos y contenido para redes: conoce nuestro aporte en producción, cámara, edición y efectos visuales en cada pieza.</p>
           </div>
         </section>
-        <section class="section client-projects" data-capsule="CLI-02" id="destacados">
-          <h2 class="section-title">Proyectos destacados</h2>
-          <ul class="client-index" aria-label="Ir al video de un cliente">
-            <li data-capsule="CLI-02" data-item="adidas"><a href="#adidas">Adidas</a>
-            </li>
-            <li data-capsule="CLI-02" data-item="samsung"><a href="#samsung">Samsung</a>
-            </li>
-            <li data-capsule="CLI-02" data-item="hbo-max"><a href="#hbo-max">HBO Max</a>
-            </li>
-            <li data-capsule="CLI-02" data-item="salcobrand"><a href="#salcobrand">Salcobrand</a>
-            </li>
-            <li data-capsule="CLI-02" data-item="score"><a href="#score">Score</a>
-            </li>
-          </ul>
-          <section class="client-project" data-capsule="CLI-03" id="adidas" data-item="adidas" aria-labelledby="title-adidas">
-            <h3 class="visually-hidden" id="title-adidas">Adidas</h3>
-            <div class="client-media">
-              <video class="client-video" src="assets/clientes/videos/adidas.mp4" poster="assets/clientes/posters/adidas.webp" width="1920" height="1080" controls preload="none" playsinline aria-labelledby="title-adidas">
-                Tu navegador no puede reproducir este video.
-              </video>
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">Adidas</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: Adidas</li>
-                </ul>
+        <section class="section" id="destacados" aria-labelledby="featured-title">
+          <h2 class="section-title" id="featured-title">Trabajos destacados</h2>
+          <div class="work-grid work-grid--featured">
+            <!-- trabajos:destacados -->
+            <article class="work-card work-card--featured" data-categories="comerciales postproduccion ia">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-adidas-third-kit.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-adidas-third-kit.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-adidas-third-kit.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Adidas Third Kit" hidden>Pausar</button>
               </div>
-            </div>
-            <p class="client-video-status" role="status">
-            </p>
-            <!-- [[PENDIENTE: identificar pieza y confirmar participación de Bifröst]] -->
-          </section>
-
-          <section class="client-project" data-capsule="CLI-03" id="samsung" data-item="samsung" aria-labelledby="title-samsung">
-            <h3 class="visually-hidden" id="title-samsung">Samsung</h3>
-            <div class="client-media">
-              <video class="client-video" src="assets/clientes/videos/samsung.mp4" poster="assets/clientes/posters/samsung.webp" width="1920" height="1080" controls preload="none" playsinline aria-labelledby="title-samsung">
-                Tu navegador no puede reproducir este video.
-              </video>
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">Samsung</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: Samsung</li>
-                </ul>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#adidas" draggable="false">Adidas Third Kit</a></h3>
+                <p>Adidas · VFX con intervenciones de IA · 2026</p>
               </div>
-            </div>
-            <p class="client-video-status" role="status">
-            </p>
-            <!-- [[PENDIENTE: confirmar participación de Bifröst y productora o agencia]] -->
-          </section>
-
-          <section class="client-project" data-capsule="CLI-03" id="hbo-max" data-item="hbo-max" aria-labelledby="title-hbo-max">
-            <h3 class="visually-hidden" id="title-hbo-max">HBO Max</h3>
-            <div class="client-media">
-              <video class="client-video" src="assets/clientes/videos/hbo-max.mp4" poster="assets/clientes/posters/hbo-max.webp" width="1920" height="1080" controls preload="none" playsinline aria-labelledby="title-hbo-max">
-                Tu navegador no puede reproducir este video.
-              </video>
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">HBO Max</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: HBO Max</li>
-                </ul>
+            </article>
+            <article class="work-card work-card--featured" data-categories="comerciales postproduccion">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-samsung-vision-ai.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-samsung-vision-ai.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-samsung-vision-ai.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Samsung Vision AI" hidden>Pausar</button>
               </div>
-            </div>
-            <p class="client-video-status" role="status">
-            </p>
-            <!-- [[PENDIENTE: confirmar participación de Bifröst y productora o agencia]] -->
-          </section>
-
-          <section class="client-project" data-capsule="CLI-03" id="salcobrand" data-item="salcobrand" aria-labelledby="title-salcobrand">
-            <h3 class="visually-hidden" id="title-salcobrand">Salcobrand</h3>
-            <div class="client-media">
-              <video class="client-video" src="assets/clientes/videos/salcobrand.mp4" poster="assets/clientes/posters/salcobrand.webp" width="1920" height="1080" controls preload="none" playsinline aria-labelledby="title-salcobrand">
-                Tu navegador no puede reproducir este video.
-              </video>
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">Salcobrand</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: Salcobrand</li>
-                </ul>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#samsung" draggable="false">Samsung Vision AI</a></h3>
+                <p>Samsung · Postproducción · 2026</p>
               </div>
-            </div>
-            <p class="client-video-status" role="status">
-            </p>
-            <!-- [[PENDIENTE: confirmar participación de Bifröst y productora o agencia]] -->
-          </section>
-
-          <section class="client-project" data-capsule="CLI-03" id="score" data-item="score" aria-labelledby="title-score">
-            <h3 class="visually-hidden" id="title-score">Score</h3>
-            <div class="client-media">
-              <video class="client-video" src="assets/clientes/videos/score.mp4" poster="assets/clientes/posters/score.webp" width="1920" height="1080" controls preload="none" playsinline aria-labelledby="title-score">
-                Tu navegador no puede reproducir este video.
-              </video>
-              <div class="poster-caption" aria-hidden="true">
-                <span class="poster-caption__title">Score</span>
-                <ul class="poster-caption__meta">
-                  <li>Cliente: Score</li>
-                </ul>
+            </article>
+            <article class="work-card work-card--featured" data-categories="comerciales redes ia">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-tnt-senal-del-hincha.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-tnt-senal-del-hincha.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-tnt-senal-del-hincha.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="TNT Sports — Señal del Hincha" hidden>Pausar</button>
               </div>
-            </div>
-            <p class="client-video-status" role="status">
-            </p>
-            <!-- [[PENDIENTE: confirmar participación de Bifröst y productora o agencia]] -->
-          </section>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#hbo-max" draggable="false">TNT Sports — Señal del Hincha</a></h3>
+                <p>TNT Sports · Postproducción con intervenciones de IA · 2026</p>
+              </div>
+            </article>
+            <article class="work-card work-card--featured" data-categories="comerciales">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-salcobrand-euphoria.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-salcobrand-euphoria.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-salcobrand-euphoria.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Salcobrand Euphoria" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#salcobrand" draggable="false">Salcobrand Euphoria</a></h3>
+                <p>Salcobrand · Postproducción · 2026</p>
+              </div>
+            </article>
+            <article class="work-card work-card--featured" data-categories="corporativo">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-innmersive.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-innmersive.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-innmersive.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-innmersive.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Innmersive T" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#innmersive-t" draggable="false">Innmersive T</a></h3>
+                <p>Innmersive T · Grabación y edición · 2026</p>
+              </div>
+            </article>
+            <article class="work-card work-card--featured" data-categories="postproduccion corporativo">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-fly-with-us.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-fly-with-us.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-fly-with-us.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-fly-with-us.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Fly With Us" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#fly-with-us" draggable="false">Fly With Us</a></h3>
+                <p>Fly With Us · Postproducción · 2026</p>
+              </div>
+            </article>
+            <!-- /trabajos:destacados -->
+          </div>
         </section>
-        <!-- review-local -->
-        <div data-capsule="CLI-04">
-          <section class="section" data-capsule="CLI-04" data-item="comerciales-y-campanas">
-            <p class="section-kicker">Revisión editorial</p>
-            <h2 class="section-title">Comerciales y campañas</h2>
-            <ul class="client-grid">
-              <li data-capsule="CLI-04" data-item="caja-los-andes"><a class="client-tile" href="clientes/caja-los-andes.html" aria-labelledby="tile-caja-los-andes">
-                  <h3 id="tile-caja-los-andes">Caja Los Andes</h3>
-                  <p>Video «Sistema de Bienestar» con escenas y locución con IA</p></a>
-              </li>
-              <li data-capsule="CLI-04" data-item="innmersive-t"><a class="client-tile" href="clientes/innmersive-t.html" aria-labelledby="tile-innmersive-t">
-                  <h3 id="tile-innmersive-t">Innmersive T</h3>
-                  <p>Cápsulas explicativas para simuladores mineros</p></a>
-              </li>
-              <li data-capsule="CLI-04" data-item="amarock-producciones"><a class="client-tile" href="clientes/amarock-producciones.html" aria-labelledby="tile-amarock-producciones">
-                  <h3 id="tile-amarock-producciones">Amarock Producciones</h3>
-                  <p>Jornada de grabación y edición de cápsulas</p></a>
-              </li>
-            </ul>
-          </section>
-          <section class="section" data-capsule="CLI-04" data-item="contenido-y-gestion-digital">
-            <h2 class="section-title">Contenido y gestión digital</h2>
-            <ul class="client-grid">
-              <li data-capsule="CLI-04" data-item="lola-bar"><a class="client-tile" href="clientes/lola-bar.html" aria-labelledby="tile-lola-bar">
-                  <h3 id="tile-lola-bar">Lola Bar</h3>
-                  <p>Contenido mensual, eventos y reels con IA</p></a>
-              </li>
-              <li data-capsule="CLI-04" data-item="philipai"><a class="client-tile" href="clientes/philipai.html" aria-labelledby="tile-philipai">
-                  <h3 id="tile-philipai">Philipai</h3>
-                  <p>Batería de contenido e imágenes de marketing para spa</p></a>
-              </li>
-              <li data-capsule="CLI-04" data-item="dai-heladeria"><a class="client-tile" href="clientes/dai-heladeria.html" aria-labelledby="tile-dai-heladeria">
-                  <h3 id="tile-dai-heladeria">DAI! Heladería</h3>
-                  <p>Grilla mensual de reels, carruseles y fotos</p></a>
-              </li>
-              <li data-capsule="CLI-04" data-item="juntos"><a class="client-tile" href="clientes/juntos.html" aria-labelledby="tile-juntos">
-                  <h3 id="tile-juntos">Juntos</h3>
-                  <p>Producción de video mensual</p></a>
-              </li>
-            </ul>
-          </section>
-          <section class="section" data-capsule="CLI-04" data-item="rodaje-y-postproduccion">
-            <h2 class="section-title">Rodaje y postproducción para productoras</h2>
-            <ul class="client-grid">
-              <li data-capsule="CLI-04" data-item="chucao-films"><a class="client-tile" href="clientes/chucao-films.html" aria-labelledby="tile-chucao-films">
-                  <h3 id="tile-chucao-films">Chucao Films</h3>
-                  <p>Postproducción y VFX para Adidas (Third y Vozinha)</p></a>
-              </li>
-              <li data-capsule="CLI-04" data-item="sfsg"><a class="client-tile" href="clientes/sfsg.html" aria-labelledby="tile-sfsg">
-                  <h3 id="tile-sfsg">SFSG</h3>
-                  <p>Postproducción de Adidas Santiago Training Fest</p></a>
-              </li>
-              <li data-capsule="CLI-04" data-item="alaska-films"><a class="client-tile" href="clientes/alaska-films.html" aria-labelledby="tile-alaska-films">
-                  <h3 id="tile-alaska-films">Alaska Films</h3>
-                  <p>Edición y postproducción</p></a>
-              </li>
-              <li data-capsule="CLI-04" data-item="brutal-films"><a class="client-tile" href="clientes/brutal-films.html" aria-labelledby="tile-brutal-films">
-                  <h3 id="tile-brutal-films">Brutal Films</h3>
-                  <p>Segunda unidad en rodaje para Limón Soda</p></a>
-              </li>
-              <li data-capsule="CLI-04" data-item="bendita-escena"><a class="client-tile" href="clientes/bendita-escena.html" aria-labelledby="tile-bendita-escena">
-                  <h3 id="tile-bendita-escena">Bendita Escena</h3>
-                  <p>Edición y postproducción</p></a>
-              </li>
-            </ul>
-          </section>
+        <section class="section" id="grilla" aria-labelledby="portfolio-title">
+          <h2 class="section-title" id="portfolio-title">Marcas para las que hemos trabajado</h2>
+          <p class="section-lead">Producción, cámara y postproducción junto a productoras y agencias.</p>
+          <div class="work-filters" role="group" aria-label="Filtrar trabajos por categoría" data-work-filters hidden>
+            <!-- trabajos:filtros -->
+            <button class="button" type="button" data-category="todos" aria-pressed="true">Todos</button>
+            <button class="button" type="button" data-category="comerciales" aria-pressed="false">Comerciales y campañas</button>
+            <button class="button" type="button" data-category="postproduccion" aria-pressed="false">Postproducción y VFX</button>
+            <button class="button" type="button" data-category="corporativo" aria-pressed="false">Corporativo e institucional</button>
+            <button class="button" type="button" data-category="redes" aria-pressed="false">Contenido para redes</button>
+            <button class="button" type="button" data-category="gastronomia" aria-pressed="false">Gastronomía y comercio</button>
+            <button class="button" type="button" data-category="ia" aria-pressed="false">Videos con IA</button>
+            <!-- /trabajos:filtros -->
+          </div>
+          <p class="filter-status" role="status" data-filter-status></p>
+          <div class="work-grid" data-work-grid>
+            <!-- trabajos:grilla -->
+            <article class="work-card" data-categories="comerciales postproduccion ia">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-adidas-third-kit.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-adidas-third-kit.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-adidas-third-kit.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Adidas Third Kit" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#adidas" draggable="false">Adidas Third Kit</a></h3>
+                <p>Adidas · VFX con intervenciones de IA · 2026</p>
+              </div>
+            </article>
+            <article class="work-card" data-categories="comerciales postproduccion">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-samsung-vision-ai.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-samsung-vision-ai.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-samsung-vision-ai.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Samsung Vision AI" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#samsung" draggable="false">Samsung Vision AI</a></h3>
+                <p>Samsung · Postproducción · 2026</p>
+              </div>
+            </article>
+            <article class="work-card" data-categories="comerciales redes ia">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-tnt-senal-del-hincha.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-tnt-senal-del-hincha.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-tnt-senal-del-hincha.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="TNT Sports — Señal del Hincha" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#hbo-max" draggable="false">TNT Sports — Señal del Hincha</a></h3>
+                <p>TNT Sports · Postproducción con intervenciones de IA · 2026</p>
+              </div>
+            </article>
+            <article class="work-card" data-categories="comerciales">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-salcobrand-euphoria.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-salcobrand-euphoria.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-salcobrand-euphoria.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Salcobrand Euphoria" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#salcobrand" draggable="false">Salcobrand Euphoria</a></h3>
+                <p>Salcobrand · Postproducción · 2026</p>
+              </div>
+            </article>
+            <article class="work-card" data-categories="corporativo">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-innmersive.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-innmersive.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-innmersive.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-innmersive.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Innmersive T" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#innmersive-t" draggable="false">Innmersive T</a></h3>
+                <p>Innmersive T · Grabación y edición · 2026</p>
+              </div>
+            </article>
+            <article class="work-card" data-categories="postproduccion corporativo">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-fly-with-us.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-fly-with-us.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-fly-with-us.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-fly-with-us.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Fly With Us" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#fly-with-us" draggable="false">Fly With Us</a></h3>
+                <p>Fly With Us · Postproducción · 2026</p>
+              </div>
+            </article>
+            <article class="work-card" data-categories="comerciales postproduccion">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-score-tnt.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-score-tnt.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-score-tnt.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Score" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#vz-score-tnt" draggable="false">Score</a></h3>
+                <p>TNT Sports · Postproducción · 2026</p>
+              </div>
+            </article>
+            <article class="work-card" data-categories="redes">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-philipai.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-philipai.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-philipai.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-philipai.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Philipai" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#vz-philipai" draggable="false">Philipai</a></h3>
+                <p>Philipai · Contenido para redes · 2026</p>
+              </div>
+            </article>
+            <article class="work-card" data-categories="redes gastronomia">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-dai.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-dai.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-dai.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-dai.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="DAI! Heladería" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#dai-heladeria" draggable="false">DAI! Heladería</a></h3>
+                <p>DAI! Heladería · Contenido para redes · 2026</p>
+              </div>
+            </article>
+            <article class="work-card" data-categories="redes gastronomia">
+              <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-lola-bar.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+                <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-lola-bar.webp" aria-hidden="true"></video>
+                <template><source src="assets/clientes/videos/visualizers/vz-lola-bar.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-lola-bar.mp4" type="video/mp4"></template>
+                <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Lola Bar" hidden>Pausar</button>
+              </div>
+              <div class="work-card__caption">
+                <h3><a href="trabajos.html#lola-bar" draggable="false">Lola Bar</a></h3>
+                <p>Lola Bar · Contenido para redes · 2026</p>
+              </div>
+            </article>
+            <article class="work-card work-card--pending" data-categories="ia"><div class="work-reservation"><span>Próximamente</span><strong>Caja Los Andes · Video con IA</strong><p>Video final próximamente disponible.</p></div><div class="work-card__caption"><h3><a href="trabajos.html#caja-los-andes">Caja Los Andes</a></h3><p>Pieza realizada completamente con IA · Video final pendiente</p></div></article>
+            <!-- /trabajos:grilla -->
+          </div>
+        </section>
+        <section class="section client-projects" aria-labelledby="project-list-title">
+          <h2 class="section-title" id="project-list-title">Fichas de trabajos</h2>
+          <!-- trabajos:fichas -->
+          <dialog class="work-dialog" data-work-dialog id="adidas" aria-labelledby="title-adidas">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-adidas">Adidas Third Kit</h2>
+            <p class="project-meta">Adidas · VFX con intervenciones de IA · 2026</p>
+            <p>Desarrollamos los efectos visuales de la campaña Adidas Third Kit, con intervenciones de IA, como equipo de VFX para la productora a cargo.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-adidas-third-kit.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-adidas-third-kit.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-adidas-third-kit.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Adidas Third Kit" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="samsung" aria-labelledby="title-samsung">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-samsung">Samsung Vision AI</h2>
+            <p class="project-meta">Samsung · Postproducción · 2026</p>
+            <p>Postproducción del spot de Samsung Vision AI para el Mundial, que muestra el modo fútbol de sus televisores.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-samsung-vision-ai.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-samsung-vision-ai.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-samsung-vision-ai.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Samsung Vision AI" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="hbo-max" aria-labelledby="title-hbo-max">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-hbo-max">TNT Sports — Señal del Hincha</h2>
+            <p class="project-meta">TNT Sports · Postproducción con intervenciones de IA · 2026</p>
+            <p>Postproducción de la campaña del Clásico Universitario para TNT Sports, con intervenciones de IA.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-tnt-senal-del-hincha.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-tnt-senal-del-hincha.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-tnt-senal-del-hincha.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="TNT Sports — Señal del Hincha" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="salcobrand" aria-labelledby="title-salcobrand">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-salcobrand">Salcobrand Euphoria</h2>
+            <p class="project-meta">Salcobrand · Postproducción · 2026</p>
+            <p>Postproducción de la pieza de Salcobrand para el estreno de Euphoria, en versión horizontal y vertical.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-salcobrand-euphoria.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-salcobrand-euphoria.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-salcobrand-euphoria.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Salcobrand Euphoria" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="innmersive-t" aria-labelledby="title-innmersive-t">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-innmersive-t">Innmersive T</h2>
+            <p class="project-meta">Innmersive T · Grabación y edición · 2026</p>
+            <p>Grabamos y editamos cápsulas de capacitación para un simulador minero, combinando cámara, capturas de pantalla y locución.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-innmersive.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-innmersive.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-innmersive.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-innmersive.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Innmersive T" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="fly-with-us" aria-labelledby="title-fly-with-us">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-fly-with-us">Fly With Us</h2>
+            <p class="project-meta">Fly With Us · Postproducción · 2026</p>
+            <p>Postproducción del video institucional de la escuela de aviación, con testimonios de instructores y alumnos.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-fly-with-us.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-fly-with-us.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-fly-with-us.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-fly-with-us.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Fly With Us" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="vz-score-tnt" aria-labelledby="title-vz-score-tnt">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-vz-score-tnt">Score</h2>
+            <p class="project-meta">TNT Sports · Postproducción · 2026</p>
+            <p>Postproducción de la pieza de Score para TNT Sports.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-score-tnt.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-score-tnt.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-score-tnt.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Score" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="vz-philipai" aria-labelledby="title-vz-philipai">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-vz-philipai">Philipai</h2>
+            <p class="project-meta">Philipai · Contenido para redes · 2026</p>
+            <p>Registramos sesiones de masaje en video y entregamos una batería de contenido para sus redes.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-philipai.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-philipai.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-philipai.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-philipai.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Philipai" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="dai-heladeria" aria-labelledby="title-dai-heladeria">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-dai-heladeria">DAI! Heladería</h2>
+            <p class="project-meta">DAI! Heladería · Contenido para redes · 2026</p>
+            <p>Producimos el contenido mensual de la heladería para redes.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-dai.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-dai.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-dai.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-dai.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="DAI! Heladería" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="lola-bar" aria-labelledby="title-lola-bar">
+            <button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button>
+            <h2 id="title-lola-bar">Lola Bar</h2>
+            <p class="project-meta">Lola Bar · Contenido para redes · 2026</p>
+            <p>Reels de la carta, cócteles y eventos del bar, grabados por jornadas.</p>
+            <div class="work-preview" data-visualizer><img src="assets/visualizers/posters/vz-lola-bar.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+              <video muted loop playsinline preload="none" poster="assets/visualizers/posters/vz-lola-bar.webp" aria-hidden="true"></video>
+              <template><source src="assets/clientes/videos/visualizers/vz-lola-bar.webm" type="video/webm"><source src="assets/clientes/videos/visualizers/vz-lola-bar.mp4" type="video/mp4"></template>
+              <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Lola Bar" hidden>Pausar</button>
+            </div>
+          </dialog>
+          <dialog class="work-dialog" data-work-dialog id="caja-los-andes" aria-labelledby="title-caja-los-andes"><button type="button" class="button dialog-close" data-dialog-close autofocus>Cerrar ficha</button><h2 id="title-caja-los-andes">Caja Los Andes · Video con IA</h2><div class="work-reservation"><span>Próximamente</span><p>Pieza realizada completamente con IA. Video final próximamente disponible.</p></div></dialog>
+          <!-- /trabajos:fichas -->
         </div>
-        <!-- /review-local -->
+        <section class="section" id="trayectoria" aria-labelledby="team-work-title">
+          <h2 class="section-title" id="team-work-title">Trayectoria del equipo</h2>
+          <p class="section-lead">Conoce la experiencia de los socios en dirección, cámara, edición, motion y efectos visuales.</p>
+          <a class="button" href="nosotros.html#equipo">Conoce al equipo</a>
+        </section>
         <section class="cta-band section" data-capsule="GLB-CTA">
           <div class="cta-band__content">
             <h2 class="section-title">¿Tienes un proyecto en mente?</h2>
@@ -261,7 +421,7 @@
         <div class="footer-grid">
           <div class="footer-col"><a class="footer-brand" href="index.html" aria-label="Bifröst, inicio">
               <img src="assets/bifrost-logo.png" alt="" width="519" height="457" loading="lazy"></a>
-            <p>Productora audiovisual e IA en Santiago de Chile.</p><a href="https://www.instagram.com/bifrost.content/" target="_blank" rel="noopener">Instagram @bifrost.content<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a> <!-- [[PENDIENTE: LinkedIn y TikTok de Bifröst]] -->
+            <p>Productora audiovisual e IA en Santiago de Chile.</p>
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Servicios</h2>
@@ -285,7 +445,7 @@
             <ul>
               <li><a href="soluciones.html">Soluciones</a>
               </li>
-              <li><a href="clientes.html">Clientes</a>
+              <li><a href="trabajos.html">Trabajos</a>
               </li>
               <li><a href="nosotros.html">Nosotros</a>
               </li>
@@ -295,7 +455,8 @@
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Contacto</h2>
-            <!-- [[PENDIENTE: correo comercial de contacto]] --><a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <a href="mailto:contacto@bifrostcontent.com">contacto@bifrostcontent.com</a>
+            <a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
             <address>Padre Mariano 98, oficina 315, Providencia, Santiago</address><a href="contacto.html" class="button">Hablemos</a>
           </div>
         </div>

@@ -5,15 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#000000">
     <title>Contacto | Cotiza tu video en Santiago — Bifröst</title>
-    <meta name="description" content="Cotiza tu proyecto audiovisual con Bifröst. Escríbenos por WhatsApp al +56 9 7272 1753. Providencia, Santiago.">
+    <meta name="description" content="Cotiza tu proyecto audiovisual con Bifröst por correo o WhatsApp. Padre Mariano 98, oficina 315, Providencia.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_CL">
     <meta property="og:site_name" content="Bifröst">
     <meta property="og:title" content="Contacto | Cotiza tu video en Santiago — Bifröst">
-    <meta property="og:description" content="Cotiza tu proyecto audiovisual con Bifröst. Escríbenos por WhatsApp al +56 9 7272 1753. Providencia, Santiago.">
+    <meta property="og:description" content="Cotiza tu proyecto audiovisual con Bifröst por correo o WhatsApp. Padre Mariano 98, oficina 315, Providencia.">
+    <meta property="og:url" content="https://bifrost.digital/contacto.html">
+    <meta property="og:image" content="https://bifrost.digital/assets/bifrost-logo.png">
+    <meta property="og:image:alt" content="Bifröst Content Creative Studio">
+    <link rel="canonical" href="https://bifrost.digital/contacto.html">
     <link rel="icon" type="image/png" href="assets/bifrost-logo.png">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="frontend-v4.js" defer></script>
     <script type="application/ld+json">
       {
       "@context": "https://schema.org",
@@ -21,8 +26,9 @@
       "name": "Bifröst Content Creative Studio",
       "alternateName": "Bifröst",
       "legalName": "Agencia Creativa Bifrost SpA",
-      "description": "Cotiza tu proyecto audiovisual con Bifröst. Escríbenos por WhatsApp al +56 9 7272 1753. Providencia, Santiago.",
+      "description": "Cotiza tu proyecto audiovisual con Bifröst por correo o WhatsApp. Padre Mariano 98, oficina 315, Providencia.",
       "telephone": "+56972721753",
+      "email": "contacto@bifrostcontent.com",
       "address": {
       "@type": "PostalAddress",
       "streetAddress": "Padre Mariano 98, oficina 315",
@@ -34,9 +40,6 @@
       "Región Metropolitana",
       "Región de Valparaíso",
       "Chile"
-      ],
-      "sameAs": [
-      "https://www.instagram.com/bifrost.content/"
       ],
       "knowsAbout": [
       "Videos corporativos e institucionales",
@@ -105,6 +108,7 @@
             <img src="assets/bifrost-logo.png" alt="" width="519" height="457"></span></a>
         <nav class="main-nav" aria-label="Navegación principal">
           <ul class="main-nav__list">
+            <li><a href="index.html">Inicio</a></li>
             <li class="has-sub"><a href="producciones.html"><span class="nav-label-wide">Producción audiovisual + IA</span><span class="nav-label-short">Producción + IA</span></a>
               <ul class="sub-nav">
                 <li><a href="producciones/videos-corporativos.html">Videos corporativos e institucionales</a>
@@ -133,7 +137,7 @@
                 </li>
               </ul>
             </li>
-            <li><a href="clientes.html">Clientes</a>
+            <li><a href="trabajos.html">Trabajos</a>
             </li>
             <li><a href="nosotros.html">Nosotros</a>
             </li>
@@ -142,7 +146,7 @@
           </ul>
         </nav>
       </header>
-      <main id="contenido" tabindex="-1">
+      <main id="contenido" tabindex="-1" class="nebula-scene">
         <section class="page-hero" data-capsule="CON-01">
           <div class="page-hero__content">
             <nav class="breadcrumbs" aria-label="Ruta" data-capsule="GLB-CRUMB">
@@ -158,14 +162,8 @@
             <p class="section-lead">Cuéntanos qué necesitas y te respondemos con una propuesta.</p>
           </div>
         </section>
-        <div class="section contact-layout">
-          <section class="content-block" data-capsule="CON-02">
-            <h2 class="section-title section-title--small">Canales de contacto</h2>
-            <div class="button-row"><a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener" class="button button--primary">Escríbenos por WhatsApp<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
-            </div>
-            <!-- [[PENDIENTE: correo comercial de contacto]] -->
-          </section>
-          <section class="contact-aside" data-capsule="CON-03">
+        <div class="section contact-layout contact-layout--v4">
+          <section class="contact-aside" id="datos-empresa" data-capsule="CON-03">
             <h2 class="section-title section-title--small">Datos de contacto</h2>
             <address>
               <dl class="fact-list">
@@ -176,12 +174,11 @@
                 </div>
                 <div>
                   <dt>Oficina</dt>
-                  <dd>Padre Mariano 98, of. 315, Providencia, Santiago</dd>
+                  <dd>Padre Mariano 98, oficina 315, Providencia, Santiago</dd>
                 </div>
                 <div>
-                  <dt>Instagram</dt>
-                  <dd><a href="https://www.instagram.com/bifrost.content/" target="_blank" rel="noopener">@bifrost.content<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
-                  </dd>
+                  <dt>Correo electrónico</dt>
+                  <dd><a href="mailto:contacto@bifrostcontent.com">contacto@bifrostcontent.com</a></dd>
                 </div>
                 <div>
                   <dt>Razón social</dt>
@@ -189,16 +186,67 @@
                 </div>
               </dl>
             </address>
-            <!-- [[PENDIENTE: horario de atención]] -->
+            <a class="button button--primary contact-whatsapp" href="https://wa.me/56972721753" target="_blank" rel="noopener">Escríbenos por WhatsApp<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <!-- Tiempo de respuesta pendiente de definición editorial. -->
           </section>
+          <section class="contact-form-panel" aria-labelledby="contact-form-title">
+          <h2 class="section-title section-title--small" id="contact-form-title">Formulario de contacto</h2>
+          <p class="section-lead" id="contact-availability">Para enviar tu consulta, escríbenos por correo o WhatsApp. El envío desde este formulario está pendiente de conexión.</p>
+          <form class="contact-form" method="post" data-contact-form aria-describedby="contact-availability contact-privacy">
+            <p>Completa todos los campos salvo el teléfono, que es opcional.</p>
+            <div class="contact-fields">
+              <div class="contact-field">
+                <label for="contact-name">Nombre</label>
+                <input id="contact-name" name="nombre" autocomplete="name" maxlength="120" required aria-describedby="contact-name-error">
+                <p class="field-error" id="contact-name-error"></p>
+              </div>
+              <div class="contact-field">
+                <label for="contact-organization">Empresa o institución</label>
+                <input id="contact-organization" name="empresa" autocomplete="organization" maxlength="160" required aria-describedby="contact-organization-error">
+                <p class="field-error" id="contact-organization-error"></p>
+              </div>
+              <div class="contact-field">
+                <label for="contact-email">Correo electrónico</label>
+                <input id="contact-email" name="correo" type="email" autocomplete="email" maxlength="254" required aria-describedby="contact-email-error">
+                <p class="field-error" id="contact-email-error"></p>
+              </div>
+              <div class="contact-field">
+                <label for="contact-phone">Teléfono <span>(opcional)</span></label>
+                <input id="contact-phone" name="telefono" type="tel" autocomplete="tel" maxlength="32" aria-describedby="contact-phone-error">
+                <p class="field-error" id="contact-phone-error"></p>
+              </div>
+              <div class="contact-field contact-field--wide">
+                <label for="contact-project">Tipo de proyecto</label>
+                <select id="contact-project" name="proyecto" required aria-describedby="contact-project-error">
+                  <option value="">Selecciona un servicio</option>
+                  <option value="videos-corporativos">Videos corporativos e institucionales</option>
+                  <option value="comerciales-y-campanas">Comerciales y campañas</option>
+                  <option value="contenido-para-redes-sociales">Contenido para redes sociales</option>
+                  <option value="videos-con-ia">Videos con inteligencia artificial</option>
+                  <option value="postproduccion-vfx">Postproducción, VFX y motion</option>
+                  <option value="cobertura-de-eventos">Cobertura de eventos</option>
+                </select>
+                <p class="field-error" id="contact-project-error"></p>
+              </div>
+              <div class="contact-field contact-field--wide">
+                <label for="contact-message">Mensaje</label>
+                <textarea id="contact-message" name="mensaje" rows="6" maxlength="3000" required aria-describedby="contact-message-error"></textarea>
+                <p class="field-error" id="contact-message-error"></p>
+              </div>
+            </div>
+            <div hidden><label for="contact-website">Sitio web</label><input id="contact-website" name="sitioWeb" tabindex="-1" autocomplete="off" maxlength="200"></div>
+            <p id="contact-privacy">Usaremos tus datos para responder a esta consulta. Evita incluir información sensible en el mensaje.</p>
+            <button class="button button--primary" type="submit" disabled>Enviar mensaje</button>
+            <p class="contact-status" role="status" data-contact-status></p>
+          </form>
+        </section>
         </div>
-        <!-- [[PENDIENTE: CON-04, formulario sujeto a aprobación]] -->
       </main>
       <footer class="site-footer" data-capsule="GLB-FOOT">
         <div class="footer-grid">
           <div class="footer-col"><a class="footer-brand" href="index.html" aria-label="Bifröst, inicio">
               <img src="assets/bifrost-logo.png" alt="" width="519" height="457" loading="lazy"></a>
-            <p>Productora audiovisual e IA en Santiago de Chile.</p><a href="https://www.instagram.com/bifrost.content/" target="_blank" rel="noopener">Instagram @bifrost.content<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a> <!-- [[PENDIENTE: LinkedIn y TikTok de Bifröst]] -->
+            <p>Productora audiovisual e IA en Santiago de Chile.</p>
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Servicios</h2>
@@ -222,7 +270,7 @@
             <ul>
               <li><a href="soluciones.html">Soluciones</a>
               </li>
-              <li><a href="clientes.html">Clientes</a>
+              <li><a href="trabajos.html">Trabajos</a>
               </li>
               <li><a href="nosotros.html">Nosotros</a>
               </li>
@@ -232,7 +280,8 @@
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Contacto</h2>
-            <!-- [[PENDIENTE: correo comercial de contacto]] --><a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <a href="mailto:contacto@bifrostcontent.com">contacto@bifrostcontent.com</a>
+            <a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
             <address>Padre Mariano 98, oficina 315, Providencia, Santiago</address><a href="contacto.html" class="button">Hablemos</a>
           </div>
         </div>

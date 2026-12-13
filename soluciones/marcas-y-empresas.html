@@ -11,9 +11,14 @@
     <meta property="og:site_name" content="Bifröst">
     <meta property="og:title" content="Producción de videos para empresas en Santiago — Bifröst">
     <meta property="og:description" content="Videos corporativos, comerciales y contenido para redes para empresas. Un solo equipo para idea, rodaje, edición e IA.">
+    <meta property="og:url" content="https://bifrost.digital/soluciones/marcas-y-empresas.html">
+    <meta property="og:image" content="https://bifrost.digital/assets/bifrost-logo.png">
+    <meta property="og:image:alt" content="Bifröst Content Creative Studio">
+    <link rel="canonical" href="https://bifrost.digital/soluciones/marcas-y-empresas.html">
     <link rel="icon" type="image/png" href="../assets/bifrost-logo.png">
     <link rel="stylesheet" href="../styles.css">
     <script src="../script.js" defer></script>
+    <script src="../frontend-v4.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
@@ -23,6 +28,7 @@
             <img src="../assets/bifrost-logo.png" alt="" width="519" height="457"></span></a>
         <nav class="main-nav" aria-label="Navegación principal">
           <ul class="main-nav__list">
+            <li><a href="../index.html">Inicio</a></li>
             <li class="has-sub"><a href="../producciones.html"><span class="nav-label-wide">Producción audiovisual + IA</span><span class="nav-label-short">Producción + IA</span></a>
               <ul class="sub-nav">
                 <li><a href="../producciones/videos-corporativos.html">Videos corporativos e institucionales</a>
@@ -51,7 +57,7 @@
                 </li>
               </ul>
             </li>
-            <li><a href="../clientes.html">Clientes</a>
+            <li><a href="../trabajos.html">Trabajos</a>
             </li>
             <li><a href="../nosotros.html">Nosotros</a>
             </li>
@@ -60,8 +66,8 @@
           </ul>
         </nav>
       </header>
-      <main id="contenido" tabindex="-1">
-        <section class="page-hero" data-capsule="SLT-01">
+      <main id="contenido" tabindex="-1" class="nebula-scene">
+        <section class="page-hero page-hero--visual" data-capsule="SLT-01">
           <div class="page-hero__content">
             <nav class="breadcrumbs" aria-label="Ruta" data-capsule="GLB-CRUMB">
               <ol>
@@ -77,7 +83,24 @@
             <h1>Videos para marcas y empresas</h1>
             <p class="section-lead">Nos convertimos en tu equipo audiovisual por proyecto o por mes. Un solo contacto, cotización cerrada y entregas en todos los formatos.</p>
           </div>
+
+          <!-- trabajos:hero -->
+          <div class="hero-visualizer solution-features" aria-label="Muestras de videos corporativos e institucionales">
+            <div class="solution-feature-grid"><article class="related-card" data-project-id="vz-fly-with-us"><h2>Fly With Us</h2><p class="project-meta">Fly With Us · Postproducción · 2026</p><div class="work-preview" data-visualizer><img src="../assets/visualizers/posters/vz-fly-with-us.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+            <video muted loop playsinline preload="none" poster="../assets/visualizers/posters/vz-fly-with-us.webp" aria-hidden="true"></video>
+            <template><source src="../assets/clientes/videos/visualizers/vz-fly-with-us.webm" type="video/webm"><source src="../assets/clientes/videos/visualizers/vz-fly-with-us.mp4" type="video/mp4"></template>
+            <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Fly With Us" hidden>Pausar</button>
+          </div></article>
+          <article class="related-card" data-project-id="vz-innmersive"><h2>Innmersive T</h2><p class="project-meta">Innmersive T · Grabación y edición · 2026</p><div class="work-preview" data-visualizer><img src="../assets/visualizers/posters/vz-innmersive.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" draggable="false">
+            <video muted loop playsinline preload="none" poster="../assets/visualizers/posters/vz-innmersive.webp" aria-hidden="true"></video>
+            <template><source src="../assets/clientes/videos/visualizers/vz-innmersive.webm" type="video/webm"><source src="../assets/clientes/videos/visualizers/vz-innmersive.mp4" type="video/mp4"></template>
+            <button type="button" class="button preview-toggle" data-preview-toggle data-preview-title="Innmersive T" hidden>Pausar</button>
+          </div></article></div>
+          </div>
+          <!-- /trabajos:hero -->
         </section>
+        <!-- trabajos:visualizer -->
+        <!-- /trabajos:visualizer -->
         <div class="section content-columns">
           <section class="content-block" data-capsule="SLT-02">
             <h2 class="section-title section-title--small">El desafío</h2>
@@ -85,12 +108,12 @@
           </section>
           <section class="content-block" data-capsule="SLT-03">
             <h2 class="section-title section-title--small">Cómo lo resolvemos</h2>
-            <p>Nos convertimos en tu equipo audiovisual por proyecto o por mes. Un solo contacto, cotización cerrada y entregas en todos los formatos.</p>
+            <p>En el brief definimos qué necesita ver tu audiencia y dónde va a circular la pieza. A partir de eso proponemos un concepto, planificamos el rodaje y acordamos las versiones que requiere cada canal.</p>
           </section>
         </div>
         <section class="section" data-capsule="SLT-05">
           <h2 class="section-title">Servicios recomendados</h2>
-          <ul class="card-grid ">
+          <ul class="card-grid  grid-count-4">
             <li data-capsule="SLT-05" data-item="videos-corporativos"><a class="info-card" href="../producciones/videos-corporativos.html" aria-labelledby="slt-05-videos-corporativos">
                 <h3 id="slt-05-videos-corporativos">Videos corporativos e institucionales</h3>
                 <p>Cuenta quién eres y cómo trabajas, con un video que tu equipo y tus clientes sí van a ver.</p><span aria-hidden="true">Ver servicio →</span></a>
@@ -120,6 +143,15 @@
           </ul>
         </section>
         <!-- /review-local -->
+        <!-- trabajos:stills -->
+        <section class="section solution-stills" aria-labelledby="solution-stills-title">
+          <h2 class="section-title section-title--small" id="solution-stills-title">Fotogramas de estos trabajos</h2>
+          <div class="still-grid"><figure data-project-id="vz-fly-with-us"><img src="../assets/visualizers/stills/v4-fly-with-us-03.webp" width="960" height="540" loading="lazy" decoding="async" alt="Mantenimiento de una aeronave dentro de un hangar"><figcaption>Fly With Us · 3 s</figcaption></figure>
+        <figure data-project-id="vz-fly-with-us"><img src="../assets/visualizers/stills/v4-fly-with-us-06.webp" width="960" height="540" loading="lazy" decoding="async" alt="Avión en vuelo sobre una capa de nubes"><figcaption>Fly With Us · 6 s</figcaption></figure>
+        <figure data-project-id="vz-innmersive"><img src="../assets/visualizers/stills/v4-innmersive-03.webp" width="960" height="540" loading="lazy" decoding="async" alt="Detalle del cinturón y los controles en la cabina del simulador"><figcaption>Innmersive T · 3 s</figcaption></figure>
+        <figure data-project-id="vz-innmersive"><img src="../assets/visualizers/stills/v4-innmersive-06.webp" width="960" height="540" loading="lazy" decoding="async" alt="Detalle del tablero de instrumentos del simulador"><figcaption>Innmersive T · 6 s</figcaption></figure></div>
+        </section>
+        <!-- /trabajos:stills -->
         <section class="cta-band section" data-capsule="GLB-CTA">
           <div class="cta-band__content">
             <h2 class="section-title">¿Tienes un proyecto en mente?</h2>
@@ -133,7 +165,7 @@
         <div class="footer-grid">
           <div class="footer-col"><a class="footer-brand" href="../index.html" aria-label="Bifröst, inicio">
               <img src="../assets/bifrost-logo.png" alt="" width="519" height="457" loading="lazy"></a>
-            <p>Productora audiovisual e IA en Santiago de Chile.</p><a href="https://www.instagram.com/bifrost.content/" target="_blank" rel="noopener">Instagram @bifrost.content<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a> <!-- [[PENDIENTE: LinkedIn y TikTok de Bifröst]] -->
+            <p>Productora audiovisual e IA en Santiago de Chile.</p>
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Servicios</h2>
@@ -157,7 +189,7 @@
             <ul>
               <li><a href="../soluciones.html">Soluciones</a>
               </li>
-              <li><a href="../clientes.html">Clientes</a>
+              <li><a href="../trabajos.html">Trabajos</a>
               </li>
               <li><a href="../nosotros.html">Nosotros</a>
               </li>
@@ -167,7 +199,8 @@
           </div>
           <div class="footer-col">
             <h2 class="footer-title">Contacto</h2>
-            <!-- [[PENDIENTE: correo comercial de contacto]] --><a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            <a href="mailto:contacto@bifrostcontent.com">contacto@bifrostcontent.com</a>
+            <a href="https://wa.me/56972721753?text=Hola%20Bifr%C3%B6st%2C%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener">WhatsApp +56 9 7272 1753<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
             <address>Padre Mariano 98, oficina 315, Providencia, Santiago</address><a href="../contacto.html" class="button">Hablemos</a>
           </div>
         </div>

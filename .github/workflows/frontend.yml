@@ -1,8 +1,8 @@
-name: Frontend V1
+name: Frontend V4
 
 on:
   push:
-    branches: [develop, main, feature/arquitectura-bifrost-v1, feature/frontend-efectos-v1]
+    branches: [develop, main, feature/arquitectura-bifrost-v1, feature/frontend-efectos-v1, 'delivery/staging-v4-*']
   pull_request:
     branches: [develop, main]
 
@@ -18,7 +18,11 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check script.js
+      - run: node --check frontend-v4.js
       - run: node --check bifrost-stage.js
+      - run: node --check que-es-bifrost.js
+      - run: node scripts/render-trabajos.mjs --check
+      - run: node scripts/build-public-config.mjs --check
       - run: node scripts/validate-frontend.mjs
       - name: Probar el contenedor localmente en el runner
         run: |
@@ -51,6 +55,7 @@ jobs:
           grep -qi '^x-content-type-options: nosniff' /tmp/bifrost-headers
           grep -qi '^referrer-policy: strict-origin-when-cross-origin' /tmp/bifrost-headers
           grep -qi '^cache-control: no-cache' /tmp/bifrost-headers
+          grep -qi '^x-robots-tag: noindex, nofollow' /tmp/bifrost-headers
           css_headers=$(curl -fsS -H 'Accept-Encoding: gzip' -D - -o /dev/null "$origin/styles.css")
           grep -qi '^content-type: text/css' <<< "$css_headers"
           grep -qi '^content-encoding: gzip' <<< "$css_headers"
@@ -69,33 +74,44 @@ jobs:
               test "$(curl --path-as-is -sS -o /dev/null -w '%{http_code}' "$origin/$path")" = "404"
             done
           done
-          for client in adidas samsung hbo-max salcobrand score; do
-            poster_headers=$(curl -fsSI "$origin/assets/clientes/posters/$client.webp")
+          for clip in vz-dai vz-lola-bar vz-cat-gastronomia; do
+            poster_headers=$(curl -fsSI "$origin/assets/visualizers/posters/$clip.webp")
             grep -qi '^content-type: image/webp' <<< "$poster_headers"
-            logo_headers=$(curl -fsSI "$origin/assets/clientes/logos/$client.svg")
-            grep -qi '^content-type: image/svg+xml' <<< "$logo_headers"
-            test "$(curl -sS -o /dev/null -w '%{http_code}' "$origin/assets/clientes/videos/$client.mp4")" = "404"
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$origin/assets/clientes/videos/visualizers/$clip.mp4")" = "404"
           done
-          for path in .git/config .env crm/ bi/ DEPLOY_BIFROST.md STAGING_BIFROST_HOSTINGER.md AUDITORIA_BIFROST_V1.md ARQUITECTURA_BIFROST_V1.md IMPLEMENTACION_ARQUITECTURA_BIFROST_V1.md INVENTARIO_MEDIA_BIFROST.md BITACORA_TECNICA_BIFROST.md ruta-inexistente; do
+          for old in adidas samsung hbo-max salcobrand score; do
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$origin/assets/clientes/videos/$old.mp4")" = "404"
+          done
+          for clip in vz-adidas-third-kit vz-samsung-vision-ai vz-philipai vz-score-tnt; do
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$origin/assets/visualizers/revision/$clip.webp")" = "404"
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$origin/assets/clientes/videos/visualizers/$clip.mp4")" = "404"
+          done
+          for path in .git/config .env crm/ bi/ data/frontend-v4.json data/visualizers.json INFORME_FRONTEND_V4.md DEPLOY_BIFROST.md STAGING_BIFROST_HOSTINGER.md AUDITORIA_BIFROST_V1.md ARQUITECTURA_BIFROST_V1.md IMPLEMENTACION_ARQUITECTURA_BIFROST_V1.md INVENTARIO_MEDIA_BIFROST.md BITACORA_TECNICA_BIFROST.md ruta-inexistente; do
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$origin/$path")" = "404"
           done
       - name: Probar HTTP Range con un montaje de solo lectura
         run: |
           fixture=$(mktemp -d)
-          trap 'docker stop bifrost-ci-range >/dev/null 2>&1 || true; rm -f -- "$fixture/range-fixture.mp4"; rmdir -- "$fixture"' EXIT
+          trap 'docker stop bifrost-ci-range >/dev/null 2>&1 || true; rm -f -- "$fixture/visualizers/vz-dai.mp4" "$fixture/visualizers/vz-score-tnt.mp4" "$fixture/visualizers/no-autorizado.mp4"; rmdir -- "$fixture/visualizers" "$fixture"' EXIT
           chmod 0755 "$fixture"
-          printf '0123456789' > "$fixture/range-fixture.mp4"
-          chmod 0644 "$fixture/range-fixture.mp4"
+          mkdir "$fixture/visualizers"
+          chmod 0755 "$fixture/visualizers"
+          printf '0123456789' > "$fixture/visualizers/vz-dai.mp4"
+          printf '0123456789' > "$fixture/visualizers/vz-score-tnt.mp4"
+          printf 'restricted' > "$fixture/visualizers/no-autorizado.mp4"
+          chmod 0644 "$fixture/visualizers/"*.mp4
           target=/srv/bifrost/assets/clientes/videos
           docker run --rm -d --name bifrost-ci-range -p 127.0.0.1::8080 \
             --mount "type=bind,source=$fixture,target=$target,readonly" bifrost-ci
           mount=$(docker inspect --format '{{range .Mounts}}{{printf "%s %s %t" .Type .Destination .RW}}{{end}}' bifrost-ci-range)
           test "$mount" = "bind $target false"
-          docker exec bifrost-ci-range test -r "$target/range-fixture.mp4"
+          docker exec bifrost-ci-range test -r "$target/visualizers/vz-dai.mp4"
           origin="http://$(docker port bifrost-ci-range 8080/tcp)"
-          response=$(curl -fsSi --retry 5 --retry-connrefused --range 0-3 "$origin/assets/clientes/videos/range-fixture.mp4")
+          response=$(curl -fsSi --retry 5 --retry-connrefused --range 0-3 "$origin/assets/clientes/videos/visualizers/vz-dai.mp4")
           response=$(tr -d '\r' <<< "$response")
           grep -q '^HTTP/1.1 206 ' <<< "$response"
           grep -qi '^content-type: video/mp4$' <<< "$response"
           grep -qi '^content-range: bytes 0-3/10$' <<< "$response"
           test "$(tail -n 1 <<< "$response")" = "0123"
+          test "$(curl -sS --range 0-3 -o /dev/null -w '%{http_code}' "$origin/assets/clientes/videos/visualizers/vz-score-tnt.mp4")" = "206"
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$origin/assets/clientes/videos/visualizers/no-autorizado.mp4")" = "404"
